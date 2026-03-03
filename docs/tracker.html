@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progress Tracker — Race to Walk Again</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2128;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --warn: #d29922;
+    --danger: #f85149;
+    --spark: #e3b341;
+    --spark-dim: #7d6514;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .container { max-width: 860px; margin: 0 auto; padding: 24px 20px 80px; overflow-x: hidden; }
+
+  nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.88rem; padding: 4px 0; }
+  nav a:hover { color: var(--accent); }
+  nav .sep { color: var(--border); }
+
+  /* ── Hero ── */
+  .hero { text-align: center; padding: 48px 0 28px; border-bottom: 1px solid var(--border); margin-bottom: 36px; }
+  .hero .icon { font-size: 2.8rem; margin-bottom: 10px; }
+  .hero h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.5px; }
+  .hero h1 span { color: var(--spark); }
+  .hero .tagline { font-size: 1rem; color: var(--muted); margin: 10px auto 0; max-width: 580px; }
+
+  /* ── Notice ── */
+  .notice {
+    background: #0c1d10;
+    border: 1px solid #1a4a24;
+    border-left: 4px solid var(--accent2);
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin-bottom: 32px;
+    font-size: 0.88rem;
+    color: #7ee787;
+  }
+  .notice strong { color: var(--accent2); display: block; margin-bottom: 4px; }
+
+  /* ── Tab nav ── */
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 28px; flex-wrap: wrap; }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: color 0.15s, border-color 0.15s;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--spark); border-bottom-color: var(--spark); font-weight: 600; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── Forms ── */
+  .form-section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px; margin-bottom: 28px; }
+  .form-section h3 { font-size: 1rem; font-weight: 600; margin-bottom: 16px; color: var(--text); }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    padding: 8px 10px;
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+  .form-group textarea { min-height: 72px; resize: vertical; }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { outline: none; border-color: var(--accent); }
+  .form-wide { grid-column: 1 / -1; }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn-primary { background: var(--spark); color: #000; }
+  .btn-secondary { background: var(--surface2); border-color: var(--border); color: var(--text); }
+  .btn-danger { background: #2d0d0d; border-color: var(--danger); color: var(--danger); }
+  .btn-accent { background: #0c1d34; border-color: var(--accent); color: var(--accent); }
+  .btn-green { background: #0c1d10; border-color: var(--accent2); color: var(--accent2); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+
+  /* ── Log entries ── */
+  .log-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .log-header h3 { font-size: 1rem; font-weight: 600; }
+  .log-count { font-size: 0.8rem; color: var(--muted); }
+  .log-list { display: flex; flex-direction: column; gap: 8px; }
+  .log-entry {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    position: relative;
+  }
+  .log-entry.failed { border-left: 3px solid var(--danger); }
+  .log-entry.partial { border-left: 3px solid var(--warn); }
+  .log-entry.success { border-left: 3px solid var(--accent2); }
+  .entry-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+  .entry-date { font-size: 0.78rem; color: var(--muted); }
+  .entry-type-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .badge-session { background: #0c1d34; color: var(--accent); border: 1px solid #1a3a5c; }
+  .badge-tens { background: #1c1a08; color: var(--spark); border: 1px solid var(--spark-dim); }
+  .badge-measurement { background: #0c1d10; color: var(--accent2); border: 1px solid #1a4a24; }
+  .badge-note { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+  .entry-body { font-size: 0.85rem; color: var(--text); }
+  .entry-body .detail { color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
+  .entry-body .notes-text { font-style: italic; color: var(--muted); font-size: 0.82rem; margin-top: 4px; }
+  .entry-outcome { margin-top: 6px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .entry-outcome.fail { color: var(--danger); }
+  .entry-outcome.partial { color: var(--warn); }
+  .entry-outcome.success { color: var(--accent2); }
+  .delete-entry {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .delete-entry:hover { color: var(--danger); background: #2d0d0d; }
+
+  /* ── Stats dashboard ── */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-card .s-val { font-size: 2rem; font-weight: 700; color: var(--spark); line-height: 1; }
+  .stat-card .s-label { font-size: 0.75rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ── Charts (CSS only sparklines) ── */
+  .chart-section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin-bottom: 20px; }
+  .chart-section h4 { font-size: 0.9rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px; }
+  .chart-bars { display: flex; align-items: flex-end; gap: 4px; height: 80px; }
+  .chart-bar { flex: 1; border-radius: 3px 3px 0 0; min-width: 8px; transition: height 0.3s; cursor: default; }
+  .chart-bar:hover { opacity: 0.8; }
+  .chart-labels { display: flex; gap: 4px; margin-top: 4px; }
+  .chart-label { flex: 1; font-size: 0.7rem; color: var(--muted); text-align: center; overflow: hidden; }
+
+  /* ── Measurement log ── */
+  .meas-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 12px; }
+  .meas-table th { background: var(--surface2); color: var(--muted); text-align: left; padding: 8px 10px; border-bottom: 2px solid var(--border); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .meas-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .meas-table tr:hover td { background: var(--surface2); }
+  .meas-delta { font-size: 0.78rem; font-weight: 700; }
+  .meas-delta.pos { color: var(--accent2); }
+  .meas-delta.neg { color: var(--danger); }
+  .meas-delta.neutral { color: var(--muted); }
+
+  /* ── Export / community ── */
+  .data-call {
+    background: #0c1d34;
+    border: 1px solid #1a3a5c;
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-top: 32px;
+  }
+  .data-call h3 { font-size: 1rem; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+  .data-call p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+
+  /* ── Empty state ── */
+  .empty { text-align: center; padding: 48px 20px; color: var(--muted); font-size: 0.9rem; }
+  .empty .empty-icon { font-size: 2.5rem; margin-bottom: 12px; opacity: 0.4; }
+
+  /* ── Filter bar ── */
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+  .filter-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; color: var(--muted); padding: 4px 14px; font-size: 0.8rem; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+  .filter-btn.active { border-color: var(--accent); color: var(--accent); background: #0c1d34; }
+
+  /* ── Mobile ── */
+  @media(max-width:600px) {
+    .hero h1 { font-size: 1.7rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <nav>
+    <a href="index.html">Home</a><span class="sep">·</span>
+    <a href="sparkcycle.html">SparkCycle</a><span class="sep">·</span>
+    <a href="nutrition.html">Nutrition</a><span class="sep">·</span>
+    <a href="#">Tracker</a><span class="sep">·</span>
+    <a href="papers/">Papers</a>
+  </nav>
+
+  <div class="hero">
+    <div class="icon">📊</div>
+    <h1>Progress <span>Tracker</span></h1>
+    <p class="tagline">All data stays in your browser. No server. No account. Zero transmission. Every failed session is still data — log it too.</p>
+  </div>
+
+  <div class="notice">
+    <strong>You own this data completely.</strong>
+    Everything is stored in localStorage — it lives only on your device in this browser. Use the Export button to back it up or share with a researcher. Clearing browser data will erase it.
+  </div>
+
+  <!-- ═══ TABS ═══ -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="log">Log Entry</button>
+    <button class="tab-btn" data-tab="history">History</button>
+    <button class="tab-btn" data-tab="measurements">Measurements</button>
+    <button class="tab-btn" data-tab="overview">Overview</button>
+  </div>
+
+  <!-- ═══ TAB: LOG ENTRY ═══ -->
+  <div class="tab-panel active" id="tab-log">
+
+    <!-- TENS Test -->
+    <div class="form-section">
+      <h3>⚡ TENS / NMES Response Test</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="tens-date">
+        </div>
+        <div class="form-group">
+          <label>Leg</label>
+          <select id="tens-leg">
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+            <option value="both">Both</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Muscle</label>
+          <select id="tens-muscle">
+            <option value="quad_vastus_lat">Quad — Vastus Lateralis</option>
+            <option value="quad_vastus_med">Quad — Vastus Medialis</option>
+            <option value="quad_rectus_fem">Quad — Rectus Femoris</option>
+            <option value="hamstring">Hamstring</option>
+            <option value="glute_max">Glute Max</option>
+            <option value="calf_gastroc">Calf — Gastroc</option>
+            <option value="tibialis">Tibialis Anterior</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Current (mA) — threshold</label>
+          <input type="number" id="tens-ma" placeholder="e.g. 40" min="0" max="200">
+        </div>
+        <div class="form-group">
+          <label>Response</label>
+          <select id="tens-response">
+            <option value="none">No visible contraction</option>
+            <option value="twitch">Twitch only (&lt;2s)</option>
+            <option value="sustained">Sustained contraction</option>
+            <option value="strong">Strong, rhythmic contraction</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Protocol Level at time</label>
+          <select id="tens-level">
+            <option value="baseline">Baseline (before L0)</option>
+            <option value="L0">After L0 (nutrition)</option>
+            <option value="L1">After L1 (creatine/D3/Mg)</option>
+            <option value="L2">After L2 (HMB/omega-3)</option>
+            <option value="L3">After L3 (BFR)</option>
+          </select>
+        </div>
+        <div class="form-group form-wide">
+          <label>Notes</label>
+          <textarea id="tens-notes" placeholder="Electrode placement, skin prep, any anomalies..."></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="logTENS()">Log TENS Test</button>
+    </div>
+
+    <!-- Session Log -->
+    <div class="form-section">
+      <h3>🚴 Session Log</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="sess-date">
+        </div>
+        <div class="form-group">
+          <label>Duration (minutes)</label>
+          <input type="number" id="sess-duration" placeholder="e.g. 20" min="0">
+        </div>
+        <div class="form-group">
+          <label>RPM — low</label>
+          <input type="number" id="sess-rpm-low" placeholder="e.g. 20" min="0">
+        </div>
+        <div class="form-group">
+          <label>RPM — high</label>
+          <input type="number" id="sess-rpm-high" placeholder="e.g. 45" min="0">
+        </div>
+        <div class="form-group">
+          <label>Protocol Level</label>
+          <select id="sess-level">
+            <option value="L0">L0 — NMES passive</option>
+            <option value="L1">L1 — NMES + creatine stack</option>
+            <option value="L2">L2 — NMES + HMB/omega-3</option>
+            <option value="L3">L3 — BFR + NMES</option>
+            <option value="FES">FES cycling (SparkCycle)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Outcome</label>
+          <select id="sess-outcome">
+            <option value="success">✓ Completed as planned</option>
+            <option value="partial">~ Partial (stopped early)</option>
+            <option value="failed">✗ Failed / aborted</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Perceived exertion (1–10)</label>
+          <input type="number" id="sess-rpe" placeholder="1–10" min="1" max="10">
+        </div>
+        <div class="form-group">
+          <label>Spasm level (0–4)</label>
+          <select id="sess-spasm">
+            <option value="0">0 — None</option>
+            <option value="1">1 — Mild</option>
+            <option value="2">2 — Moderate</option>
+            <option value="3">3 — Severe</option>
+            <option value="4">4 — Interrupted session</option>
+          </select>
+        </div>
+        <div class="form-group form-wide">
+          <label>Notes — what happened? Why did it stop? What felt different?</label>
+          <textarea id="sess-notes" placeholder="Failed sessions are data too. Log what happened — electrode shift, fatigue, spasm, motivation, anything."></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="logSession()">Log Session</button>
+    </div>
+
+    <!-- Nutrition check -->
+    <div class="form-section">
+      <h3>🥦 Nutrition Check-in</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="nutr-date">
+        </div>
+        <div class="form-group">
+          <label>Protein today (g)</label>
+          <input type="number" id="nutr-protein" placeholder="e.g. 120" min="0">
+        </div>
+        <div class="form-group">
+          <label>Meals hitting leucine threshold</label>
+          <select id="nutr-leucine-meals">
+            <option value="0">0 of 3</option>
+            <option value="1">1 of 3</option>
+            <option value="2">2 of 3</option>
+            <option value="3">3 of 3 ✓</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Water intake (L)</label>
+          <input type="number" id="nutr-water" placeholder="e.g. 2.5" min="0" step="0.1">
+        </div>
+        <div class="form-group form-wide">
+          <label>Notes</label>
+          <textarea id="nutr-notes" placeholder="Regional foods used, what was hard to get, budget concerns..."></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="logNutrition()">Log Nutrition</button>
+    </div>
+
+  </div><!-- /tab-log -->
+
+  <!-- ═══ TAB: HISTORY ═══ -->
+  <div class="tab-panel" id="tab-history">
+    <div class="filter-bar">
+      <span style="font-size:0.78rem; color:var(--muted); margin-right:4px;">Filter:</span>
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">All</button>
+      <button class="filter-btn" data-filter="tens" onclick="setFilter('tens', this)">TENS</button>
+      <button class="filter-btn" data-filter="session" onclick="setFilter('session', this)">Sessions</button>
+      <button class="filter-btn" data-filter="nutrition" onclick="setFilter('nutrition', this)">Nutrition</button>
+      <button class="filter-btn" data-filter="failed" onclick="setFilter('failed', this)">Failures</button>
+    </div>
+    <div class="log-header">
+      <h3>All Entries</h3>
+      <span class="log-count" id="entry-count">0 entries</span>
+    </div>
+    <div class="log-list" id="log-list">
+      <!-- rendered by JS -->
+    </div>
+  </div><!-- /tab-history -->
+
+  <!-- ═══ TAB: MEASUREMENTS ═══ -->
+  <div class="tab-panel" id="tab-measurements">
+
+    <div class="form-section">
+      <h3>📏 Body Measurements</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:16px;">
+        Measure at the same time of day, same position, same tape placement. Recommended: every 4 weeks.
+        Measuring mid-thigh (halfway between greater trochanter and knee) is the standard SCI research landmark.
+      </p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="meas-date">
+        </div>
+        <div class="form-group">
+          <label>Thigh circumference — Left (cm)</label>
+          <input type="number" id="meas-thigh-l" placeholder="e.g. 42.5" step="0.1" min="0">
+        </div>
+        <div class="form-group">
+          <label>Thigh circumference — Right (cm)</label>
+          <input type="number" id="meas-thigh-r" placeholder="e.g. 43.0" step="0.1" min="0">
+        </div>
+        <div class="form-group">
+          <label>Calf circumference — Left (cm)</label>
+          <input type="number" id="meas-calf-l" placeholder="optional" step="0.1" min="0">
+        </div>
+        <div class="form-group">
+          <label>Calf circumference — Right (cm)</label>
+          <input type="number" id="meas-calf-r" placeholder="optional" step="0.1" min="0">
+        </div>
+        <div class="form-group">
+          <label>Bodyweight (kg)</label>
+          <input type="number" id="meas-weight" placeholder="optional" step="0.1" min="0">
+        </div>
+        <div class="form-group form-wide">
+          <label>Notes</label>
+          <textarea id="meas-notes" placeholder="Measurement conditions, edema, spasm levels..."></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="logMeasurement()">Save Measurement</button>
+    </div>
+
+    <div class="log-header" style="margin-top:24px;">
+      <h3>Measurement History</h3>
+    </div>
+    <table class="meas-table" id="meas-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Thigh L (cm)</th>
+          <th>Δ</th>
+          <th>Thigh R (cm)</th>
+          <th>Δ</th>
+          <th>Weight (kg)</th>
+          <th>Notes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="meas-tbody">
+        <!-- rendered by JS -->
+      </tbody>
+    </table>
+    <div class="empty" id="meas-empty" style="display:none;">
+      <div class="empty-icon">📏</div>
+      No measurements logged yet. First measurement is your baseline.
+    </div>
+
+  </div><!-- /tab-measurements -->
+
+  <!-- ═══ TAB: OVERVIEW ═══ -->
+  <div class="tab-panel" id="tab-overview">
+
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-card"><div class="s-val" id="ov-total-sessions">0</div><div class="s-label">Total Sessions</div></div>
+      <div class="stat-card"><div class="s-val" id="ov-total-mins">0</div><div class="s-label">Total Minutes</div></div>
+      <div class="stat-card"><div class="s-val" id="ov-success-rate">—</div><div class="s-label">Session Success Rate</div></div>
+      <div class="stat-card"><div class="s-val" id="ov-tens-tests">0</div><div class="s-label">TENS Tests</div></div>
+      <div class="stat-card"><div class="s-val" id="ov-streak">0</div><div class="s-label">Day Streak</div></div>
+      <div class="stat-card"><div class="s-val" id="ov-avg-protein">—</div><div class="s-label">Avg Protein (g/day)</div></div>
+    </div>
+
+    <div class="chart-section" id="ov-session-chart">
+      <h4>Sessions last 30 days</h4>
+      <div class="chart-bars" id="chart-bars-sessions"></div>
+      <div class="chart-labels" id="chart-labels-sessions"></div>
+    </div>
+
+    <div class="chart-section" id="ov-thigh-chart">
+      <h4>Thigh circumference over time (Left)</h4>
+      <div class="chart-bars" id="chart-bars-thigh"></div>
+      <div class="chart-labels" id="chart-labels-thigh"></div>
+      <p style="font-size:0.78rem; color:var(--muted); margin-top:8px;">Initial atrophy rate can be 1–2cm/month. Stabilization first, then recovery. Both are wins.</p>
+    </div>
+
+  </div><!-- /tab-overview -->
+
+  <!-- ═══ DATA CALL ═══ -->
+  <div class="data-call">
+    <h3>📡 Your data might help someone else walk</h3>
+    <p>
+      Anonymized NMES + nutrition response data is rare in the SCI literature — most trials are n&lt;20.
+      If you're willing to share your results (especially failures), the pattern across many people
+      is more useful than any single study. All sharing is voluntary and anonymous.
+    </p>
+    <div class="btn-row">
+      <button class="btn btn-accent" onclick="exportJSON()">⬇ Export JSON (for researcher)</button>
+      <a href="https://github.com/TimeLordRaps/race-to-walk-again/issues/new?labels=NMES-atrophy-data&title=Protocol+data+submission" target="_blank" rel="noopener" class="btn btn-green">📤 Submit to Community</a>
+      <button class="btn btn-secondary" onclick="clearAllData()">🗑 Clear All Data</button>
+    </div>
+  </div>
+
+</div><!-- container -->
+
+<script>
+// ─── Storage keys ──────────────────────────────────────────────────────────
+const KEY = 'rtwa_tracker_v1';
+const KEY_MEAS = 'rtwa_measurements_v1';
+
+function loadEntries() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+  catch { return []; }
+}
+function saveEntries(arr) { localStorage.setItem(KEY, JSON.stringify(arr)); }
+function loadMeasurements() {
+  try { return JSON.parse(localStorage.getItem(KEY_MEAS)) || []; }
+  catch { return []; }
+}
+function saveMeasurements(arr) { localStorage.setItem(KEY_MEAS, JSON.stringify(arr)); }
+
+// ─── Date helpers ─────────────────────────────────────────────────────────
+function todayStr() { return new Date().toISOString().slice(0, 10); }
+function fmtDate(s) {
+  const d = new Date(s + 'T00:00:00');
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+// ─── Init date fields ─────────────────────────────────────────────────────
+function initDateFields() {
+  const t = todayStr();
+  ['tens-date','sess-date','nutr-date','meas-date'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = t;
+  });
+}
+initDateFields();
+
+// ─── Log TENS ─────────────────────────────────────────────────────────────
+function logTENS() {
+  const date = document.getElementById('tens-date').value;
+  const leg = document.getElementById('tens-leg').value;
+  const muscle = document.getElementById('tens-muscle').value;
+  const ma = document.getElementById('tens-ma').value;
+  const response = document.getElementById('tens-response').value;
+  const level = document.getElementById('tens-level').value;
+  const notes = document.getElementById('tens-notes').value.trim();
+
+  if (!date) { alert('Please select a date.'); return; }
+
+  const entry = {
+    id: Date.now(),
+    type: 'tens',
+    date,
+    leg, muscle, ma: ma ? parseFloat(ma) : null, response, level, notes,
+    outcome: response === 'none' ? 'failed' : response === 'twitch' ? 'partial' : 'success'
+  };
+
+  const entries = loadEntries();
+  entries.unshift(entry);
+  saveEntries(entries);
+
+  // reset fields
+  document.getElementById('tens-notes').value = '';
+  document.getElementById('tens-ma').value = '';
+  document.getElementById('tens-response').value = 'none';
+
+  alert(`✓ TENS test logged (${fmtDate(date)})`);
+  renderHistory();
+  renderOverview();
+}
+
+// ─── Log Session ──────────────────────────────────────────────────────────
+function logSession() {
+  const date = document.getElementById('sess-date').value;
+  const duration = document.getElementById('sess-duration').value;
+  const rpmLow = document.getElementById('sess-rpm-low').value;
+  const rpmHigh = document.getElementById('sess-rpm-high').value;
+  const level = document.getElementById('sess-level').value;
+  const outcome = document.getElementById('sess-outcome').value;
+  const rpe = document.getElementById('sess-rpe').value;
+  const spasm = document.getElementById('sess-spasm').value;
+  const notes = document.getElementById('sess-notes').value.trim();
+
+  if (!date) { alert('Please select a date.'); return; }
+
+  const entry = {
+    id: Date.now(),
+    type: 'session',
+    date, duration: duration ? parseInt(duration) : null,
+    rpmLow: rpmLow ? parseInt(rpmLow) : null,
+    rpmHigh: rpmHigh ? parseInt(rpmHigh) : null,
+    level, outcome,
+    rpe: rpe ? parseInt(rpe) : null,
+    spasm: parseInt(spasm),
+    notes
+  };
+
+  const entries = loadEntries();
+  entries.unshift(entry);
+  saveEntries(entries);
+
+  document.getElementById('sess-notes').value = '';
+  document.getElementById('sess-duration').value = '';
+  document.getElementById('sess-rpm-low').value = '';
+  document.getElementById('sess-rpm-high').value = '';
+  document.getElementById('sess-rpe').value = '';
+  document.getElementById('sess-outcome').value = 'success';
+
+  alert(`✓ Session logged (${fmtDate(date)})`);
+  renderHistory();
+  renderOverview();
+}
+
+// ─── Log Nutrition ────────────────────────────────────────────────────────
+function logNutrition() {
+  const date = document.getElementById('nutr-date').value;
+  const protein = document.getElementById('nutr-protein').value;
+  const leucineMeals = document.getElementById('nutr-leucine-meals').value;
+  const water = document.getElementById('nutr-water').value;
+  const notes = document.getElementById('nutr-notes').value.trim();
+
+  if (!date) { alert('Please select a date.'); return; }
+
+  const entry = {
+    id: Date.now(),
+    type: 'nutrition',
+    date,
+    protein: protein ? parseInt(protein) : null,
+    leucineMeals: parseInt(leucineMeals),
+    water: water ? parseFloat(water) : null,
+    notes,
+    outcome: parseInt(leucineMeals) >= 2 ? 'success' : parseInt(leucineMeals) === 1 ? 'partial' : 'failed'
+  };
+
+  const entries = loadEntries();
+  entries.unshift(entry);
+  saveEntries(entries);
+
+  document.getElementById('nutr-notes').value = '';
+  document.getElementById('nutr-protein').value = '';
+  document.getElementById('nutr-water').value = '';
+
+  alert(`✓ Nutrition logged (${fmtDate(date)})`);
+  renderHistory();
+  renderOverview();
+}
+
+// ─── Log Measurement ──────────────────────────────────────────────────────
+function logMeasurement() {
+  const date = document.getElementById('meas-date').value;
+  const thighL = document.getElementById('meas-thigh-l').value;
+  const thighR = document.getElementById('meas-thigh-r').value;
+  const calfL = document.getElementById('meas-calf-l').value;
+  const calfR = document.getElementById('meas-calf-r').value;
+  const weight = document.getElementById('meas-weight').value;
+  const notes = document.getElementById('meas-notes').value.trim();
+
+  if (!date || (!thighL && !thighR)) {
+    alert('Please enter a date and at least one thigh measurement.'); return;
+  }
+
+  const meas = {
+    id: Date.now(), date,
+    thighL: thighL ? parseFloat(thighL) : null,
+    thighR: thighR ? parseFloat(thighR) : null,
+    calfL: calfL ? parseFloat(calfL) : null,
+    calfR: calfR ? parseFloat(calfR) : null,
+    weight: weight ? parseFloat(weight) : null,
+    notes
+  };
+
+  const measurements = loadMeasurements();
+  measurements.push(meas);
+  measurements.sort((a, b) => a.date.localeCompare(b.date));
+  saveMeasurements(measurements);
+
+  document.getElementById('meas-thigh-l').value = '';
+  document.getElementById('meas-thigh-r').value = '';
+  document.getElementById('meas-calf-l').value = '';
+  document.getElementById('meas-calf-r').value = '';
+  document.getElementById('meas-weight').value = '';
+  document.getElementById('meas-notes').value = '';
+
+  alert(`✓ Measurement saved (${fmtDate(date)})`);
+  renderMeasurements();
+  renderOverview();
+}
+
+// ─── Delete entry ─────────────────────────────────────────────────────────
+function deleteEntry(id) {
+  if (!confirm('Delete this entry?')) return;
+  const entries = loadEntries().filter(e => e.id !== id);
+  saveEntries(entries);
+  renderHistory();
+  renderOverview();
+}
+function deleteMeasurement(id) {
+  if (!confirm('Delete this measurement?')) return;
+  const measurements = loadMeasurements().filter(m => m.id !== id);
+  saveMeasurements(measurements);
+  renderMeasurements();
+  renderOverview();
+}
+
+// ─── Render history ───────────────────────────────────────────────────────
+let activeFilter = 'all';
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderHistory();
+}
+
+function muscleLabel(v) {
+  const m = {'quad_vastus_lat':'Vastus Lateralis','quad_vastus_med':'Vastus Medialis','quad_rectus_fem':'Rectus Femoris','hamstring':'Hamstring','glute_max':'Glute Max','calf_gastroc':'Gastroc','tibialis':'Tibialis Ant.','other':'Other'};
+  return m[v] || v;
+}
+function responseLabel(v) {
+  const r = {'none':'No contraction','twitch':'Twitch only','sustained':'Sustained','strong':'Strong / rhythmic'};
+  return r[v] || v;
+}
+
+function renderHistory() {
+  let entries = loadEntries();
+
+  if (activeFilter === 'tens') entries = entries.filter(e => e.type === 'tens');
+  else if (activeFilter === 'session') entries = entries.filter(e => e.type === 'session');
+  else if (activeFilter === 'nutrition') entries = entries.filter(e => e.type === 'nutrition');
+  else if (activeFilter === 'failed') entries = entries.filter(e => e.outcome === 'failed');
+
+  document.getElementById('entry-count').textContent = `${entries.length} entr${entries.length === 1 ? 'y' : 'ies'}`;
+  const list = document.getElementById('log-list');
+
+  if (entries.length === 0) {
+    list.innerHTML = `<div class="empty"><div class="empty-icon">📋</div>No entries yet. Start logging to build your dataset.</div>`;
+    return;
+  }
+
+  list.innerHTML = entries.map(e => {
+    let badgeClass = 'badge-note';
+    let badgeLabel = 'Note';
+    let body = '';
+    const outcomeClass = e.outcome === 'failed' ? 'fail' : e.outcome === 'partial' ? 'partial' : 'success';
+    const outcomeLabel = e.outcome === 'failed' ? '✗ Failed' : e.outcome === 'partial' ? '~ Partial' : '✓ Success';
+
+    if (e.type === 'tens') {
+      badgeClass = 'badge-tens';
+      badgeLabel = 'TENS Test';
+      body = `<div>${e.leg.charAt(0).toUpperCase()+e.leg.slice(1)} leg · ${muscleLabel(e.muscle)}${e.ma ? ` · ${e.ma} mA` : ''} · ${e.level}</div>
+        <div class="detail">Response: ${responseLabel(e.response)}</div>
+        ${e.notes ? `<div class="notes-text">"${e.notes}"</div>` : ''}`;
+    } else if (e.type === 'session') {
+      badgeClass = 'badge-session';
+      badgeLabel = 'Session';
+      body = `<div>${e.level}${e.duration ? ` · ${e.duration} min` : ''}${(e.rpmLow && e.rpmHigh) ? ` · ${e.rpmLow}–${e.rpmHigh} RPM` : ''}</div>
+        <div class="detail">${e.rpe ? `RPE ${e.rpe}/10` : ''}${e.spasm > 0 ? ` · Spasm ${e.spasm}/4` : ''}</div>
+        ${e.notes ? `<div class="notes-text">"${e.notes}"</div>` : ''}`;
+    } else if (e.type === 'nutrition') {
+      badgeClass = 'badge-measurement';
+      badgeLabel = 'Nutrition';
+      body = `<div>${e.protein ? `${e.protein}g protein` : ''}${e.water ? ` · ${e.water}L water` : ''} · ${e.leucineMeals}/3 meals hit leucine</div>
+        ${e.notes ? `<div class="notes-text">"${e.notes}"</div>` : ''}`;
+    }
+
+    const rowClass = e.outcome === 'failed' ? 'failed' : e.outcome === 'partial' ? 'partial' : 'success';
+    return `<div class="log-entry ${rowClass}">
+      <div class="entry-header">
+        <span class="entry-date">${fmtDate(e.date)}</span>
+        <span class="entry-type-badge ${badgeClass}">${badgeLabel}</span>
+      </div>
+      <div class="entry-body">
+        ${body}
+        <div class="entry-outcome ${outcomeClass}">${outcomeLabel}</div>
+      </div>
+      <button class="delete-entry" onclick="deleteEntry(${e.id})" title="Delete entry">✕</button>
+    </div>`;
+  }).join('');
+}
+
+// ─── Render measurements ──────────────────────────────────────────────────
+function renderMeasurements() {
+  const measurements = loadMeasurements();
+  const tbody = document.getElementById('meas-tbody');
+  const empty = document.getElementById('meas-empty');
+
+  if (measurements.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = measurements.map((m, i) => {
+    const prev = i > 0 ? measurements[i-1] : null;
+    const dlClass = (v, p) => !p ? 'neutral' : v > p ? 'pos' : v < p ? 'neg' : 'neutral';
+    const dl = (v, p) => {
+      if (!p || !v) return '<span class="meas-delta neutral">—</span>';
+      const diff = (v - p).toFixed(1);
+      const cls = parseFloat(diff) > 0 ? 'pos' : parseFloat(diff) < 0 ? 'neg' : 'neutral';
+      const sign = parseFloat(diff) > 0 ? '+' : '';
+      return `<span class="meas-delta ${cls}">${sign}${diff}</span>`;
+    };
+    return `<tr>
+      <td>${fmtDate(m.date)}</td>
+      <td>${m.thighL ?? '—'}</td>
+      <td>${dl(m.thighL, prev?.thighL)}</td>
+      <td>${m.thighR ?? '—'}</td>
+      <td>${dl(m.thighR, prev?.thighR)}</td>
+      <td>${m.weight ?? '—'}</td>
+      <td style="font-size:0.78rem; color:var(--muted); max-width:160px;">${m.notes || ''}</td>
+      <td><button class="delete-entry" onclick="deleteMeasurement(${m.id})" title="Delete">✕</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ─── Render overview ──────────────────────────────────────────────────────
+function renderOverview() {
+  const entries = loadEntries();
+  const sessions = entries.filter(e => e.type === 'session');
+  const tensList = entries.filter(e => e.type === 'tens');
+  const nutriList = entries.filter(e => e.type === 'nutrition');
+
+  const totalMins = sessions.reduce((s, e) => s + (e.duration || 0), 0);
+  const successCount = sessions.filter(e => e.outcome === 'success').length;
+  const successRate = sessions.length > 0 ? Math.round((successCount / sessions.length) * 100) + '%' : '—';
+  const avgProtein = nutriList.filter(n => n.protein).length > 0
+    ? Math.round(nutriList.filter(n => n.protein).reduce((s, n) => s + n.protein, 0) / nutriList.filter(n => n.protein).length)
+    : '—';
+
+  // streak: consecutive days with any entry
+  const dates = [...new Set(entries.map(e => e.date))].sort().reverse();
+  let streak = 0;
+  let today = new Date();
+  for (let i = 0; i < dates.length; i++) {
+    const d = new Date(dates[i] + 'T00:00:00');
+    const diff = Math.round((today - d) / 86400000);
+    if (diff <= streak + 1) { streak++; today = d; }
+    else break;
+  }
+
+  document.getElementById('ov-total-sessions').textContent = sessions.length;
+  document.getElementById('ov-total-mins').textContent = totalMins;
+  document.getElementById('ov-success-rate').textContent = successRate;
+  document.getElementById('ov-tens-tests').textContent = tensList.length;
+  document.getElementById('ov-streak').textContent = streak;
+  document.getElementById('ov-avg-protein').textContent = avgProtein === '—' ? '—' : avgProtein + 'g';
+
+  // Session sparkline — last 30 days
+  renderSessionChart(sessions);
+  renderThighChart();
+}
+
+function renderSessionChart(sessions) {
+  const container = document.getElementById('chart-bars-sessions');
+  const lblContainer = document.getElementById('chart-labels-sessions');
+  const now = new Date();
+  const buckets = [];
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(now);
+    d.setDate(d.getDate() - i);
+    const ds = d.toISOString().slice(0, 10);
+    const count = sessions.filter(s => s.date === ds).length;
+    const lbl = i % 7 === 0 ? `${d.getMonth()+1}/${d.getDate()}` : '';
+    buckets.push({ count, lbl });
+  }
+  const maxCount = Math.max(1, ...buckets.map(b => b.count));
+  container.innerHTML = buckets.map(b => {
+    const h = Math.max(4, Math.round((b.count / maxCount) * 76));
+    const col = b.count > 0 ? 'var(--spark)' : 'var(--surface2)';
+    return `<div class="chart-bar" style="height:${h}px; background:${col};" title="${b.count} session(s)"></div>`;
+  }).join('');
+  lblContainer.innerHTML = buckets.map(b => `<span class="chart-label">${b.lbl}</span>`).join('');
+}
+
+function renderThighChart() {
+  const measurements = loadMeasurements().filter(m => m.thighL);
+  const container = document.getElementById('chart-bars-thigh');
+  const lblContainer = document.getElementById('chart-labels-thigh');
+  if (measurements.length < 2) {
+    container.innerHTML = `<div style="color:var(--muted); font-size:0.82rem;">No thigh data yet — log measurements to see trend.</div>`;
+    lblContainer.innerHTML = '';
+    return;
+  }
+  const values = measurements.map(m => m.thighL);
+  const minV = Math.min(...values) - 1;
+  const maxV = Math.max(...values) + 1;
+  const range = maxV - minV || 1;
+  container.innerHTML = values.map((v, i) => {
+    const h = Math.max(8, Math.round(((v - minV) / range) * 72));
+    const prev = i > 0 ? values[i-1] : v;
+    const col = v >= prev ? 'var(--accent2)' : 'var(--danger)';
+    return `<div class="chart-bar" style="height:${h}px; background:${col};" title="${v}cm on ${measurements[i].date}"></div>`;
+  }).join('');
+  lblContainer.innerHTML = measurements.map(m => {
+    const d = new Date(m.date + 'T00:00:00');
+    return `<span class="chart-label">${(d.getMonth()+1)}/${d.getDate()}</span>`;
+  }).join('');
+}
+
+// ─── Export ───────────────────────────────────────────────────────────────
+function exportJSON() {
+  const data = {
+    exportedAt: new Date().toISOString(),
+    source: 'race-to-walk-again tracker',
+    note: 'Anonymized voluntarily by user. Contains SCI NMES and nutrition protocol data.',
+    entries: loadEntries(),
+    measurements: loadMeasurements()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `rtwa-tracker-${todayStr()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ─── Clear ────────────────────────────────────────────────────────────────
+function clearAllData() {
+  if (!confirm('Delete ALL tracker data? This cannot be undone. Export first if you want a backup.')) return;
+  localStorage.removeItem(KEY);
+  localStorage.removeItem(KEY_MEAS);
+  renderHistory();
+  renderMeasurements();
+  renderOverview();
+  alert('All data cleared.');
+}
+
+// ─── Tab switching ────────────────────────────────────────────────────────
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'history') renderHistory();
+    if (btn.dataset.tab === 'measurements') renderMeasurements();
+    if (btn.dataset.tab === 'overview') renderOverview();
+  });
+});
+
+// ─── Init ─────────────────────────────────────────────────────────────────
+renderHistory();
+renderMeasurements();
+renderOverview();
+</script>
+
+</body>
+</html>

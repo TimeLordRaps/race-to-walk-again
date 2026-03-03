@@ -1,0 +1,30 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Build artifacts
+node_modules/
+dist/
+test-results/
+papers/md2pdf.js
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Personal protocol exports — never commit health data
+exports/
+*.recovery.json
+personal_protocol*.json
+audit/screenshots/
+audit/screenshots_live/
+audit/videos/
+
+# Not public yet
+sim/index_v1_backup.html

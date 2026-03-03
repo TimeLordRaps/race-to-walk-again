@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper Catalogue</title>
+<meta name="description" content="Paper Catalogue — Open research by TimeLord. Released under the Time License v1.0.">
+<meta name="author" content="TimeLord">
+<meta property="og:title" content="Paper Catalogue">
+<meta property="og:description" content="Open research — non-exclusive, non-enclosable, forever.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Race to Walk Again">
+<meta property="og:url" content="https://timelordraps.github.io/race-to-walk-again/papers/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@TimeLordRaps">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://timelordraps.github.io/race-to-walk-again/papers/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ═══ LUX-NOIR v2 — TimeLord Paper Style ═══ */
+
+  :root {
+    --space-black:     #0a0a0f;
+    --void:            #111118;
+    --body-text:       #c8cdd6;
+    --text-dim:        #8891a0;
+    --silver:          #d8dde5;
+    --cosmic-purple:   #9b59f0;
+    --cosmic-deep:     #7b3ecf;
+    --slash-red:       #e63946;
+    --sharp-pink:      #ff2e97;
+    --neon-blue:       #00d4ff;
+    --neon-blue-dim:   #0099bb;
+    --white:           #eef0f4;
+
+    --font-body: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+  }
+
+  @page {
+    size: letter;
+    margin: 1in 0.85in;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--space-black);
+    color: var(--body-text);
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.05vw + 10px, 18px);
+    font-weight: 400;
+    line-height: 1.82;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ─── Container ─── */
+  .paper {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  /* ─── Title block ─── */
+  .title-block {
+    text-align: center;
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  h1.paper-title {
+    font-size: clamp(1.5rem, 2.5vw + 0.8rem, 2.2rem);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+    margin-bottom: 1em;
+    background: linear-gradient(135deg, var(--white) 20%, var(--cosmic-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .meta {
+    font-size: clamp(0.8rem, 0.9vw + 0.4rem, 0.95rem);
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .meta .author { color: var(--neon-blue); font-weight: 500; }
+  .meta .date   { color: var(--text-dim); }
+
+  .keywords {
+    margin-top: 1.2em;
+    font-size: clamp(0.7rem, 0.75vw + 0.3rem, 0.82rem);
+    color: var(--text-dim);
+    line-height: 2;
+  }
+  .keywords span {
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    color: var(--cosmic-purple);
+    white-space: nowrap;
+  }
+  .keywords span + span::before {
+    content: '\00b7';
+    margin: 0 0.5em;
+    color: var(--text-dim);
+  }
+
+  /* ─── Headings ─── */
+  h2 {
+    font-size: clamp(1.15rem, 1.5vw + 0.5rem, 1.5rem);
+    font-weight: 700;
+    color: var(--neon-blue);
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 0.8em;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: clamp(1rem, 1.2vw + 0.4rem, 1.25rem);
+    font-weight: 600;
+    color: var(--sharp-pink);
+    margin-top: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 0.6em;
+    line-height: 1.35;
+  }
+
+  h4 {
+    font-size: clamp(0.95rem, 1vw + 0.35rem, 1.1rem);
+    font-weight: 600;
+    color: var(--cosmic-purple);
+    margin-top: clamp(1.5rem, 3vw, 2.2rem);
+    margin-bottom: 0.5em;
+    line-height: 1.4;
+  }
+
+  /* ─── Body text ─── */
+  p {
+    margin-bottom: 1.15em;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  strong {
+    color: var(--silver);
+    font-weight: 600;
+  }
+
+  em {
+    color: var(--cosmic-purple);
+    font-style: italic;
+  }
+
+  /* ─── Links ─── */
+  a {
+    color: var(--neon-blue);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  a:hover, a:focus { color: var(--sharp-pink); }
+
+  /* ─── Lists ─── */
+  ul, ol {
+    margin: 0.8em 0 1.4em 1.6em;
+  }
+  li {
+    margin-bottom: 0.5em;
+    padding-left: 0.4em;
+  }
+  li::marker {
+    color: var(--cosmic-purple);
+  }
+  ol > li::marker {
+    color: var(--neon-blue);
+    font-weight: 600;
+  }
+
+  /* ─── Code / mono ─── */
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--neon-blue);
+    padding: 0.1em 0.25em;
+  }
+
+  pre {
+    margin: 1.4em 0;
+    padding: 1.2em 0 1.2em 1.4em;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    line-height: 1.6;
+    color: var(--body-text);
+    -webkit-overflow-scrolling: touch;
+  }
+  pre code {
+    padding: 0;
+    color: inherit;
+  }
+
+  /* ─── Tables ─── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.6em 0;
+    font-size: 0.9em;
+    overflow-x: auto;
+    display: block;
+  }
+  th {
+    color: var(--neon-blue);
+    font-weight: 600;
+    text-align: left;
+    padding: 0.7em 1em;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  td {
+    padding: 0.65em 1em;
+    color: var(--body-text);
+    vertical-align: top;
+  }
+
+  /* ─── Blockquotes ─── */
+  blockquote {
+    margin: 1.4em 0;
+    padding: 1em 0 1em 1.5em;
+    color: var(--text-dim);
+    font-style: italic;
+    font-weight: 300;
+  }
+  blockquote p { margin-bottom: 0.4em; }
+
+  /* ─── Horizontal rules ─── */
+  hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--cosmic-deep) 30%, var(--neon-blue-dim) 50%, var(--cosmic-deep) 70%, transparent 100%);
+    margin: clamp(2rem, 4vw, 3rem) 0;
+  }
+
+  /* ─── License footer ─── */
+  .license-footer {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+  .license-footer .license-name {
+    color: var(--slash-red);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+  }
+  .license-footer a {
+    color: var(--neon-blue-dim);
+    font-size: 0.78rem;
+  }
+  .license-footer a:hover { color: var(--neon-blue); }
+
+  /* ─── Mobile ─── */
+  @media (max-width: 640px) {
+    p { text-align: left; hyphens: none; -webkit-hyphens: none; }
+    table { font-size: 0.82em; }
+    th, td { padding: 0.5em 0.6em; }
+    ul, ol { margin-left: 1.2em; }
+    .keywords span { display: inline; }
+  }
+
+  /* ─── Print ─── */
+  @media print {
+    body { background: var(--space-black); }
+    .paper { padding: 0; max-width: none; }
+    h2, h3 { page-break-after: avoid; }
+    table, pre, blockquote { page-break-inside: avoid; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Paper Catalogue",
+  "author": { "@type": "Person", "name": "TimeLord", "url": "https://github.com/TimeLordRaps" },
+  "datePublished": "2026-02-22",
+  "publisher": { "@type": "Organization", "name": "Race to Walk Again", "url": "https://github.com/TimeLordRaps/race-to-walk-again" },
+  "license": "https://github.com/TimeLordRaps/race-to-walk-again/blob/main/LICENSE",
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+</head>
+<body>
+<div class="paper">
+  
+    <div class="title-block">
+      <h1 class="paper-title">Paper Catalogue</h1>
+      <div class="meta">
+        <span class="author">TimeLord (novel combinations of original ideas)</span><br>
+        <span class="date"></span>
+      </div>
+      
+    </div>
+<p>
+<strong>Status:</strong> Living document -- updates with each new paper
+<strong>Coverage:</strong> All papers, preprints, and protocols in the SCI device stack
+<strong>License:</strong> Time License v1.0
+</p>
+
+<hr>
+
+<h2>The Arc -- Magnetoacoustic Headband</h2>
+
+<p>
+<strong>File:</strong> <a href="magnetoacoustic_headband.html">magnetoacoustic_headband.html</a>
+<strong>Status:</strong> Design specification released as prior art, Feb 21, 2026
+</p>
+
+<p>
+A wearable headband combining optically pumped magnetometer (OPM) arrays for motor intent decoding with focused transcranial ultrasound (FUS) for targeted spinal neuromodulation. Non-invasive, no surgery, designed for daily wear. Decodes five motor primitives sufficient for 95% of SCI daily living needs. Closed-loop: decoded intent accuracy continuously updates the stimulation protocol. Estimated device cost at manufacturing scale: $800-2,400.
+</p>
+
+<hr>
+
+<h2>The Suit -- Full-Body Haptic Exosuit</h2>
+
+<p>
+<strong>File:</strong> <a href="haptic_exosuit.html">haptic_exosuit.html</a>
+<strong>Status:</strong> Design specification released as prior art, Feb 21, 2026
+</p>
+
+<p>
+A full-body garment delivering continuous sub-perceptual electrical micro-stimulation via 256 electrodes. Uses high-frequency interference patterns for deep-tissue recruitment without surface discomfort. Two modes: passive maintenance (preserves muscle and neuromuscular junction viability) and active rehabilitation (patterned stimulation driven by Arc intent decoding). Manufacturing scale cost: $1,200-3,500.
+</p>
+
+<hr>
+
+<h2>Guardian Angel Bed &amp; Cherub Meadow</h2>
+
+<p>
+<strong>File:</strong> guardian_angel_bed.html (not yet published in this repository)
+<strong>Status:</strong> Design specification released as prior art, Feb 23, 2026
+</p>
+
+<p>
+Five-tier open hardware sleep platform for SCI and mobility-impaired patients: polyurea-aerogel composite mattress core (9.875 mW/mK thermal conductivity, 92.5% elastic recovery, $0.33/unit R&amp;D amortized), active Peltier thermal management, sleep-aware pneumatic auto-repositioning (pressure accumulation algorithm, sleep stage gating), and a 32-coil spatial-freedom inductive charging topper compatible with the graphene neural-tap wetsuit haptic suit. The graphene-neoprene suit variant is waterproof (IPX7), non-adhesive, and charges overnight from the mattress topper. The Cherub Meadow infant variant provides neonatal thermoregulation and impedance breathing monitoring without stimulation components. Optional circadian light alarm add-on available on all tiers; ships absent by default. Complete Tier 4 system (Guardian Angel Bed + haptic suit): $1,600–2,400 retail.
+</p>
+
+<hr>
+
+<h2>Executive Care Protocol</h2>
+
+<p>
+<strong>File:</strong> <a href="executive_care_sci.html">executive_care_sci.html</a>
+<strong>Status:</strong> Design specification released as prior art, Feb 21, 2026
+</p>
+
+<p>
+A five-layer home robotics infrastructure for independent living with complete cervical SCI: acoustrode bridge, BCI-driven exoskeleton, robot fleet, haptic exosuit, and smart home integration. Total system cost less than one year of human attendant care. Also introduces the Positive Transition Clinical Communication Framework -- structured early post-injury counseling based on the documented 15-30% positive transition phenomenon.
+</p>
+
+<hr>
+
+<h2>Summary</h2>
+
+<table><thead><tr><th>Paper</th><th>File</th><th>Status</th></tr></thead><tbody><tr><td>The Arc (Magnetoacoustic Headband)</td><td>magnetoacoustic_headband.html</td><td>Released</td></tr>
+<tr><td>Haptic Exosuit</td><td>haptic_exosuit.html</td><td>Released</td></tr>
+<tr><td>Guardian Angel Bed &amp; Cherub Meadow</td><td>guardian_angel_bed.html</td><td>Released</td></tr>
+<tr><td>Executive Care + Positive Transition</td><td>executive_care_sci.html</td><td>Released</td></tr></tbody></table>
+  <div class="license-footer">
+    <div class="license-name">Time License v1.0</div>
+    <div style="margin-top:0.5em;">
+      &copy; 2025&ndash;2026 TimeLord&ensp;|&ensp;
+      <a href="https://github.com/TimeLordRaps/race-to-walk-again">github.com/TimeLordRaps/race-to-walk-again</a>
+    </div>
+    <div style="margin-top:0.4em;">
+      Open Source &mdash; Non-exclusive, open, forever.
+    </div>
+  </div>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>

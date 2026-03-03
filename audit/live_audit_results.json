@@ -1,0 +1,377 @@
+{
+  "generated": "2026-02-24T01:33:04.081Z",
+  "base": "https://timelordraps.github.io/race-to-walk-again",
+  "results": [
+    {
+      "page": "root-index",
+      "url": "https://timelordraps.github.io/race-to-walk-again/",
+      "viewport": "desktop",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "docs-index",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/index.html",
+      "viewport": "desktop",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "sparkcycle",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/sparkcycle.html",
+      "viewport": "desktop",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "leaderboard",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/leaderboard.html",
+      "viewport": "desktop",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "nutrition",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/nutrition.html",
+      "viewport": "desktop",
+      "issueCount": 22,
+      "issues": [
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Nutrition\" href=\"#\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Skeletal muscle requires a minimum daily protein intake to p\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Meeting a daily protein target of 1.6–2.2 g/kg bodyweightA s\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Leucine thresholdLeucine regulates translation initiation of\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Functional SCI muscle below the lesion level undergoes accel\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"leucine threshold (≥3g/meal)Supplementation of a suboptimal \" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Distributing protein across meals matters as much as the tot\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Most plant proteins have lower leucine density than animal p\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Evidence hierarchy is not the same as marketing hierarchyThe\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"1.6–2.2 g protein / kg bodyweight / dayA systematic review, \" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"≥ 3 g leucine per meal (trigger threshold for mTORC1)Leucine\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Vitamin D from food or sun (15–30 min/day exposed skin) — 60\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Creatine monohydrate — 5 g/day (no loading needed)Creatine a\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Vitamin D3 — 2,000–4,000 IU/dayVitamin D supplementation for\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Magnesium glycinate — 300–400 mg/dayMagnesium and muscle fun\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"HMB (β-hydroxy β-methylbutyrate) — 3 g/dayMeta-Analysis of t\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Omega-3 (EPA+DHA) — 2–4 g/dayDietary omega-3 fatty acid supp\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"BFR cuffs (occlusion training) — increases anabolic signalin\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"SCI populations show 70–85% deficiency prevalenceVitamin D d\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Class evidence for creatine in neuromuscular atrophy is Leve\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"SCI frequency of testosterone deficiency is 2–3× the able-bo\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Myostatin is a negative regulator of muscle mass — blocking \" href=\"null\""
+        }
+      ]
+    },
+    {
+      "page": "tracker",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/tracker.html",
+      "viewport": "desktop",
+      "issueCount": 1,
+      "issues": [
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Tracker\" href=\"#\""
+        }
+      ]
+    },
+    {
+      "page": "papers-index",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/papers/index.html",
+      "viewport": "desktop",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "papers-executive",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/papers/executive_care_sci.html",
+      "viewport": "desktop",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "papers-haptic",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/papers/haptic_exosuit.html",
+      "viewport": "desktop",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "papers-magneto",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/papers/magnetoacoustic_headband.html",
+      "viewport": "desktop",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "protocols",
+      "url": "https://timelordraps.github.io/race-to-walk-again/protocols.html",
+      "viewport": "desktop",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "share",
+      "url": "https://timelordraps.github.io/race-to-walk-again/share.html",
+      "viewport": "desktop",
+      "issueCount": 1,
+      "issues": [
+        {
+          "type": "A11Y",
+          "msg": "Missing: H1 heading (h1)"
+        }
+      ]
+    },
+    {
+      "page": "root-index",
+      "url": "https://timelordraps.github.io/race-to-walk-again/",
+      "viewport": "mobile",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "docs-index",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/index.html",
+      "viewport": "mobile",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "sparkcycle",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/sparkcycle.html",
+      "viewport": "mobile",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "leaderboard",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/leaderboard.html",
+      "viewport": "mobile",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "nutrition",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/nutrition.html",
+      "viewport": "mobile",
+      "issueCount": 22,
+      "issues": [
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Nutrition\" href=\"#\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Skeletal muscle requires a minimum daily protein intake to p\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Meeting a daily protein target of 1.6–2.2 g/kg bodyweightA s\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Leucine thresholdLeucine regulates translation initiation of\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Functional SCI muscle below the lesion level undergoes accel\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"leucine threshold (≥3g/meal)Supplementation of a suboptimal \" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Distributing protein across meals matters as much as the tot\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Most plant proteins have lower leucine density than animal p\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Evidence hierarchy is not the same as marketing hierarchyThe\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"1.6–2.2 g protein / kg bodyweight / dayA systematic review, \" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"≥ 3 g leucine per meal (trigger threshold for mTORC1)Leucine\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Vitamin D from food or sun (15–30 min/day exposed skin) — 60\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Creatine monohydrate — 5 g/day (no loading needed)Creatine a\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Vitamin D3 — 2,000–4,000 IU/dayVitamin D supplementation for\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Magnesium glycinate — 300–400 mg/dayMagnesium and muscle fun\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"HMB (β-hydroxy β-methylbutyrate) — 3 g/dayMeta-Analysis of t\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Omega-3 (EPA+DHA) — 2–4 g/dayDietary omega-3 fatty acid supp\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"BFR cuffs (occlusion training) — increases anabolic signalin\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"SCI populations show 70–85% deficiency prevalenceVitamin D d\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Class evidence for creatine in neuromuscular atrophy is Leve\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"SCI frequency of testosterone deficiency is 2–3× the able-bo\" href=\"null\""
+        },
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Myostatin is a negative regulator of muscle mass — blocking \" href=\"null\""
+        }
+      ]
+    },
+    {
+      "page": "tracker",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/tracker.html",
+      "viewport": "mobile",
+      "issueCount": 1,
+      "issues": [
+        {
+          "type": "DEAD_LINK",
+          "msg": "Link with no destination: \"Tracker\" href=\"#\""
+        }
+      ]
+    },
+    {
+      "page": "papers-index",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/papers/index.html",
+      "viewport": "mobile",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "papers-executive",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/papers/executive_care_sci.html",
+      "viewport": "mobile",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "papers-haptic",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/papers/haptic_exosuit.html",
+      "viewport": "mobile",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "papers-magneto",
+      "url": "https://timelordraps.github.io/race-to-walk-again/docs/papers/magnetoacoustic_headband.html",
+      "viewport": "mobile",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "page": "protocols",
+      "url": "https://timelordraps.github.io/race-to-walk-again/protocols.html",
+      "viewport": "mobile",
+      "issueCount": 1,
+      "issues": [
+        {
+          "type": "LAYOUT",
+          "msg": "Page body wider than viewport — horizontal scrollbar present"
+        }
+      ]
+    },
+    {
+      "page": "share",
+      "url": "https://timelordraps.github.io/race-to-walk-again/share.html",
+      "viewport": "mobile",
+      "issueCount": 1,
+      "issues": [
+        {
+          "type": "A11Y",
+          "msg": "Missing: H1 heading (h1)"
+        }
+      ]
+    }
+  ]
+}

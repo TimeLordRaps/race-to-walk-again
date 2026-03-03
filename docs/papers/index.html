@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Papers — Race to Walk Again</title>
+<meta name="description" content="Open research papers on spinal cord injury rehabilitation: robotic home care, haptic exosuits, and non-invasive neural interfaces. Released under the Time License v1.0.">
+<meta name="author" content="TimeLord">
+<meta property="og:title" content="Papers — Race to Walk Again">
+<meta property="og:description" content="Open SCI research: robotic home care, haptic exosuits, magnetoacoustic neural interfaces. Open source — non-exclusive, open, forever.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Race to Walk Again">
+<meta property="og:url" content="https://timelordraps.github.io/race-to-walk-again/papers/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@TimeLordRaps">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://timelordraps.github.io/race-to-walk-again/papers/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --space-black:   #0a0a0f;
+    --void:          #111118;
+    --body-text:     #c8cdd6;
+    --text-dim:      #8891a0;
+    --silver:        #d8dde5;
+    --cosmic-purple: #9b59f0;
+    --slash-red:     #e63946;
+    --sharp-pink:    #ff2e97;
+    --neon-blue:     #00d4ff;
+    --neon-blue-dim: #0099bb;
+    --white:         #eef0f4;
+    --font-body: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--space-black);
+    color: var(--body-text);
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.05vw + 10px, 18px);
+    font-weight: 400;
+    line-height: 1.7;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .container {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  /* Nav */
+  .back-link {
+    display: inline-block;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+    color: var(--neon-blue-dim);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    transition: color 0.2s ease;
+  }
+  .back-link:hover { color: var(--neon-blue); }
+
+  /* Header */
+  .page-header {
+    text-align: center;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .page-header h1 {
+    font-size: clamp(1.8rem, 3vw + 0.8rem, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    background: linear-gradient(135deg, var(--white) 20%, var(--cosmic-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.6em;
+  }
+  .page-header p {
+    color: var(--text-dim);
+    font-size: clamp(0.85rem, 0.9vw + 0.4rem, 1rem);
+    font-weight: 300;
+    max-width: 30em;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* Paper cards */
+  .papers {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2rem);
+  }
+  .paper-card {
+    display: block;
+    padding: clamp(1.5rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2.2rem);
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+  .paper-card:hover {
+    transform: translateY(-3px);
+  }
+  .paper-card h2 {
+    font-size: clamp(1.05rem, 1.2vw + 0.5rem, 1.3rem);
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.65em;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .paper-card:hover h2 { color: var(--neon-blue); }
+  .paper-card .summary {
+    font-size: clamp(0.82rem, 0.85vw + 0.35rem, 0.92rem);
+    color: var(--text-dim);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 1em;
+  }
+  .paper-card .card-meta {
+    font-family: var(--font-mono);
+    font-size: clamp(0.75rem, 0.7vw + 0.35rem, 0.82rem);
+    color: var(--cosmic-purple);
+  }
+
+  /* Footer */
+  .site-footer {
+    text-align: center;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+  .site-footer .license-name {
+    color: var(--slash-red);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+  }
+  .site-footer a {
+    color: var(--neon-blue-dim);
+    text-decoration: none;
+    font-size: 0.78rem;
+    transition: color 0.2s ease;
+  }
+  .site-footer a:hover { color: var(--neon-blue); }
+
+  @media (max-width: 640px) {
+    .paper-card { padding: 1.2rem 1rem; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Papers — Race to Walk Again",
+  "description": "Open research papers on spinal cord injury rehabilitation technologies.",
+  "url": "https://timelordraps.github.io/race-to-walk-again/papers/",
+  "author": { "@type": "Person", "name": "TimeLord", "url": "https://github.com/TimeLordRaps" },
+  "license": "https://github.com/TimeLordRaps/race-to-walk-again/blob/main/LICENSE",
+  "isAccessibleForFree": true,
+  "hasPart": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Executive Care Protocol for Spinal Cord Injury",
+      "url": "https://timelordraps.github.io/race-to-walk-again/papers/executive_care_sci.html",
+      "datePublished": "2026-02-22"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Haptic Exosuit for Chronic Spinal Cord Injury",
+      "url": "https://timelordraps.github.io/race-to-walk-again/papers/haptic_exosuit.html",
+      "datePublished": "2026-02-22"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "The Arc: Magnetoacoustic Headband for Non-Invasive Motor Intent Decoding",
+      "url": "https://timelordraps.github.io/race-to-walk-again/papers/magnetoacoustic_headband.html",
+      "datePublished": "2026-02-22"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="container">
+  <a href="../" class="back-link">&larr; protocol builder</a>
+
+  <div class="page-header">
+    <h1>Papers</h1>
+    <p>Open research released under the Time License v1.0. Non-exclusive, non-enclosable, forever.</p>
+  </div>
+
+  <div class="papers">
+    <a href="executive_care_sci.html" class="paper-card">
+      <h2>Executive Care Protocol for Spinal Cord Injury</h2>
+      <div class="summary">Robotic home infrastructure, clinical communication framework, and the positive transition phenomenon. A five-layer architecture that costs less than one year of human attendant care while enabling full independent living.</div>
+      <div class="card-meta">TimeLord &middot; 2026-02-22</div>
+    </a>
+
+    <a href="haptic_exosuit.html" class="paper-card">
+      <h2>Haptic Exosuit for Chronic Spinal Cord Injury</h2>
+      <div class="summary">Interferential current architecture for long-term muscle preservation. Addresses the decades-long atrophy problem that makes every other recovery technology less effective.</div>
+      <div class="card-meta">TimeLord &middot; 2026-02-22</div>
+    </a>
+
+    <a href="magnetoacoustic_headband.html" class="paper-card">
+      <h2>The Arc: Magnetoacoustic Headband</h2>
+      <div class="summary">Non-invasive motor intent decoding and cortical neuromodulation for SCI rehabilitation. OPM magnetometer arrays and focused ultrasound in a wearable headband. $800&ndash;2,400 at manufacturing scale.</div>
+      <div class="card-meta">TimeLord &middot; 2026-02-22</div>
+    </a>
+  </div>
+
+  <div class="site-footer">
+    <div class="license-name">Time License v1.0</div>
+    <div style="margin-top:0.5em;">
+      &copy; 2025&ndash;2026 TimeLord&ensp;|&ensp;
+      <a href="https://github.com/TimeLordRaps/race-to-walk-again">github.com/TimeLordRaps/race-to-walk-again</a>
+    </div>
+    <div style="margin-top:0.4em;">
+      Open Source &mdash; Non-exclusive, open, forever.
+    </div>
+  </div>
+</div>
+<script src="../../nav.js"></script>
+</body>
+</html>

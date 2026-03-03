@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" font-family="Segoe UI,system-ui,sans-serif">
+  <!-- Background -->
+  <rect width="860" height="520" fill="#0d1117" rx="14"/>
+
+  <!-- Floor -->
+  <line x1="265" y1="435" x2="595" y2="435" stroke="#21262d" stroke-width="1.5"/>
+  <ellipse cx="430" cy="436" rx="42" ry="3" fill="#e6edf3" fill-opacity="0.035"/>
+
+  <!-- Left parallel bar -->
+  <line x1="298" y1="226" x2="298" y2="435" stroke="#6b7280" stroke-width="4" stroke-linecap="round"/>
+  <line x1="393" y1="226" x2="393" y2="435" stroke="#4a5568" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="294" y1="226" x2="397" y2="226" stroke="#9ca3af" stroke-width="5.5" stroke-linecap="round"/>
+  <line x1="303" y1="340" x2="388" y2="340" stroke="#4a5568" stroke-width="1.5" opacity="0.3"/>
+  <line x1="288" y1="435" x2="308" y2="435" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="383" y1="435" x2="403" y2="435" stroke="#4a5568" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Right parallel bar -->
+  <line x1="467" y1="226" x2="467" y2="435" stroke="#4a5568" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="562" y1="226" x2="562" y2="435" stroke="#6b7280" stroke-width="4" stroke-linecap="round"/>
+  <line x1="463" y1="226" x2="566" y2="226" stroke="#9ca3af" stroke-width="5.5" stroke-linecap="round"/>
+  <line x1="472" y1="340" x2="557" y2="340" stroke="#4a5568" stroke-width="1.5" opacity="0.3"/>
+  <line x1="457" y1="435" x2="477" y2="435" stroke="#4a5568" stroke-width="2" stroke-linecap="round"/>
+  <line x1="552" y1="435" x2="572" y2="435" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Head -->
+  <ellipse cx="430" cy="96" rx="18" ry="22" fill="#161b22" stroke="#c9d1d9" stroke-width="2.2"/>
+  <circle cx="424" cy="92" r="1.5" fill="#8b949e"/>
+  <circle cx="436" cy="92" r="1.5" fill="#8b949e"/>
+
+  <!-- Neck -->
+  <line x1="430" y1="118" x2="430" y2="136" stroke="#c9d1d9" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Shoulders -->
+  <line x1="393" y1="142" x2="467" y2="142" stroke="#c9d1d9" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Torso -->
+  <line x1="397" y1="142" x2="410" y2="278" stroke="#c9d1d9" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="463" y1="142" x2="450" y2="278" stroke="#c9d1d9" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="410" y1="278" x2="450" y2="278" stroke="#c9d1d9" stroke-width="2" stroke-linecap="round"/>
+  <line x1="406" y1="178" x2="454" y2="178" stroke="#4a5568" stroke-width="0.8" opacity="0.22"/>
+
+  <!-- Spine -->
+  <line x1="430" y1="136" x2="430" y2="278" stroke="#4a5568" stroke-width="1.5" stroke-dasharray="3,4" opacity="0.4"/>
+
+  <!-- Left arm -->
+  <path d="M393,142 L370,182 L348,224" fill="none" stroke="#c9d1d9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="348" cy="226" rx="6" ry="4.5" fill="#c9d1d9" fill-opacity="0.15" stroke="#c9d1d9" stroke-width="1.8"/>
+
+  <!-- Right arm -->
+  <path d="M467,142 L490,182 L512,224" fill="none" stroke="#c9d1d9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="512" cy="226" rx="6" ry="4.5" fill="#c9d1d9" fill-opacity="0.15" stroke="#c9d1d9" stroke-width="1.8"/>
+
+  <!-- Left leg -->
+  <path d="M420,278 L417,320 L414,368 L412,430" fill="none" stroke="#c9d1d9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M412,430 L400,435" fill="none" stroke="#c9d1d9" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Right leg -->
+  <path d="M440,278 L443,320 L446,368 L448,430" fill="none" stroke="#c9d1d9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M448,430 L460,435" fill="none" stroke="#c9d1d9" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Device 1: Headband (gold) -->
+  <path d="M406,98 C406,64 454,64 454,98" fill="none" stroke="#e3b341" stroke-width="7" stroke-linecap="round"/>
+  <rect x="401" y="92" width="11" height="18" rx="5" fill="#e3b341" fill-opacity="0.2" stroke="#e3b341" stroke-width="2"/>
+  <rect x="448" y="92" width="11" height="18" rx="5" fill="#e3b341" fill-opacity="0.2" stroke="#e3b341" stroke-width="2"/>
+  <circle cx="416" cy="79" r="2.5" fill="#e3b341"/>
+  <circle cx="425" cy="74" r="2.5" fill="#e3b341"/>
+  <circle cx="435" cy="74" r="2.5" fill="#e3b341"/>
+  <circle cx="444" cy="79" r="2.5" fill="#e3b341"/>
+
+  <!-- Injury site (red X) -->
+  <line x1="424" y1="200" x2="436" y2="212" stroke="#f85149" stroke-width="3" stroke-linecap="round"/>
+  <line x1="436" y1="200" x2="424" y2="212" stroke="#f85149" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Device 2: Bridge (blue) -->
+  <rect x="419" y="226" width="22" height="28" rx="4" fill="#58a6ff" fill-opacity="0.12" stroke="#58a6ff" stroke-width="2.5"/>
+  <line x1="423" y1="234" x2="437" y2="234" stroke="#58a6ff" stroke-width="1" opacity="0.45"/>
+  <line x1="423" y1="240" x2="437" y2="240" stroke="#58a6ff" stroke-width="1" opacity="0.45"/>
+  <line x1="423" y1="246" x2="437" y2="246" stroke="#58a6ff" stroke-width="1" opacity="0.45"/>
+
+  <!-- Device 3: Electrodes outside of legs (green) -->
+  <rect x="392" y="296" width="13" height="8" rx="3" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-width="2"/>
+  <rect x="391" y="322" width="13" height="8" rx="3" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-width="2"/>
+  <rect x="390" y="350" width="13" height="8" rx="3" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-width="2"/>
+  <rect x="389" y="377" width="13" height="8" rx="3" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-width="2"/>
+  <rect x="455" y="296" width="13" height="8" rx="3" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-width="2"/>
+  <rect x="456" y="322" width="13" height="8" rx="3" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-width="2"/>
+  <rect x="457" y="350" width="13" height="8" rx="3" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-width="2"/>
+  <rect x="458" y="377" width="13" height="8" rx="3" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-width="2"/>
+
+  <!-- Signal flow dashed lines -->
+  <path d="M430,108 L430,200" fill="none" stroke="#e3b341" stroke-width="1.8" stroke-dasharray="5,4" opacity="0.55"/>
+  <path d="M441,240 Q468,260 450,296" fill="none" stroke="#58a6ff" stroke-width="1.8" stroke-dasharray="5,4" opacity="0.55"/>
+  <path d="M462,296 L464,385" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.4"/>
+  <path d="M398,296 L396,385" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.4"/>
+
+  <!-- Label: Step 1 -->
+  <line x1="412" y1="68" x2="226" y2="56" stroke="#e3b341" stroke-width="0.8" opacity="0.3"/>
+  <rect x="42" y="32" width="184" height="64" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="1.2" opacity="0.6"/>
+  <text x="56" y="57" fill="#e3b341" font-size="22" font-weight="700">1</text>
+  <text x="78" y="57" fill="#e6edf3" font-size="14" font-weight="600">Reads your brain</text>
+  <text x="56" y="76" fill="#8b949e" font-size="11">Headband detects what you</text>
+  <text x="56" y="89" fill="#8b949e" font-size="11">want to move. No surgery.</text>
+
+  <!-- Label: Injury -->
+  <line x1="436" y1="206" x2="644" y2="116" stroke="#f85149" stroke-width="0.8" opacity="0.25"/>
+  <rect x="650" y="98" width="168" height="36" rx="6" fill="#161b22" stroke="#f85149" stroke-width="1" opacity="0.5"/>
+  <text x="662" y="114" fill="#f85149" font-size="11" font-weight="600">Spinal cord injury</text>
+  <text x="662" y="128" fill="#8b949e" font-size="10">Signal blocked here</text>
+
+  <!-- Label: Step 2 -->
+  <line x1="441" y1="240" x2="644" y2="188" stroke="#58a6ff" stroke-width="0.8" opacity="0.3"/>
+  <rect x="650" y="160" width="184" height="64" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.2" opacity="0.6"/>
+  <text x="664" y="185" fill="#58a6ff" font-size="22" font-weight="700">2</text>
+  <text x="686" y="185" fill="#e6edf3" font-size="14" font-weight="600">Bridges the break</text>
+  <text x="664" y="204" fill="#8b949e" font-size="11">Patch on your back carries</text>
+  <text x="664" y="217" fill="#8b949e" font-size="11">the signal past the injury.</text>
+
+  <!-- Label: Step 3 -->
+  <line x1="468" y1="354" x2="644" y2="305" stroke="#3fb950" stroke-width="0.8" opacity="0.3"/>
+  <rect x="650" y="278" width="184" height="64" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.2" opacity="0.6"/>
+  <text x="664" y="303" fill="#3fb950" font-size="22" font-weight="700">3</text>
+  <text x="686" y="303" fill="#e6edf3" font-size="14" font-weight="600">Fires your muscles</text>
+  <text x="664" y="322" fill="#8b949e" font-size="11">Wearable suit activates the</text>
+  <text x="664" y="335" fill="#8b949e" font-size="11">muscles your brain can't reach.</text>
+
+  <!-- Flow bar -->
+  <rect x="130" y="458" width="600" height="38" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="190" y="482" fill="#e3b341" font-size="14.5" font-weight="700" text-anchor="middle">Think</text>
+  <text x="252" y="482" fill="#4a5568" font-size="18" text-anchor="middle">&#x2192;</text>
+  <text x="320" y="482" fill="#58a6ff" font-size="14.5" font-weight="700" text-anchor="middle">Bridge</text>
+  <text x="393" y="482" fill="#4a5568" font-size="18" text-anchor="middle">&#x2192;</text>
+  <text x="472" y="482" fill="#3fb950" font-size="14.5" font-weight="700" text-anchor="middle">Activate</text>
+  <text x="548" y="482" fill="#4a5568" font-size="18" text-anchor="middle">&#x2192;</text>
+  <text x="620" y="482" fill="#e6edf3" font-size="14.5" font-weight="700" text-anchor="middle">Move</text>
+
+  <!-- Subtitle -->
+  <text x="430" y="510" fill="#8b949e" font-size="11" text-anchor="middle">No implants &#xB7; No surgery &#xB7; Wearable &#xB7; $2,300 &#x2013; $5,700 total</text>
+</svg>

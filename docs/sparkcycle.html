@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SparkCycle — DIY FES Cycling for SCI Recovery</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2128;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --warn: #d29922;
+    --danger: #f85149;
+    --spark: #e3b341;
+    --spark-dim: #7d6514;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ── Layout ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 24px 20px 80px; overflow-x: hidden; }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 56px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .hero .spark-icon { font-size: 3.2rem; margin-bottom: 12px; }
+  .hero h1 { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.5px; }
+  .hero h1 span { color: var(--spark); }
+  .hero .tagline {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin: 12px auto 0;
+    max-width: 620px;
+  }
+  .price-badge {
+    display: inline-block;
+    background: #0e2a0e;
+    border: 1px solid var(--accent2);
+    color: var(--accent2);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 18px;
+  }
+
+  /* ── Not-medical-advice banner ── */
+  .notice {
+    background: #1c1a08;
+    border: 1px solid var(--spark-dim);
+    border-left: 4px solid var(--spark);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 36px;
+    font-size: 0.88rem;
+    color: var(--spark);
+  }
+  .notice strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+
+  /* ── Safety callout ── */
+  .safety {
+    background: #1a0d0d;
+    border: 1px solid #6e1a1a;
+    border-left: 4px solid var(--danger);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 0.88rem;
+    color: #ffa198;
+  }
+  .safety strong { color: var(--danger); display: block; margin-bottom: 4px; font-size: 0.93rem; }
+
+  /* ── Tip callout ── */
+  .tip {
+    background: #0c1d10;
+    border: 1px solid #1a4a24;
+    border-left: 4px solid var(--accent2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 0.88rem;
+    color: #7ee787;
+  }
+  .tip strong { color: var(--accent2); display: block; margin-bottom: 4px; }
+
+  /* ── Step ── */
+  .step {
+    margin-bottom: 52px;
+  }
+  .step-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .step-number {
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--spark);
+    color: #000;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-title { font-size: 1.3rem; font-weight: 600; padding-top: 8px; }
+  .step-body { padding-left: 62px; }
+  .step-body p { margin-bottom: 12px; color: var(--text); }
+  .step-body p:last-child { margin-bottom: 0; }
+
+  /* ── Parts table ── */
+  .parts-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.88rem;
+  }
+  .parts-table th {
+    background: var(--surface);
+    color: var(--muted);
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--border);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .parts-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .parts-table tr:hover td { background: var(--surface); }
+  .parts-table .critical { color: var(--danger); font-weight: 600; font-size: 0.75rem; }
+  .price { color: var(--accent2); font-weight: 700; white-space: nowrap; }
+  .total-row td { background: var(--surface2); font-weight: 700; border-top: 2px solid var(--border); }
+  .compare-row td { color: var(--muted); font-style: italic; font-size: 0.82rem; }
+  .vs-gap td { color: var(--spark); font-weight: 700; background: #1c1a08; }
+
+  /* ── Code block ── */
+  .code-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 0.82rem;
+    color: #a5d6ff;
+    overflow-x: auto;
+    line-height: 1.8;
+  }
+  .code-block .comment { color: var(--muted); }
+
+  /* ── Wiring diagram (ASCII art) ── */
+  .diagram {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 18px 0;
+    font-family: monospace;
+    font-size: 0.82rem;
+    color: #a5d6ff;
+    line-height: 1.9;
+    overflow-x: auto;
+  }
+  .diagram .highlight { color: var(--spark); }
+  .diagram .safe { color: var(--accent2); }
+  .diagram .danger-line { color: var(--danger); }
+
+  /* ── Trial protocol checklist ── */
+  .checklist { list-style: none; padding: 0; margin: 12px 0; }
+  .checklist li {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.9rem;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    margin-top: 1px;
+  }
+  .week-label {
+    display: inline-block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 8px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+
+  /* ── Section header ── */
+  .section-header {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 56px 0 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-header .icon { font-size: 1.4rem; }
+
+  /* ── Motor assist section ── */
+  .motor-badge {
+    display: inline-block;
+    background: #0d1a2e;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-left: 12px;
+    vertical-align: middle;
+  }
+
+  /* ── Progress bar (visual only) ── */
+  .rpm-demo {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-family: monospace;
+    font-size: 0.82rem;
+  }
+  .rpm-row { display: flex; align-items: center; gap: 12px; margin: 4px 0; }
+  .rpm-label { width: 80px; color: var(--muted); }
+  .rpm-bar-bg { flex: 1; height: 10px; background: var(--border); border-radius: 5px; overflow: hidden; }
+  .rpm-bar { height: 100%; border-radius: 5px; }
+  .rpm-value { width: 60px; text-align: right; color: var(--accent2); font-weight: 600; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 60px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── Nav ── */
+  .top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+    font-size: 0.88rem;
+  }
+  .top-nav a { color: var(--muted); text-decoration: none; }
+  .top-nav a:hover { color: var(--text); }
+  .top-nav .brand { color: var(--text); font-weight: 600; }
+
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+  @media (max-width: 600px) {
+    .step-body { padding-left: 0; }
+    .step-header { gap: 10px; }
+    .step-number { width: 36px; height: 36px; font-size: 0.95rem; flex-shrink: 0; }
+    .step-title { font-size: 1.1rem; padding-top: 6px; }
+    .parts-table { font-size: 0.78rem; }
+    .parts-table th, .parts-table td { padding: 7px 8px; }
+    .parts-table small { font-size: 0.78rem; }
+    .hero h1 { font-size: 2rem; }
+    .section-header { font-size: 1.3rem; }
+    .top-nav div { gap: 12px; font-size: 0.8rem; }
+    .diagram, .code-block { font-size: 0.75rem; padding: 12px 14px; }
+    .motor-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Nav -->
+  <nav class="top-nav">
+    <a href="index.html" class="brand">↑ race-to-walk-again</a>
+    <div style="display:flex;gap:20px">
+      <a href="nutrition.html">Nutrition</a>
+      <a href="tracker.html">Tracker</a>
+      <a href="papers/">Papers</a>
+      <a href="leaderboard.html">Leaderboard</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="spark-icon">⚡</div>
+    <h1><span>Spark</span>Cycle</h1>
+    <p class="tagline">A step-by-step guide to building your own FES cycling setup for spinal cord injury rehabilitation — open source, $317 in parts, and built by people who understand the urgency.</p>
+    <div class="price-badge">~50× cheaper than commercial FES bikes · MIT License · No gatekeeping</div>
+  </div>
+
+  <!-- Not medical advice -->
+  <div class="notice">
+    <strong>Not medical advice.</strong>
+    This is a community-built hardware project. It should work — the biology is well-established and the components are the same ones used in clinical research. But you are responsible for your own build and your own body. Read every safety callout. Go slowly. Learn how your body responds before pushing further. If something hurts or feels wrong, stop.
+  </div>
+
+  <!-- What is this -->
+  <p style="color:var(--muted);margin-bottom:32px;font-size:0.95rem">
+    FES cycling (Functional Electrical Stimulation) uses precisely timed electrical pulses to trigger muscle contractions in a coordinated pedaling pattern. It's used in SCI rehabilitation to maintain muscle mass, drive BDNF (the growth factor that supports neural repair), improve circulation, and — in some cases — contribute to motor recovery. Commercial FES bikes cost $12,000–$20,000. SparkCycle builds the same function from commodity parts you can buy today on Amazon and eBay.
+  </p>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="section-header"><span class="icon">🛒</span> Parts List</div>
+
+  <table class="parts-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Part</th>
+        <th>What it does</th>
+        <th>Where to get it</th>
+        <th>Budget cost</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>Recumbent stationary bike</strong><br><small style="color:var(--muted)">or upright + magnetic trainer</small></td>
+        <td>Holds the cranks. Provides resistance. Low transfer height from chair.</td>
+        <td>Facebook Marketplace, Craigslist</td>
+        <td class="price">$60</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>Foot cages + ankle straps</strong><br><small class="critical">⚠ CRITICAL — do not skip</small></td>
+        <td>Keeps feet on pedals when legs can't grip. Without this the foot will slip and the crank will spin freely.</td>
+        <td>Amazon, any bike shop</td>
+        <td class="price">$25</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>Surface electrodes</strong><br><small style="color:var(--muted)">4×4" self-adhesive, reusable</small></td>
+        <td>Couples the electrical pulse to your muscle through intact skin. 4 minimum for both quads. Add 2–4 more for hamstrings/glutes later.</td>
+        <td>Axelgaard PALS Platinum (axelgaard.com or Amazon)</td>
+        <td class="price">$28</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><strong>FES / TENS stimulator</strong><br><small class="critical">⚠ TRY $30 TENS FIRST</small></td>
+        <td>Generates biphasic charge-balanced pulses. Triggers visible quad contraction. Try a cheap TENS unit first — if your quads fire, you're done.</td>
+        <td>eBay (used Zynex NexWave ~$80) · Amazon (TENS ~$30 to test)</td>
+        <td class="price">$30–$160</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><strong>Hall effect sensors × 5</strong><br><small style="color:var(--muted)">A3144 + 6mm neodymium magnets</small></td>
+        <td>Reads crank angle so the controller knows when to fire each muscle. Without this your stim fires randomly — that doesn't work.</td>
+        <td>Amazon, AliExpress</td>
+        <td class="price">$8</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><strong>Arduino Nano clone</strong></td>
+        <td>The brain. Reads crank angle, runs timing logic, fires output pins to trigger the stimulator channels.</td>
+        <td>Amazon, AliExpress ($3–5 for clones)</td>
+        <td class="price">$12</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><strong>4-ch optocoupler relay board</strong><br><small class="critical">⚠ SAFETY — not optional</small></td>
+        <td>Electrically isolates the Arduino from the stimulator. Your body never sees logic ground from a wall-powered computer. This is a $9 safety requirement.</td>
+        <td>Amazon "SainSmart 4-channel relay"</td>
+        <td class="price">$9</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><strong>USB power bank</strong></td>
+        <td>Powers Arduino + relay. Stimulator has its own supply.</td>
+        <td>You already have one.</td>
+        <td class="price">$0</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td><strong>Trunk support + lap belt</strong><br><small style="color:var(--muted)">if trunk control is affected</small></td>
+        <td>Keeps you safely upright during pedaling. Check trunk control first — many people don't need this.</td>
+        <td>Hardware store + climbing shop</td>
+        <td class="price">$15</td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="4"><strong>SparkCycle total (budget build)</strong></td>
+        <td class="price">$317</td>
+      </tr>
+      <tr class="compare-row">
+        <td colspan="4">MOTOmed Viva2 (commercial FES bike)</td>
+        <td>$14,000</td>
+      </tr>
+      <tr class="compare-row">
+        <td colspan="4">RT300 FES Ergometer (Restorative Therapies)</td>
+        <td>$16,000+</td>
+      </tr>
+      <tr class="vs-gap">
+        <td colspan="4">⚡ SparkCycle vs commercial — cost ratio</td>
+        <td>~50× cheaper</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="section-header"><span class="icon">🔧</span> Build Steps</div>
+
+  <!-- STEP 1 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">1</div>
+      <div class="step-title">Test your quad response — before buying anything else</div>
+    </div>
+    <div class="step-body">
+      <p>Do this before buying the bike. Before buying the Arduino. Before buying anything except a $30 TENS unit and a pack of electrodes. The question this step answers: <strong>do your quads respond to surface electrical stimulation?</strong> If yes, everything else in this guide works. If the response is weak, you'll need a proper FES unit instead of a TENS unit — but you'll know that now, for $30, rather than after building the whole system.</p>
+      <p><strong>Electrode placement for quads:</strong></p>
+      <div class="code-block">
+RIGHT leg:<br>
+  Electrode A: mid-thigh, ~4cm below the inguinal crease, center of the rectus femoris<br>
+  Electrode B: 3cm above the kneecap (patella)<br>
+<br>
+LEFT leg: mirror of right.
+      </div>
+      <p>Set the TENS to: <strong>35 Hz frequency · 250–300 μs pulse width · start at 20mA</strong>. Increase in 5mA steps until you see a visible leg kick (the knee extends). Most quads respond at 40–80mA. If you see a kick — you're done, TENS is your stimulator. If you can't get a good contraction even at maximum, you'll need a proper FES unit (Zynex NexWave used on eBay, ~$80/unit, you need 2).</p>
+      <div class="safety">
+        <strong>⚠ Safety — Electrode Placement</strong>
+        Electrodes go on the thighs only. Never place electrodes across the chest, near the heart, near the head, or over implanted hardware (pacemakers, SCS implants, etc.). If you have an implanted spinal cord stimulator, consult your neurosurgeon before using any surface electrical stimulation.
+      </div>
+      <div class="tip">
+        <strong>💡 Tip — Skin prep</strong>
+        Clean, dry skin. Remove lotion. Electrodes should feel secure — if they're lifting at the edges, the contact is bad and stimulation will be uneven. New electrodes are better than old ones. A pack of Axelgaard PALS 4×4" lasts ~20 sessions per pair.
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT-IF PROTOCOL -->
+  <div style="background:#0d1520;border:1px solid #1f3a5c;border-left:4px solid var(--accent);border-radius:10px;padding:22px 24px;margin:8px 0 40px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+      <span style="font-size:1.3rem">🔀</span>
+      <strong style="font-size:1.1rem;color:var(--accent)">If your quads didn't fire — the What-If Protocol</strong>
+    </div>
+    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:18px">
+      No visible leg kick even at max TENS current. This happens — especially after long periods off a bike or years in a chair. The muscle is still there. Satellite cells are still there. The excitability is low and the tissue is atrophied, but none of that is permanent. Before you write off the TENS test, work through this list in order. These are sorted by cost and probability of working — lowest cost / highest chance first. Try each level for 3–4 weeks before moving to the next. Most people who failed the initial TENS test will pass it again inside 60 days if they stack levels 0–2 seriously.
+    </p>
+
+    <!-- L0 -->
+    <div style="margin-bottom:22px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="background:#001a40;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:2px 12px;font-size:0.78rem;font-weight:700;white-space:nowrap">LEVEL 0 · Diet first · Today</div>
+        <span style="color:var(--text);font-weight:600">Protein and basic nutrition audit</span>
+      </div>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:8px">Atrophied SCI muscle is almost always in a catabolic state — not because of the injury, but because caloric needs dropped after injury and protein intake followed. Muscle protein synthesis needs a leucine spike above ~3g per meal to actually trigger. Below that threshold, dietary protein is just oxidized for energy.</p>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:12px 16px;font-size:0.85rem;line-height:2">
+        <div>→ <strong style="color:var(--text)">Protein target:</strong> <span style="color:var(--accent2)">1.6–2.2g per kg of bodyweight per day</span>, split into 3–4 meals</div>
+        <div>→ <strong style="color:var(--text)">Leucine minimum:</strong> <span style="color:var(--accent2)">≥3g leucine per meal</span> (that's ~25g whey, ~35g chicken, ~4 eggs)</div>
+        <div>→ <strong style="color:var(--text)">Hydration:</strong> dehydration directly reduces muscle conductivity — electrode contact gets worse</div>
+        <div>→ <strong style="color:var(--text)">Sun or D3:</strong> SCI patients are chronically Vitamin D deficient (~70%+ in literature) — affects neuromuscular junction function directly</div>
+      </div>
+      <div class="tip" style="margin-top:10px">
+        <strong>💡 Why this works</strong>
+        Skeletal muscle is ~60% protein by dry weight. Without adequate substrate, satellite cells can't fuse into existing fibers even if they're activated. This isn't a supplement issue — it's a construction materials issue. Fix the materials first.
+      </div>
+      <div style="margin-top:12px">
+        <a href="nutrition.html" style="color:var(--accent);font-size:0.88rem;font-weight:600">→ Build your regional diet plan + budget supplement ladder on the Nutrition page</a>
+      </div>
+    </div>
+
+    <!-- L1 -->
+    <div style="margin-bottom:22px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="background:#001a0d;border:1px solid var(--accent2);color:var(--accent2);border-radius:6px;padding:2px 12px;font-size:0.78rem;font-weight:700;white-space:nowrap">LEVEL 1 · ~$25/mo · Strong evidence</div>
+        <span style="color:var(--text);font-weight:600">Creatine + Vitamin D + Magnesium + daily passive NMES</span>
+      </div>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:8px">These aren't supplements — they're deficiency corrections that nearly every chronic SCI patient needs. Creatine monohydrate is the most evidence-backed legal compound for atrophied muscle: it replenishes phosphocreatine in motor units that fire rarely, directly increasing the energy available on the next stimulation attempt.</p>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:12px 16px;font-size:0.85rem;line-height:2">
+        <div>→ <strong style="color:var(--text)">Creatine monohydrate:</strong> <span style="color:var(--accent2)">5g/day</span>, no loading needed. ~$12/month. Studies on SCI populations show preservation of lean mass and motor unit excitability.</div>
+        <div>→ <strong style="color:var(--text)">Vitamin D3:</strong> <span style="color:var(--accent2)">2000–4000 IU/day</span> (~$8/month). Directly upregulates calcium handling in muscle fibers — the same calcium release that triggers contraction.</div>
+        <div>→ <strong style="color:var(--text)">Magnesium glycinate:</strong> <span style="color:var(--accent2)">300–400mg/day</span> (~$10/month). Mg is the cofactor for ATP hydrolysis — every muscle contraction burns ATP. Low Mg = low force output per pulse.</div>
+        <div>→ <strong style="color:var(--text)">Daily passive NMES:</strong> <span style="color:var(--accent2)">20 min/day</span> on the same $30 TENS unit you already have. No bike. Just electrodes on quads, steady 35Hz. This alone has been shown to slow atrophy and restore some motor unit excitability in chronic denervation patients. (Kern 2010, Carraro 2010)</div>
+      </div>
+    </div>
+
+    <!-- L2 -->
+    <div style="margin-bottom:22px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="background:#1a100a;border:1px solid var(--warn);color:var(--warn);border-radius:6px;padding:2px 12px;font-size:0.78rem;font-weight:700;white-space:nowrap">LEVEL 2 · ~$50/mo · Moderate evidence</div>
+        <span style="color:var(--text);font-weight:600">HMB + Omega-3 + increase NMES duration</span>
+      </div>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:8px">Once the basic substrate issues are addressed, these two compounds attack the problem from the opposite end — suppressing muscle protein breakdown rather than increasing synthesis. In immobilized populations, breakdown is the dominant force. Slow the breakdown and the net equation tips toward retention.</p>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:12px 16px;font-size:0.85rem;line-height:2">
+        <div>→ <strong style="color:var(--text)">HMB (β-Hydroxy β-methylbutyrate):</strong> <span style="color:var(--accent2)">3g/day split across meals</span> (~$30/month). Leucine metabolite. Directly inhibits the ubiquitin-proteasome pathway — the primary mechanism of immobilization atrophy. Specifically studied in bedbound and immobilized patients. Most effective population: people who can't do voluntary exercise.</div>
+        <div>→ <strong style="color:var(--text)">Omega-3 (EPA + DHA):</strong> <span style="color:var(--accent2)">2–4g/day combined EPA+DHA</span> (~$20/month). Directly increases muscle protein synthesis rate in elderly and atrophied muscle (Smith 2011, Lalia 2017). Also anti-inflammatory — relevant for the chronic systemic inflammation SCI creates.</div>
+        <div>→ <strong style="color:var(--text)">NMES sessions:</strong> scale up to <span style="color:var(--accent2)">2× daily, 30 min each</span>. The evidence on denervated muscle (Kern 2010) used this density and showed measurable fiber type preservation over 12 months.</div>
+      </div>
+    </div>
+
+    <!-- L3 -->
+    <div style="margin-bottom:22px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="background:#160a1a;border:1px solid #9b59f0;color:#9b59f0;border-radius:6px;padding:2px 12px;font-size:0.78rem;font-weight:700;white-space:nowrap">LEVEL 3 · ~$80 one-time · Emerging evidence</div>
+        <span style="color:var(--text);font-weight:600">Blood flow restriction (BFR)</span>
+      </div>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:8px">BFR cuffs inflate around the proximal thigh (~160–180 mmHg), creating partial venous occlusion during whatever movement is possible. With passive cycling or NMES-assisted movement, BFR amplifies the anabolic response by accumulating metabolites (lactate, H⁺) that locally trigger mTOR signaling and satellite cell activation — the same pathway that high-load exercise triggers, but without the mechanical load. This is one of the few interventions that can drive satellite cell fusion in a partially-loaded population.</p>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:12px 16px;font-size:0.85rem;line-height:2">
+        <div>→ <strong style="color:var(--text)">Hardware:</strong> SAGA BFR cuffs ($60–80, re-use indefinitely) or blood pressure cuff as a rough substitute</div>
+        <div>→ <strong style="color:var(--text)">Protocol:</strong> 160–180 mmHg on proximal thigh. NMES session while cuffed. 4 sets of 5 min on / 3 min off. Release fully between sets.</div>
+        <div>→ <strong style="color:var(--text)">Contraindication:</strong> don't use BFR if there's a DVT history in that limb, active pressure sores near the cuff site, or peripheral vascular disease. SCI increases DVT risk — clarify this with your care team first.</div>
+      </div>
+      <div class="safety" style="margin-top:10px">
+        <strong>⚠ Safety — autonomic dysreflexia (injuries T6 and above)</strong>
+        BFR creates a pressure stimulus. In high thoracic and cervical injuries, this can trigger autonomic dysreflexia — the hypertensive crisis response. Start with low cuff pressure (120 mmHg), monitor for signs (headache, flushing, sweating above the level of injury, bradycardia), and release immediately if any appear. This is a known risk; it doesn't mean don't try — it means do the first session with a second person present and monitored BP.
+      </div>
+    </div>
+
+    <!-- L4 -->
+    <div style="margin-bottom:8px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="background:#1a0d08;border:1px solid var(--danger);color:var(--danger);border-radius:6px;padding:2px 12px;font-size:0.78rem;font-weight:700;white-space:nowrap">LEVEL 4 · Open questions · Research frontier</div>
+        <span style="color:var(--text);font-weight:600">Muscle cell regrowth in chronic SCI atrophy — what we don't know yet</span>
+      </div>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:12px">This is the honest edge of what the literature covers. Satellite cell activation in chronically denervated SCI muscle is genuinely understudied. Here's what the research shows exists, what's missing, and what the community could actually contribute data on:</p>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:16px 18px;font-size:0.85rem">
+        <div style="margin-bottom:14px">
+          <strong style="color:var(--text)">What we know:</strong>
+          <div style="color:var(--muted);line-height:2;margin-top:4px">
+            → Satellite cells are quiescent but present in chronically atrophied SCI muscle (Verdijk 2012, Kern 2014)<br>
+            → Mechanical loading is the primary activator under normal conditions — that's absent in SCI quads<br>
+            → NMES can partially substitute for mechanical loading as a satellite cell activation signal, but dose is unclear<br>
+            → Myostatin (the primary inhibitor of muscle growth) is elevated after SCI — it's suppressing the growth response<br>
+            → IGF-1 (the primary promoter) is depressed after SCI — the accelerator is off and the brake is on simultaneously
+          </div>
+        </div>
+        <div style="margin-bottom:14px">
+          <strong style="color:var(--text)">What nobody has published adequately:</strong>
+          <div style="color:var(--muted);line-height:2;margin-top:4px">
+            → Dose-response curve for NMES + nutrition combined on satellite cell number in chronic (&gt;5yr) SCI<br>
+            → Whether BFR + NMES combination drives satellite cell fusion in complete vs incomplete injury<br>
+            → Optimal leucine timing relative to NMES session (pre, intra, or post) for maximum MPS triggering<br>
+            → Long-term myostatin levels in patients doing regular NMES vs not — is there a trained suppression effect?<br>
+            → Whether pre-injury athlete status (higher baseline satellite cell density) survives chronic atrophy
+          </div>
+        </div>
+        <div>
+          <strong style="color:var(--accent2)">What this community could actually document:</strong>
+          <div style="color:#7ee787;line-height:2;margin-top:4px">
+            → TENS response test results before and after running the Level 0–2 stack for 8 weeks — with dates, muscle groups, current levels<br>
+            → Thigh circumference measurements every 4 weeks during NMES protocol (proxy for cross-sectional area)<br>
+            → Dietary protein logs + TENS response threshold over time<br>
+            → n=1 case reports with consistent methodology are enough to justify a formal RCT proposal<br>
+            → <a href="https://github.com/TimeLordRaps/race-to-walk-again/issues" style="color:var(--accent)">Open an issue</a> with "NMES-atrophy-data" label — we're building the dataset
+          </div>
+        </div>
+      </div>
+      <p style="color:var(--muted);font-size:0.82rem;margin-top:12px;font-style:italic">
+        The reason this is Level 4 isn't because it's less important — it's because it requires the most patience and the least certainty about outcomes. Levels 0–2 will very likely improve your TENS response. Level 3 might. Level 4 is where you become a contributor to the research, not just a recipient of it.
+      </p>
+    </div>
+
+    <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:8px;">
+      <p style="font-size:0.85rem;color:var(--muted)">After 6–8 weeks on Level 0–2: <strong style="color:var(--text)">re-run the TENS test from Step 1.</strong> Most people who failed initially will have a measurable response at this point. If still no kick: continue NMES + nutrition protocol, add BFR, and consider the Level 4 documentation path. The circuit isn't gone — it's quiet.</p>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">2</div>
+      <div class="step-title">Get the bike and secure your feet</div>
+    </div>
+    <div class="step-body">
+      <p>Now that you know your quads respond, get a bike. Find a used recumbent stationary bike ($30–80 on Facebook Marketplace or Craigslist). Recumbent is better than upright for SCI — lower seat, easier transfer from a wheelchair, natural leg position with gravity helping you stay seated.</p>
+      <p>If you already have an upright bike, put it on a magnetic trainer stand ($25–40). Both work.</p>
+      <div class="safety">
+        <strong>⚠ Safety — Foot Security</strong>
+        Your feet must be secured to the pedals before any stimulation. When your quad fires, your whole leg extends — if your foot isn't strapped in, it will come off the pedal and the crank will swing free. Use rigid caged pedals with a velcro ankle strap over the top. No exceptions. Test it: try to pull your foot off with your hand. If it comes free, fix it before proceeding.
+      </div>
+      <p>Also consider a lap belt or hip strap if your trunk control is limited. A simple climbing harness chest strap zip-tied to the seat back works well. Test that you can sit stably on the bike for 5 minutes before adding any electronics.</p>
+      <div class="tip">
+        <strong>💡 Tip — Transfer height</strong>
+        Recumbent bikes with seats close to wheelchair height make transfers much easier and safer. Look for ones where the seat is 16–19 inches off the ground. Bring a measuring tape to whoever's selling it.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">3</div>
+      <div class="step-title">Wire the angle sensor to the crank</div>
+    </div>
+    <div class="step-body">
+      <p>This is what makes SparkCycle work instead of just shocking you randomly. The Hall effect sensor reads a magnet on the crank arm and tells the Arduino where in the rotation you are. Each leg's quads fire in the correct phase — right quad from 350° to 90°, left quad from 170° to 270°.</p>
+      <div class="diagram">
+<span class="comment">── CRANK ARM ──────────────────────────────────────────────</span><br>
+<br>
+  Attach a 6mm neodymium magnet to the crank arm with epoxy or tape.<br>
+  (The magnet spins with the crank.)<br>
+<br>
+  Mount an A3144 Hall sensor in a fixed position on the frame,<br>
+  ~3mm gap from the magnet path. Point the flat face at the magnet.<br>
+<br>
+<span class="comment">── SENSOR WIRING ──────────────────────────────────────────</span><br>
+<br>
+  A3144 Pin 1 (VCC) ──→ Arduino 5V<br>
+  A3144 Pin 2 (GND) ──→ Arduino GND<br>
+  A3144 Pin 3 (OUT) ──→ Arduino D2 (with 10kΩ pullup to 5V)<br>
+<br>
+<span class="comment">── TEST ───────────────────────────────────────────────────</span><br>
+<br>
+  Open Arduino Serial Monitor at 115200 baud.<br>
+  Spin the crank by hand.<br>
+  You should see "HALL pulse" printed once per revolution.<br>
+  If you see it: <span class="safe">sensor is working ✓</span>
+      </div>
+      <p>For budget builds: 5 sensors at 72° spacing gives enough resolution to distinguish quad-on vs quad-off phase. For a cleaner build: one AS5048A magnetic rotary encoder on the bottom bracket axle gives continuous angle. Both work fine.</p>
+      <div class="tip">
+        <strong>💡 Tip — First verify by hand</strong>
+        Before attaching anything to your body, spin the crank by hand and confirm the Hall sensor fires in the Serial Monitor. This takes 5 minutes and prevents troubleshooting with electrodes on.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">4</div>
+      <div class="step-title">Wire the optocoupler board — the safety layer</div>
+    </div>
+    <div class="step-body">
+      <p>This step is non-negotiable. The optocoupler board creates optical isolation between the Arduino (powered by a computer or USB charger) and the stimulator (connected to your body). A direct connection could create a ground loop through you. The $9 board prevents this completely.</p>
+      <div class="diagram">
+<span class="comment">── ISOLATION LAYER ────────────────────────────────────────</span><br>
+<br>
+  Arduino D8  ──→ Relay Board CH1 IN  <span class="safe">(optical isolation)</span>  Relay CH1 OUT ──→ Stimulator CH1 trigger<br>
+  Arduino D9  ──→ Relay Board CH2 IN  <span class="safe">(optical isolation)</span>  Relay CH2 Out ──→ Stimulator CH2 trigger<br>
+  Arduino D10 ──→ Relay Board CH3 IN  <span class="safe">(optical isolation)</span>  Relay CH3 Out ──→ Stimulator CH3 trigger<br>
+  Arduino D11 ──→ Relay Board CH4 IN  <span class="safe">(optical isolation)</span>  Relay CH4 Out ──→ Stimulator CH4 trigger<br>
+<br>
+  Arduino GND ──→ Relay Board logic GND<br>
+  Arduino 5V  ──→ Relay Board VCC<br>
+<br>
+<span class="danger-line">  ✗ NEVER connect Arduino GND to stimulator output ground</span><br>
+<span class="safe">  ✓ The optocoupler board is the only connection between the two systems</span>
+      </div>
+      <div class="safety">
+        <strong>⚠ Safety — Isolation is everything</strong>
+        The stimulator's output channels are floating — they see only your body. The Arduino is referenced to USB/wall power ground. These two grounds must never meet. The optical isolation board costs $9 and makes this irrelevant. If you skip it and there's ever a fault, the path of least resistance is through you. Buy the board.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">5</div>
+      <div class="step-title">Flash the firmware and test without electrodes</div>
+    </div>
+    <div class="step-body">
+      <p>Download <a href="../diy_fes_bike/firmware/fes_controller.ino" style="color:var(--accent)">fes_controller.ino</a> from this repo and flash it to your Arduino Nano using the Arduino IDE (free, arduino.cc).</p>
+      <div class="code-block">
+<span class="comment">// What the firmware does:</span><br>
+// 1. Waits for "GO" command on Serial (safety — nothing fires until you say so)<br>
+// 2. Reads Hall sensor pulses to track RPM and crank angle<br>
+// 3. Fires relay channels at correct phase windows<br>
+// 4. TIMEOUT: if no crank movement for 5 seconds → kills all channels automatically<br>
+// 5. "STOP" command → kills all channels immediately<br>
+<br>
+<span class="comment">// To test without electrodes:</span><br>
+// 1. Open Serial Monitor at 115200 baud<br>
+// 2. Send "GO"<br>
+// 3. Spin crank by hand<br>
+// 4. Watch output: RPM, angle, channel states<br>
+// 5. Send "STOP" — verify all channels show 0
+      </div>
+      <div class="tip">
+        <strong>💡 Tip — LED indicator</strong>
+        Pin D13 blinks at your pedaling cadence. Spin the crank and watch the built-in LED blink. If it blinks — the sensor loop is working. This is your go/no-go for everything else.
+      </div>
+      <div class="safety">
+        <strong>⚠ Safety — Test without body connection first</strong>
+        Confirm the relay board clicks in the correct pattern (you'll hear it) before connecting to the stimulator. Confirm the stimulator triggers correctly with a multimeter on the trigger inputs before connecting electrodes to your skin. Set stimulator current to zero before connecting. Then increase from zero.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">6</div>
+      <div class="step-title">First session — 10 minutes, not 30</div>
+    </div>
+    <div class="step-body">
+      <p>First session is a calibration. Not a workout. You're learning how your body responds to this setup, not hitting a training dose yet.</p>
+      <div class="checklist">
+        <li><div class="check-box"></div><div>Transfer onto bike. Secure feet in cages. Verify you can't pull a foot free.</div></li>
+        <li><div class="check-box"></div><div>Apply electrodes to both quads (see placement in Step 2). Press firmly. All four corners of each electrode should be flat.</div></li>
+        <li><div class="check-box"></div><div>Connect electrode leads to stimulator. Set stimulator to: 35 Hz, 300 μs, 0 mA.</div></li>
+        <li><div class="check-box"></div><div>Open Serial Monitor. Send "GO". Spin crank manually — verify channels fire at correct phases.</div></li>
+        <li><div class="check-box"></div><div>With crank at right-quad position (~30°), slowly increase right channel current until you see a visible leg kick. Note the threshold mA. Reduce back to zero.</div></li>
+        <li><div class="check-box"></div><div>Repeat for left quad.</div></li>
+        <li><div class="check-box"></div><div>Set both channels to 80% of your threshold mA. Start the crank manually. Let the FES take over.</div></li>
+        <li><div class="check-box"></div><div>Ride for <strong>10 minutes maximum</strong>. Watch for skin response under electrodes. Note any discomfort.</div></li>
+        <li><div class="check-box"></div><div>Send "STOP" or just stop pedaling (timeout kicks in at 5 seconds).</div></li>
+        <li><div class="check-box"></div><div>Remove electrodes. Check skin. Minor redness at electrode edges is normal. Significant redness, blistering, or pain is not — reduce current next session.</div></li>
+      </div>
+      <div class="safety">
+        <strong>⚠ Safety — Have someone present for the first session</strong>
+        The first time you run this, have another person in the room who can send "STOP" or disconnect power if anything unexpected happens. After you know how your setup responds, you can run it solo.
+      </div>
+      <div class="tip">
+        <strong>💡 What success looks like</strong>
+        Both quads contracting in alternating pattern. Cranks turning with visible effort. Even if the cadence is slow (10–20 RPM), the cycle is happening. That's the signal going where it needs to go.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 7 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">7</div>
+      <div class="step-title">Training protocol — building to the BDNF dose</div>
+    </div>
+    <div class="step-body">
+      <p>The research dose that shows BDNF upregulation and meaningful neuroplasticity signal is <strong>30 minutes × 3–5 sessions per week</strong>. You don't get there on day one. Ramp slowly — your skin, muscles, and overall system need to adapt.</p>
+      <div class="checklist">
+        <li><div class="check-box"></div><div><span class="week-label">Weeks 1–2</span> 10–15 min, 3×/week. Focus on electrode placement consistency and current calibration.</div></li>
+        <li><div class="check-box"></div><div><span class="week-label">Weeks 3–4</span> 20 min, 4×/week. Add hamstring channels if quad timing is stable and comfortable.</div></li>
+        <li><div class="check-box"></div><div><span class="week-label">Week 5+</span> 30 min, 5×/week. This is the target training dose. The BDNF literature uses this as the floor for measurable effect.</div></li>
+        <li><div class="check-box"></div><div><span class="week-label">Month 2+</span> Optional: add glute channels. Log session data (RPM, duration, current levels) — the trend over time matters.</div></li>
+      </div>
+      <p style="margin-top:16px">The cadence doesn't need to be high. 20–40 RPM drives the CPG (central pattern generator) circuits effectively. 40+ RPM starts to look like actual cycling. Both are valid. Both send signal.</p>
+      <div class="tip">
+        <strong>💡 Log everything</strong>
+        Notes app, paper, spreadsheet — doesn't matter. Date, duration, RPM range, current level, anything you noticed. Trends over 4–8 weeks are where the data lives.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <hr class="divider">
+  <div class="section-header">
+    <span class="icon">⚙️</span> Motor Assist
+    <span class="motor-badge">OPTIONAL ADD-ON</span>
+  </div>
+
+  <p style="color:var(--muted);margin-bottom:24px;font-size:0.95rem">
+    A small motor on the crank spindle — controlled by a thumb throttle on the handlebar — can help maintain pedaling rhythm when FES alone isn't producing enough torque, or during rest intervals when you want to keep the legs moving passively. Think of it as power steering for the crank. You control the assist level; the FES still drives the muscle timing.
+  </p>
+
+  <!-- MOTOR STEP A -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">A</div>
+      <div class="step-title">Motor assist hardware</div>
+    </div>
+    <div class="step-body">
+      <table class="parts-table">
+        <thead>
+          <tr><th>Part</th><th>What it does</th><th>Source</th><th>Cost</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>24V DC gear motor (25–50W)</strong><br><small style="color:var(--muted)">with encoder output preferred</small></td>
+            <td>Drives the crank shaft via a chain or belt coupling. Low RPM, high torque = right spec for cycling assist.</td>
+            <td>Amazon, AliExpress — search "25W 24V gear motor"</td>
+            <td class="price">$35–55</td>
+          </tr>
+          <tr>
+            <td><strong>24V DC motor controller (PWM)</strong><br><small style="color:var(--muted)">BTS7960 or IBT-2 module</small></td>
+            <td>Lets the Arduino set motor speed via PWM signal. Handles up to 43A — massively oversized for this use, which means it runs cool and never fails.</td>
+            <td>Amazon "IBT-2 motor driver"</td>
+            <td class="price">$8</td>
+          </tr>
+          <tr>
+            <td><strong>Thumb throttle</strong><br><small style="color:var(--muted)">0–5V or 0–3.3V hall-effect type</small></td>
+            <td>Mounts on the handlebar. Outputs 0.8–4.2V proportional to thumb position. Arduino reads this as assist level 0–100%.</td>
+            <td>Amazon "ebike thumb throttle"</td>
+            <td class="price">$12</td>
+          </tr>
+          <tr>
+            <td><strong>24V 5Ah LiFePO4 battery pack</strong><br><small style="color:var(--muted)">or 6× 18650 cells in series</small></td>
+            <td>Powers the motor. LiFePO4 is safer than Li-ion for DIY — no thermal runaway risk.</td>
+            <td>Amazon — search "24V LiFePO4 5Ah battery"</td>
+            <td class="price">$45</td>
+          </tr>
+          <tr>
+            <td><strong>Chain or toothed belt coupling</strong></td>
+            <td>Connects motor output shaft to crank spindle. A simple #25 chain and two sprockets works fine at this torque level.</td>
+            <td>Amazon, local bike shop</td>
+            <td class="price">$15</td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="3"><strong>Motor assist add-on total</strong></td>
+            <td class="price">~$115</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="safety">
+        <strong>⚠ Safety — Motor direction</strong>
+        The motor must only drive the crank in the forward direction. Add a diode or one-way bearing on the coupling so the motor cannot backdrive you if it stalls or misfires. Test motor direction before coupling to the crank: the correct rotation should push the pedals in the forward (forward-cycling) direction when you squeeze the throttle.
+      </div>
+    </div>
+  </div>
+
+  <!-- MOTOR STEP B -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">B</div>
+      <div class="step-title">Throttle wiring and firmware</div>
+    </div>
+    <div class="step-body">
+      <div class="diagram">
+<span class="comment">── MOTOR ASSIST WIRING ────────────────────────────────────</span><br>
+<br>
+  Thumb throttle signal ──→ Arduino A0 (analog read 0–1023)<br>
+  Thumb throttle VCC   ──→ Arduino 5V<br>
+  Thumb throttle GND   ──→ Arduino GND<br>
+<br>
+  Arduino D5 (PWM) ──→ IBT-2 RPWM<br>
+  Arduino D6 (PWM) ──→ IBT-2 LPWM  <span class="comment">(set to 0 — forward only)</span><br>
+  Arduino D7       ──→ IBT-2 R_EN and L_EN <span class="comment">(enable pin)</span><br>
+<br>
+  IBT-2 B+ / B- ──→ 24V Battery<br>
+  IBT-2 M+  / M- ──→ Motor terminals<br>
+<br>
+<span class="safe">  Battery and motor are isolated from stimulator circuit entirely.</span><br>
+<span class="safe">  Shared Arduino ground is the only connection — this is safe.</span>
+      </div>
+
+      <p>The firmware reads the throttle analog value and maps it to a PWM duty cycle on the motor driver. At 0% throttle: motor off, FES does all the work. At 100%: motor provides full assist.</p>
+      <div class="code-block">
+<span class="comment">// Add to fes_controller.ino loop():</span><br>
+int throttle_raw = analogRead(A0);  <span class="comment">// 0–1023</span><br>
+int motor_pwm = map(throttle_raw, 150, 900, 0, 255);  <span class="comment">// calibrate deadband</span><br>
+motor_pwm = constrain(motor_pwm, 0, 255);<br>
+analogWrite(5, motor_pwm);  <span class="comment">// RPWM — forward only</span><br>
+analogWrite(6, 0);          <span class="comment">// LPWM always 0 (no reverse)</span>
+      </div>
+      <div class="tip">
+        <strong>💡 How to use motor assist</strong>
+        Start each session without assist while your FES is warming up. Add assist gradually if fatigue sets in or cadence drops below 15 RPM. The goal is to keep the crank moving — passive cycling still drives BDNF, still maintains muscle length and joint ROM. Assist doesn't mean cheating. It means staying in the game.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <hr class="divider">
+  <div class="section-header"><span class="icon">📂</span> All Files</div>
+
+  <div class="code-block">
+race-to-walk-again/<br>
+└── diy_fes_bike/<br>
+    ├── <a href="../diy_fes_bike/diy_fes_bike.py" style="color:var(--accent)">diy_fes_bike.py</a>          — parts list + stimulation timing algorithm (Python)<br>
+    ├── <a href="../diy_fes_bike/SAFETY.md" style="color:var(--accent)">SAFETY.md</a>                — full safety protocol<br>
+    └── firmware/<br>
+        └── <a href="../diy_fes_bike/firmware/fes_controller.ino" style="color:var(--accent)">fes_controller.ino</a>   — Arduino firmware (flash this to your Nano)
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <hr class="divider">
+  <div class="section-header"><span class="icon">📖</span> The science behind it</div>
+
+  <p style="color:var(--muted);font-size:0.92rem;line-height:1.9">
+    FES cycling is not experimental. It has been studied for 30+ years. The core findings are consistent:
+    <br><br>
+    <strong style="color:var(--text)">BDNF upregulation</strong> — Aerobic exercise (including FES cycling) elevates brain-derived neurotrophic factor. BDNF supports synaptic plasticity, axon sprouting, and motor circuit reorganization. The dose is ~30 min at sufficient intensity, 3–5×/week. (Vaynman et al. 2004, Cai et al. 2006)
+    <br><br>
+    <strong style="color:var(--text)">CPG entrainment</strong> — The lumbosacral spinal cord contains central pattern generators for locomotion. Even in complete SCI, these circuits remain intact below the injury. Rhythmic cycling input — whether voluntary or FES-driven — can drive these circuits and maintain their excitability. (Edgerton et al., Harkema et al.)
+    <br><br>
+    <strong style="color:var(--text)">Muscle maintenance</strong> — SCI causes rapid muscle atrophy and fat infiltration in paralyzed limbs. FES cycling slows this, maintains cross-sectional area, and improves insulin sensitivity. These matter for long-term health regardless of functional recovery outcomes.
+    <br><br>
+    <strong style="color:var(--text)">Pre-injury athletic history</strong> — Cyclists and runners have higher baseline CPG circuit weight (LTP-consolidated via years of training). The Hebbian decay after injury operates on a higher starting value. This means more circuit residue survives the same chronicity. Chronic injury ≠ exhausted circuit. See <a href="../signal_scaling_law.py" style="color:var(--accent)">signal_scaling_law.py</a> for the formal model.
+  </p>
+
+  <!-- Footer -->
+  <footer>
+    <p>SparkCycle is part of <a href="index.html">race-to-walk-again</a> — open-source SCI rehabilitation tooling.</p>
+    <p style="margin-top:8px">MIT License · Not medical advice · Built by people who understand the urgency</p>
+    <p style="margin-top:8px;font-size:0.78rem">Found an error? <a href="https://github.com/TimeLordRaps/race-to-walk-again/issues">Open an issue.</a> Made something better? <a href="https://github.com/TimeLordRaps/race-to-walk-again/pulls">Send a PR.</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Tips by Injury Level — Race to Walk Again</title>
+<meta name="description" content="Practical SCI tips organized by injury level. Adaptive equipment, transfers, respiratory, autonomic, bowel/bladder, and daily living strategies.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #060a12;
+    --surface: #0f1520;
+    --surface2: #151d2c;
+    --border: #1e293b;
+    --text: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --accent: #38bdf8;
+    --green: #4ade80;
+    --yellow: #facc15;
+    --purple: #a78bfa;
+    --orange: #fb923c;
+    --red: #f87171;
+    --teal: #2dd4bf;
+  }
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body { max-width: 960px; margin: 0 auto; padding: 48px 28px 100px; }
+
+  h1 { font-size: 2.2rem; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 8px; }
+  .page-sub { color: var(--text-secondary); margin-bottom: 32px; font-size: 1.05rem; }
+
+  .disclaimer {
+    background: var(--surface2);
+    border-left: 4px solid var(--yellow);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+  .disclaimer strong { color: var(--yellow); }
+
+  /* Level nav */
+  .level-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+  .level-nav a {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.15s;
+  }
+  .level-nav a:hover { background: var(--surface2); }
+  .level-nav a.cervical { border-color: var(--red); color: var(--red); }
+  .level-nav a.thoracic { border-color: var(--orange); color: var(--orange); }
+  .level-nav a.lumbar   { border-color: var(--green); color: var(--green); }
+  .level-nav a.sacral   { border-color: var(--teal); color: var(--teal); }
+
+  /* Level sections */
+  .level-section {
+    margin-bottom: 48px;
+    scroll-margin-top: 80px;
+  }
+  .level-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .level-header h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+  .level-tag {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .level-tag.tetra { background: rgba(248,113,113,0.15); color: var(--red); }
+  .level-tag.para  { background: rgba(251,146,60,0.15);  color: var(--orange); }
+  .level-tag.lower { background: rgba(74,222,128,0.15);  color: var(--green); }
+  .level-tag.sacral-tag { background: rgba(45,212,191,0.15); color: var(--teal); }
+
+  .level-summary {
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+  }
+
+  /* Category blocks */
+  .cat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+  }
+  .cat h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cat ul {
+    list-style: none;
+    padding: 0;
+  }
+  .cat li {
+    position: relative;
+    padding: 6px 0 6px 22px;
+    font-size: 0.92rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .cat li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .cat li strong { color: var(--accent); font-weight: 600; }
+
+  .cross-ref {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  /* General tips section */
+  .general-section {
+    margin-bottom: 48px;
+  }
+  .general-section h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+
+  /* Footer */
+  .site-footer {
+    text-align: center;
+    padding: 48px 0 0;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+  .site-footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    body { padding: 24px 16px 80px; }
+    h1 { font-size: 1.6rem; }
+    .cat { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Community Tips by Injury Level</h1>
+<p class="page-sub">
+  Practical knowledge from the SCI community. Adaptive equipment, transfers, respiratory care,
+  autonomic management, and the tricks nobody tells you until you've been living it.
+</p>
+
+<div class="disclaimer">
+  <strong>Not medical advice.</strong> These tips are collected from community experience and published
+  rehabilitation literature. Every injury is different. Work with your PT, OT, and physiatrist.
+  See the <a href="../protocols.html" style="color:var(--yellow)">Protocol Database</a> for evidence-rated clinical protocols.
+</div>
+
+<!-- ═══ LEVEL NAV ═══ -->
+<div class="level-nav">
+  <a href="#c1-c3" class="cervical">C1–C3</a>
+  <a href="#c4" class="cervical">C4</a>
+  <a href="#c5" class="cervical">C5</a>
+  <a href="#c6" class="cervical">C6</a>
+  <a href="#c7" class="cervical">C7</a>
+  <a href="#t1-t5" class="thoracic">T1–T5</a>
+  <a href="#t6-t12" class="thoracic">T6–T12</a>
+  <a href="#l1-l2" class="lumbar">L1–L2</a>
+  <a href="#l3-l5" class="lumbar">L3–L5</a>
+  <a href="#s1-s5" class="sacral">S1–S5</a>
+  <a href="#general">General</a>
+</div>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  C1–C3: HIGH CERVICAL / VENTILATOR-DEPENDENT -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="level-section" id="c1-c3">
+  <div class="level-header">
+    <h2>C1 – C3</h2>
+    <span class="level-tag tetra">High Tetraplegia</span>
+  </div>
+  <p class="level-summary">
+    Complete loss of motor/sensory below the neck. Ventilator-dependent (phrenic nerve at C3-C5 affected).
+    Preserved: head/neck control (varies), speech (with trach), facial muscles, eye control.
+  </p>
+
+  <div class="cat">
+    <h3>🫁 Respiratory</h3>
+    <ul>
+      <li><strong>Phrenic nerve pacers</strong> can replace or supplement mechanical ventilation for many C1-C3 injuries — ask about diaphragm pacing evaluation early</li>
+      <li><strong>Glossopharyngeal breathing</strong> ("frog breathing") — gulping air with throat muscles to stack breaths on top of ventilator cycles. Adds emergency tidal volume if vent disconnects</li>
+      <li>Keep a <strong>manual resuscitation bag (Ambu bag)</strong> attached to the chair at all times. Vent failure is a when, not an if</li>
+      <li><strong>Mechanical insufflation-exsufflation</strong> (CoughAssist) for secretion clearance — more effective than manual quad coughing at this level</li>
+      <li>Humidity matters — cold dry air thickens secretions. Heated humidifier on vent circuit, room humidifier in bedroom</li>
+      <li><strong>Abdominal binder</strong> improves sitting respiratory mechanics by supporting diaphragm position even when diaphragm is paced</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🎮 Control & Access</h3>
+    <ul>
+      <li><strong>Sip-and-puff</strong> wheelchair control — the gold standard for C1-C3. Practice pressure modulation for proportional speed control, not just on/off</li>
+      <li><strong>Head array systems</strong> (3-switch or proportional) as sip-and-puff alternative — better for people who find breath control fatiguing</li>
+      <li><strong>Eye tracking</strong> for computer access — Tobii Dynavox or similar. Set up a dedicated mounting arm, not a laptop balanced on a tray</li>
+      <li>Voice control: <strong>Dragon NaturallySpeaking</strong> or built-in OS voice control for computer. Set up voice-activated smart home (lights, TV, doors, thermostat)</li>
+      <li><strong>Environmental control units (ECU)</strong> — consolidate everything into one system. IR, Bluetooth, Z-Wave. One interface to rule them all</li>
+      <li>Mouth stick for touchscreen — silicone tip, angled for comfort. Keep multiple around the house</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🛏️ Skin & Positioning</h3>
+    <ul>
+      <li><strong>Pressure mapping</strong> on wheelchair cushion — get a baseline map and re-check every 6 months. Sensation is gone, pressure ulcers are the #1 preventable complication</li>
+      <li>Power tilt-in-space wheelchair: <strong>tilt every 15-30 minutes</strong>. Set a timer on the chair controller if available</li>
+      <li>Mattress: alternating pressure or low-air-loss. Standard mattress is a pressure ulcer factory at this level</li>
+      <li>Night turning: every 2 hours minimum. Caregiver schedule or powered turning bed (e.g., Freedom Bed)</li>
+      <li>Check bony prominences daily: <strong>sacrum, ischial tuberosities, heels, occiput, ears</strong> — mirror or caregiver visual check</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🧠 Autonomic Dysreflexia</h3>
+    <ul>
+      <li><strong>AD emergency kit</strong> always within reach: nitroglycerin paste or nifedipine capsules (bite-and-swallow), BP monitor</li>
+      <li>If BP spikes above 20-40mmHg over baseline with pounding headache, flushing, sweating above injury: <strong>sit up, loosen clothing, check bladder (kinked catheter?), check bowels, check skin</strong></li>
+      <li>AD trigger checklist in priority order: full bladder > full bowel > skin issue > tight clothing > UTI > ingrown toenail (yes, really)</li>
+      <li>Educate every caregiver, nurse, ER doctor. Print an AD card for the wallet. Many ER staff have never seen it</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  C4 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="level-section" id="c4">
+  <div class="level-header">
+    <h2>C4</h2>
+    <span class="level-tag tetra">Tetraplegia</span>
+  </div>
+  <p class="level-summary">
+    The phrenic nerve boundary. Some diaphragm function may be preserved (partial C4 = may breathe independently).
+    Preserved: head/neck, shoulder shrug (trapezius via C3-C4), some deltoid/bicep trace.
+    Key muscles: upper trapezius, levator scapulae, diaphragm (partial).
+  </p>
+
+  <div class="cat">
+    <h3>🫁 Respiratory</h3>
+    <ul>
+      <li>C4 is the <strong>phrenic nerve watershed</strong> — the difference between breathing on your own and needing a vent often comes down to millimeters of cord sparing at C3-C5</li>
+      <li>Even with independent breathing, <strong>vital capacity is ~20-40% of normal</strong>. Respiratory infections are the #1 cause of rehospitalization. Incentive spirometry daily</li>
+      <li><strong>Assisted cough techniques</strong>: quad coughing (therapist/caregiver pushes diaphragm during cough attempt). Practice the timing until it's automatic</li>
+      <li>Get a <strong>pulse oximeter</strong> on the nightstand. Nocturnal desaturation is common and silent. If SpO2 drops below 90% regularly, ask about BiPAP</li>
+      <li><strong>Flu shot, pneumonia vaccine, COVID boosters</strong> — not optional at this level. A respiratory infection that's a nuisance for able-bodied is a hospitalization for C4</li>
+      <li>Singing and sustained vocalization exercises double as respiratory training</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>♿ Mobility & Control</h3>
+    <ul>
+      <li>Power wheelchair with <strong>chin control or head array</strong> — sip-and-puff also works but chin control preserves breath capacity for those with marginal respiratory function</li>
+      <li>A <strong>golf ball</strong> attached to the end of a power chair joystick can dramatically improve chin/cheek control — larger surface area, rounder profile, no sharp edges. Cheap mod, significant improvement</li>
+      <li>Tilt, recline, elevating leg rests, and power seat elevation are not luxury features — they're <strong>medical necessities</strong> for pressure relief, AD management, and eye-level social interaction</li>
+      <li><strong>Balanced forearm orthosis (BFO / mobile arm support)</strong> mounted on wheelchair — uses gravity-eliminated plane to allow limited arm movement from shoulder shrug and any trace deltoid</li>
+      <li>Shoulder shrug is your most powerful remaining voluntary movement — OT can train <strong>shoulder-driven adaptive techniques</strong> for switch access, phone, tablet</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🍽️ Daily Living</h3>
+    <ul>
+      <li>Adaptive phone/tablet mount: <strong>gooseneck clamp</strong> on wheelchair armrest, controlled by voice + mouth stick. Practice voice assistant wake words until they're reflexive</li>
+      <li>Meal setup: <strong>everything within head-controlled reach</strong>. Robotic feeding arms exist (Obi, Neater Eater) — insurance may cover with documentation of need</li>
+      <li><strong>Suprapubic catheter</strong> often preferred over indwelling urethral at this level — lower UTI rate long-term, easier for caregivers, less AD triggering</li>
+      <li>Temperature regulation is impaired — the body can't sweat or shiver below the injury. <strong>Layer strategy</strong>: dress for the environment, not for sensation. Carry a thermometer</li>
+      <li><strong>Standing frame program</strong> — even without voluntary movement, passive standing (with support) maintains bone density, improves bowel function, and reduces spasticity</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>⚡ Electrical Stimulation</h3>
+    <ul>
+      <li><strong>FES (functional electrical stimulation) cycling</strong> — even at C4, lower extremity muscles respond to electrical stimulation. Maintains muscle mass, improves circulation, reduces DVT risk</li>
+      <li><strong>Phrenic nerve stimulation</strong> for respiratory conditioning — even if not vent-dependent, phrenic stim can improve vital capacity and cough strength</li>
+      <li>FES for upper extremity: surface electrodes on deltoid and biceps for <strong>gravity-eliminated reaching exercises</strong> — won't produce functional reach but supports neuroplasticity</li>
+      <li>Ask about <strong>epidural stimulation clinical trials</strong> — multiple centers now showing respiratory improvement with cervical epidural stim in C3-C5 injuries</li>
+    </ul>
+    <span class="cross-ref">→ See <a href="../sim/" style="color:var(--accent)">SpineCap Simulator</a> for Breathing Cap placement at C4</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  C5 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="level-section" id="c5">
+  <div class="level-header">
+    <h2>C5</h2>
+    <span class="level-tag tetra">Tetraplegia</span>
+  </div>
+  <p class="level-summary">
+    The "biceps level." Independent breathing. Shoulder flexion/abduction (deltoid), elbow flexion (biceps).
+    No wrist extension, no hand/finger function. The first level where manual wheelchair is sometimes possible (flat surfaces, short distances).
+  </p>
+
+  <div class="cat">
+    <h3>💪 Function & Equipment</h3>
+    <ul>
+      <li><strong>Universal cuff</strong> (utensil holder strapped to palm) — the single most important adaptive device at C5. Holds fork, pen, toothbrush, phone stylus. Get several</li>
+      <li><strong>Wrist-driven flexor hinge splint (tenodesis splint)</strong> — even without wrist extension, therapists can train passive tenodesis grip. Wrist drops = fingers close. Gravity assists</li>
+      <li>Power wheelchair for community distances, <strong>lightweight manual chair with rim projections</strong> for indoor/exercise. Rim coatings (rubber dip) help with limited grip</li>
+      <li><strong>Deltoid and biceps are your engines</strong> — protect them. Overuse shoulder injuries are extremely common. Rotator cuff strengthening should be a permanent program</li>
+      <li>Sliding board transfers: possible with assist or independently with practice. <strong>Build up transfer technique slowly</strong> — shoulder preservation is more important than speed</li>
+      <li><strong>Long-handled reacher</strong> with trigger grip adapted to universal cuff — extends functional reach from wheelchair</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🏠 Home Setup</h3>
+    <ul>
+      <li>Kitchen: <strong>lowered counters, front-loading appliances, lever handles</strong> on everything. Stove with front controls (not rear-mounted)</li>
+      <li>Bathroom: <strong>roll-in shower, padded shower/commode chair, handheld showerhead on long hose</strong>. Wall-mounted soap dispenser at wheelchair height</li>
+      <li>Bed: <strong>hospital bed with power head/foot controls</strong>. Side rails for rolling. Trapeze bar optional but helps some people with repositioning</li>
+      <li>Door handles: all lever-style. Round doorknobs are the enemy. <strong>Lever adapters</strong> snap over existing knobs for ~$10</li>
+      <li>Light switches: <strong>rocker or touch style</strong>. Motion sensors in hallways/bathroom. Smart switches controlled by voice</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🧠 Neuroplasticity</h3>
+    <ul>
+      <li><strong>Activity-based restorative therapy (ABRT)</strong> — locomotor training, FES cycling, task-specific repetitive practice. The evidence for neuroplastic recovery is strongest in the first 1-2 years but gains are possible years later</li>
+      <li><strong>Mental imagery / motor visualization</strong> — imagine performing movements you can't do. fMRI studies show this activates motor cortex and supports circuit preservation</li>
+      <li>Any voluntary flicker below the injury level — even a toe twitch — is <strong>clinically significant</strong>. Report it. Get it tested. It may indicate incomplete injury with recovery potential</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  C6 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="level-section" id="c6">
+  <div class="level-header">
+    <h2>C6</h2>
+    <span class="level-tag tetra">Tetraplegia</span>
+  </div>
+  <p class="level-summary">
+    The game-changer level. Wrist extension (extensor carpi radialis) unlocks tenodesis grip — passive finger closure
+    when the wrist extends. Most independent of the cervical levels. Self-catheterization, independent transfers,
+    manual wheelchair, and adapted driving become realistic goals.
+  </p>
+
+  <div class="cat">
+    <h3>✊ Tenodesis Grip</h3>
+    <ul>
+      <li><strong>Tenodesis is your superpower at C6.</strong> When you extend your wrist, the finger flexor tendons passively shorten and the hand closes. Train this deliberately — it's functional grip without finger motors</li>
+      <li><strong>Never stretch your finger flexors.</strong> Therapists unfamiliar with SCI will try to "improve flexibility." Tight finger flexors = stronger tenodesis grip. Loose = useless hand. Educate every new therapist</li>
+      <li>Build tenodesis into every ADL: picking up objects, holding utensils, turning pages, operating a phone. The more you use it, the more precise it becomes</li>
+      <li><strong>Tenodesis-compatible phone case</strong>: loop-back case or ring holder. Wrist extension lifts/holds the phone. Practice until it's second nature</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>♿ Transfers & Wheelchair</h3>
+    <ul>
+      <li><strong>Independent transfers are the #1 functional goal at C6.</strong> Sliding board, depression transfer, or lateral scoot. Takes months of training. Worth every rep</li>
+      <li>Manual wheelchair: <strong>ultra-lightweight rigid frame</strong> (TiLite, RGK, Quickie). Every pound matters when you're pushing with no triceps. Get the lightest frame insurance will cover, then appeal for better</li>
+      <li><strong>Quad grip rim coatings</strong> or rim projections (pegs). Textured push rims (Natural Fit, Surge LT) reduce the force needed per push</li>
+      <li>Power assist wheels (SmartDrive, e-motion) for hills and long distances — preserves shoulders while maintaining manual chair independence for flat surfaces</li>
+      <li>Transfer board: <strong>curved Beasy board</strong> or straight wooden board with tapered end. Non-slip strip on the wheelchair side. Practice on level surfaces before attempting car transfers</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🚗 Driving</h3>
+    <ul>
+      <li><strong>Adapted driving is achievable at C6.</strong> Hand controls (push-pull, push-right-angle, electronic), spinner knob, reduced-effort steering. Get evaluated at a certified driver rehabilitation center</li>
+      <li>Vehicle mods: <strong>lowered floor minivan</strong> with ramp for chair loading, or transfer to OEM seat + chair stowage (Braun, VMI, Rollx). Budget $40-80K for full van conversion</li>
+      <li>Start with a <strong>driving evaluation</strong> before purchasing equipment — the evaluator determines which controls and vehicle type match your function</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🩺 Bladder & Bowel</h3>
+    <ul>
+      <li><strong>Intermittent catheterization</strong> with adaptive grip: SpeediCath Compact with grip sleeve or Hollister VaPro no-touch. Self-catheterization is realistic at C6 with training</li>
+      <li>Bowel program: <strong>digital stimulation + suppository on a schedule</strong> (typically every day or every other day at same time). Consistency is everything. The bowel learns the schedule</li>
+      <li><strong>Diet + fluid management</strong> directly impacts bowel program effectiveness. High fiber, adequate water, timed meals. Talk to an SCI-specialized dietitian, not a general one</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  C7 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="level-section" id="c7">
+  <div class="level-header">
+    <h2>C7</h2>
+    <span class="level-tag tetra">Tetraplegia</span>
+  </div>
+  <p class="level-summary">
+    Triceps. The push-up level. Elbow extension means depression transfers, pressure relief push-ups,
+    and significantly easier wheelchair propulsion. Hand function still limited (no intrinsics) but
+    tenodesis is strong and some finger extension may be present.
+  </p>
+
+  <div class="cat">
+    <h3>💪 Function Gains</h3>
+    <ul>
+      <li><strong>Triceps change everything.</strong> Push-ups for pressure relief, stronger transfers, manual wheelchair on hills, reaching overhead. Triceps strengthening is the priority program</li>
+      <li><strong>Modified independence</strong> in most ADLs: dressing, bathing, meal prep, light housekeeping. Adapted but independent. This is the level where many people live alone successfully</li>
+      <li>Handwriting: <strong>built-up pen grip or wrist splint + pen holder</strong>. Typing is typically faster — invest in voice-to-text and keyboard skill training</li>
+      <li><strong>Wheelchair push-up pressure relief:</strong> 15-second lift every 15-30 minutes. Set a phone timer until it's habitual. This one habit prevents the #1 complication</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🏋️ Exercise & Sport</h3>
+    <ul>
+      <li><strong>Wheelchair sports</strong> become fully accessible: tennis, basketball, rugby, racing, handcycling. Sport-specific chairs are different from daily chairs — don't use your everyday chair for sports</li>
+      <li><strong>Handcycling</strong> for cardiovascular fitness — recumbent or upright. C7 has enough upper body strength for sustained endurance training. Aim for 30min 3x/week minimum</li>
+      <li>Gym access: <strong>cable machines and resistance bands</strong> are easier to set up independently than free weights. Adaptive grip gloves (Active Hands) for pulling exercises</li>
+      <li><strong>Swimming</strong> is excellent at C7 — triceps + biceps + deltoid = functional stroke. Water eliminates wheelchair-loading on joints. Heated pool preferred (thermoregulation)</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🔧 Advanced Equipment</h3>
+    <ul>
+      <li><strong>Tendon transfer surgery</strong>: if plateau'd at 1+ year post-injury, ask about surgical options. Brachioradialis to finger flexors can add active grip. Deltoid to triceps if triceps is weak</li>
+      <li><strong>FES implanted systems</strong> (e.g., Freehand/historical, newer BCI-FES combos) — limited availability but improving. Ask your physiatrist about current trials</li>
+      <li>Standing frame or standing wheelchair (Permobil F5, Levo): bone density, circulation, bowel motility, psychological benefit of eye-level interaction</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  T1–T5 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="level-section" id="t1-t5">
+  <div class="level-header">
+    <h2>T1 – T5</h2>
+    <span class="level-tag para">High Paraplegia</span>
+  </div>
+  <p class="level-summary">
+    Full upper extremity function including hand intrinsics (T1). No trunk control.
+    Still at risk for autonomic dysreflexia (above T6 splanchnic outflow).
+    Full manual wheelchair independence. Focus shifts to trunk stability and community mobility.
+  </p>
+
+  <div class="cat">
+    <h3>🪑 Trunk & Balance</h3>
+    <ul>
+      <li><strong>No abdominal or trunk extensor muscles</strong> — sitting balance is entirely from upper body compensation. Core wheelchair setup (dump, backrest angle) is critical</li>
+      <li><strong>Wheelchair backrest height matters enormously</strong>. Too high = restricts arm movement. Too low = no trunk support. Sweet spot is just below scapula inferior angle</li>
+      <li>Reaching forward or sideways shifts center of gravity — <strong>practice recovery from lean</strong> until it's reflexive. Falls from wheelchair are a real risk</li>
+      <li>Chest strap and/or pelvic belt: <strong>not a crutch, it's a tool</strong>. Use during sports, transfers over uneven terrain, vehicle transport</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🧠 Autonomic Dysreflexia (T1–T5 still at risk)</h3>
+    <ul>
+      <li>Injuries above T6: <strong>AD is still a risk</strong>. The splanchnic outflow (T5-T6) controls the largest vascular bed. Above it = uncontrolled sympathetic response below</li>
+      <li>Same protocol as cervical: sit up, check bladder, check bowel, loosen clothing, monitor BP. Keep nifedipine or nitro paste accessible</li>
+      <li><strong>AD during exercise is common</strong> at T1-T5 — bladder fills during workout, triggers AD. Catheterize before exercise sessions</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🏠 Independence</h3>
+    <ul>
+      <li><strong>Full independence in ADLs is the standard goal</strong>. Dressing, bathing, cooking, cleaning, driving, employment — all achievable with training and the right setup</li>
+      <li>Car transfer: <strong>sliding board into driver seat, wheelchair breakdown/stow behind seat or on roof rack</strong>. Or transfer + robot arm loader (Bruno, Braun Chair Topper)</li>
+      <li>Floor-to-wheelchair transfers: <strong>critical survival skill</strong>. If you fall, you need to get back up. Practice regularly — from carpet, from hard floor, from grass</li>
+      <li>Travel: <strong>rigid frame wheelchair + airline gate check</strong>. Document your chair dimensions. Bring tools for airline damage. File DOT complaint for every damage incident — it's the only thing that drives change</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  T6–T12 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="level-section" id="t6-t12">
+  <div class="level-header">
+    <h2>T6 – T12</h2>
+    <span class="level-tag para">Paraplegia</span>
+  </div>
+  <p class="level-summary">
+    Progressive trunk control as level descends. T6-T9: upper abdominals. T10-T12: full abdominals.
+    AD risk decreases below T6. Increasingly dynamic sitting balance. The focus shifts to
+    advanced mobility, community participation, and high-level wheelchair skills.
+  </p>
+
+  <div class="cat">
+    <h3>🪑 Trunk & Mobility</h3>
+    <ul>
+      <li>T10-T12: <strong>full abdominal control</strong>. Sitting balance is solid. Trunk rotation possible. This changes wheelchair skills dramatically — wheelies, curb cuts, rough terrain become accessible</li>
+      <li><strong>Wheelchair skills training:</strong> wheelies, curb ascent/descent, escalator technique (controversial but practiced), grass/gravel navigation. Ask for skills training beyond basic propulsion</li>
+      <li><strong>Lower backrest height</strong> as trunk control increases — frees shoulderblade movement, improves propulsion efficiency, looks less "medical"</li>
+      <li>Active wheelchair: rigid frame, <strong>camber for stability</strong> (3-5° for daily, more for sport). Proper axle position (forward = easier wheelie but less stable, back = more stable but harder wheelie)</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🦿 Standing & Walking</h3>
+    <ul>
+      <li><strong>Reciprocating gait orthosis (RGO)</strong> or hip-knee-ankle-foot orthosis (HKAFO) — allows therapeutic walking with crutches. Very energy-intensive. Better for exercise than community mobility</li>
+      <li><strong>Powered exoskeletons</strong> (ReWalk, Ekso, Indego): FDA-cleared for T4 and below. Standing, walking on flat surfaces. Not a wheelchair replacement — a therapeutic/exercise tool</li>
+      <li>FES-assisted ambulation: <strong>surface FES on quads + glutes + tibialis anterior</strong>. Combined with bracing, can produce functional indoor gait at T10-T12</li>
+      <li><strong>Body-weight-supported treadmill training (BWSTT)</strong>: locomotor training. Even without walking outcome, improves cardiovascular fitness, bone density, and spasticity management</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>⚡ Spasticity Management</h3>
+    <ul>
+      <li>Spasticity below the level is almost universal. Not always bad — <strong>spasticity in legs helps transfer, maintains muscle bulk, supports circulation</strong></li>
+      <li>When spasticity is problematic: <strong>baclofen (oral first, intrathecal pump if needed)</strong>. Pump requires surgical implant but gives targeted dosing with fewer systemic side effects</li>
+      <li><strong>Stretching program</strong>: daily range of motion for ankles, knees, hips. 30-second sustained stretch per joint. Caregiver-assisted or self (long strap around foot for hamstring stretch)</li>
+      <li>Sudden increase in spasticity = <strong>something is wrong below the level</strong>. UTI, skin breakdown, ingrown toenail, fracture. It's your body's alarm system. Investigate the cause, don't just medicate the spasm</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  L1–L2 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="level-section" id="l1-l2">
+  <div class="level-header">
+    <h2>L1 – L2</h2>
+    <span class="level-tag lower">Low Paraplegia</span>
+  </div>
+  <p class="level-summary">
+    Full trunk control. Hip flexion (iliopsoas, L1-L2). Some hip adduction.
+    No quadriceps yet. Community ambulation with bilateral KAFOs and crutches is possible
+    but energy-intensive. Most use wheelchair for efficiency + walk for exercise.
+  </p>
+
+  <div class="cat">
+    <h3>🚶 Ambulation</h3>
+    <ul>
+      <li><strong>Knee-ankle-foot orthoses (KAFOs) + forearm crutches</strong> = swing-through gait. Energy cost is 4-6x normal walking. Realistic for short distances, exercise, standing tasks</li>
+      <li><strong>Stance-control KAFOs (SCKAFOs)</strong> lock the knee in stance phase, unlock in swing — more normal gait pattern than locked-knee KAFOs, less energy cost</li>
+      <li>Hip flexors are your primary muscle for advancing the leg — <strong>strengthen the iliopsoas aggressively</strong>. Seated leg lifts, resistance band hip flexion, FES-assisted exercises</li>
+      <li>Combination strategy: <strong>wheelchair for distance/speed, KAFOs for home/therapeutic walking</strong>. Neither one alone is optimal. Both together cover all scenarios</li>
+      <li><strong>Fall training is essential</strong>: controlled fall techniques, floor-to-standing recovery with crutches and braces. You will fall. Make it safe</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🩺 Bowel & Bladder</h3>
+    <ul>
+      <li>L1-L2 injuries affect the <strong>conus medullaris transition</strong> — bowel/bladder patterns differ from higher SCI. Areflexic bladder (LMN pattern) is more likely than spastic bladder</li>
+      <li><strong>Valsalva void or Credé maneuver</strong> may be effective for LMN bladder — pressing on the lower abdomen to express urine. Intermittent catheterization still the standard</li>
+      <li>Bowel: <strong>LMN bowel = risk of incontinence</strong> rather than retention. Higher fiber, predictable scheduling, and proximity to bathroom are the management triad</li>
+      <li>Pelvic floor muscles may be partially innervated — <strong>ask about pelvic floor assessment</strong>, rare in SCI rehab but relevant at L1-L2</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  L3–L5 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="level-section" id="l3-l5">
+  <div class="level-header">
+    <h2>L3 – L5</h2>
+    <span class="level-tag lower">Low Paraplegia</span>
+  </div>
+  <p class="level-summary">
+    Quadriceps at L3-L4 (walking muscles). Ankle dorsiflexion at L4-L5.
+    Community ambulation is a realistic primary mode with AFOs.
+    Wheelchair may still be used for long distances or energy conservation.
+  </p>
+
+  <div class="cat">
+    <h3>🚶 Walking</h3>
+    <ul>
+      <li>L3: <strong>Quads are unlocked.</strong> This is the level where community ambulation as primary mode becomes realistic. Knee extension means you can stand and walk with appropriate bracing</li>
+      <li>L3-L4: <strong>AFOs (ankle-foot orthoses)</strong> rather than KAFOs. Custom molded, carbon fiber for energy return. Off-the-shelf AFOs are a starting point, not an endpoint</li>
+      <li>L4-L5: <strong>ankle dorsiflexion</strong> means you can clear the foot in swing phase. May only need a flexible AFO or even just a foot-up brace to prevent drop foot</li>
+      <li><strong>Gait training focus shifts to quality</strong> — not just "can you walk" but "can you walk efficiently, safely, and without destroying your joints." Gait analysis lab referral is worthwhile</li>
+      <li><strong>Hip abductors</strong> (L5 gluteus medius) — weak or absent hip abduction causes Trendelenburg gait (hip drop). Targeted strengthening + possible FES during gait training</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>⚡ FES & Rehab</h3>
+    <ul>
+      <li><strong>FES for foot drop</strong>: Bioness L300, WalkAide, or surface FES on tibialis anterior triggered by heel switch or tilt sensor. Walks alongside orthotics as a training tool</li>
+      <li><strong>Ankle strengthening</strong>: resistance band dorsiflexion/plantarflexion, balance board, single-leg stance progressions. The ankle is where L3-L5 gains are won or lost</li>
+      <li>Consider <strong>nerve transfer surgery</strong> for specific muscle groups — obturator to femoral nerve transfer, tibial to peroneal — emerging field with promising outcomes at L3-L5</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🧩 Psychosocial</h3>
+    <ul>
+      <li>L3-L5 injuries are often called "incomplete" or "not that bad" by people who don't understand — <strong>pain, fatigue, bladder/bowel issues, and foot drop are still life-altering</strong>. Your experience is valid</li>
+      <li><strong>Invisible disability challenges:</strong> people see you standing and assume you're fine. Educate when you can, advocate when you must, conserve energy when neither helps</li>
+      <li>Peer support: <strong>connect with others at similar levels</strong>. United Spinal Association, SpinalCord.com forums, local SCI support groups. The people who get it are the most useful resource</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  S1–S5 (SACRAL) -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="level-section" id="s1-s5">
+  <div class="level-header">
+    <h2>S1 – S5</h2>
+    <span class="level-tag sacral-tag">Sacral / Cauda Equina</span>
+  </div>
+  <p class="level-summary">
+    Walking preserved. Primary deficits: ankle plantarflexion (S1-S2), bowel/bladder/sexual function
+    (S2-S4 parasympathetic), perineal sensation. Often cauda equina syndrome rather than cord injury.
+    LMN pattern (flaccid rather than spastic).
+  </p>
+
+  <div class="cat">
+    <h3>🦶 Ankle & Foot</h3>
+    <ul>
+      <li>S1: <strong>gastrocnemius/soleus weakness</strong> — weak push-off in gait, difficulty with stairs, running, uneven terrain. Ankle instability, frequent sprains</li>
+      <li><strong>Custom AFO or ankle brace</strong> may be needed for stability. Carbon fiber AFO provides push-off energy return</li>
+      <li>S1-S2: <strong>intrinsic foot muscles</strong> may be affected — arch collapse, toe deformities over time. Custom orthotics inside shoes, foot muscle exercises if innervated</li>
+      <li><strong>Calf raises</strong> as primary strengthening: bilateral → unilateral → on step → with weight. Track progress as percentage of body weight lifted</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🩺 Bowel, Bladder & Sexual Function</h3>
+    <ul>
+      <li>S2-S4 is the <strong>sacral micturition center</strong> — damage here causes areflexic (LMN) bladder. The bladder fills but doesn't contract. Overflow incontinence risk</li>
+      <li><strong>Timed voiding + Valsalva/Credé</strong> or intermittent catheterization. Urodynamic study is essential to determine the pattern. Don't guess — test</li>
+      <li>Bowel: <strong>LMN pattern = patulous (relaxed) anal sphincter</strong>. Risk is incontinence rather than constipation. Bulking agents, scheduled toileting, dietary management</li>
+      <li>S2-S4 carries parasympathetic innervation for erection (reflexogenic) and S2-S4 pudendal nerve for sensation. <strong>Urologist specializing in SCI/neurogenic</strong> is the right referral, not general urology</li>
+      <li><strong>PDE5 inhibitors</strong> (sildenafil, tadalafil) effective for many people with sacral injuries. Vacuum erection devices, penile implants, and vibrostimulation for ejaculation/fertility</li>
+      <li>For women: <strong>fertility is typically preserved</strong>, but sensation changes, lubrication changes, and positioning may need adaptation. SCI-specialized gynecologist is appropriate</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>⚡ Neuropathic Pain</h3>
+    <ul>
+      <li>Cauda equina injuries have <strong>among the highest rates of neuropathic pain</strong> in all SCI. Burning, shooting, aching in legs/feet/perineum. It's real. It's neurological. It's not "in your head"</li>
+      <li>First-line: <strong>gabapentin or pregabalin</strong>. Start low, titrate slowly. Side effects (drowsiness, cognitive fog) usually improve over 2-4 weeks</li>
+      <li>If gabapentinoids insufficient: <strong>duloxetine (SNRI)</strong> or tricyclic antidepressants (amitriptyline, nortriptyline). Dual benefit for mood + pain</li>
+      <li><strong>TENS or interferential current</strong> at the pain site — won't cure, but can modulate. Some people get significant relief, others none. Trial it</li>
+      <li><strong>Exercise reduces neuropathic pain intensity.</strong> This is well-established. The mechanism is descending inhibition + endogenous opioid release. Doesn't matter what exercise — just move regularly</li>
+    </ul>
+  </div>
+</div>
+
+
+<hr>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--  GENERAL TIPS (ALL LEVELS) -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="general-section" id="general">
+  <h2>General Tips — All Levels</h2>
+
+  <div class="cat">
+    <h3>📋 Navigating the System</h3>
+    <ul>
+      <li><strong>Get an SCI-specialized physiatrist</strong> — not a general PM&R doctor. The difference in care is enormous. Craig Hospital, Shepherd Center, Kessler, and Model Systems centers maintain directories</li>
+      <li><strong>Appeal every insurance denial.</strong> First denial is standard procedure. Second denial means they're testing your resolve. Third denial = get a patient advocate or disability attorney involved. Many denials are overturned on appeal</li>
+      <li>DME (durable medical equipment): <strong>never accept the first wheelchair offered.</strong> Get evaluated by a seating specialist (ATP — Assistive Technology Professional). The wrong chair causes secondary complications that cost 10x the chair price</li>
+      <li><strong>Document everything.</strong> Every phone call (date, time, name, what was said). Every denial letter. Every equipment delivery. This documentation becomes critical for appeals, complaints, and legal action</li>
+      <li><strong>Know your rights</strong>: ADA, Fair Housing Act, Air Carrier Access Act, IDEA (for students). These are not favors — they are federal law</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🍎 Nutrition</h3>
+    <ul>
+      <li><strong>Caloric needs drop 20-30% post-SCI</strong> (less active muscle mass). Standard calorie calculators overestimate. Weight gain is extremely common in first 2 years</li>
+      <li><strong>Protein requirements stay high</strong> — 1.2-1.5g/kg for pressure ulcer prevention and muscle maintenance. Higher if you have an active wound</li>
+      <li>Fiber: <strong>25-30g/day for bowel management.</strong> Psyllium husk, ground flax, vegetables. Introduce gradually to avoid gas/bloating</li>
+      <li><strong>Hydration</strong>: balance between enough for kidney/bladder health and not so much that catheterization frequency becomes unmanageable. Typical target 2-2.5L/day unless restricted</li>
+      <li>Vitamin D and calcium: <strong>bone density loss below the injury is rapid</strong> (up to 40% in first 2 years). Supplement D3 + calcium. Get a DEXA scan baseline at 1 year</li>
+      <li><strong>Cranberry products don't prevent UTIs.</strong> This is persistent myth. Methenamine hippurate (Hiprex) has more evidence. D-mannose has some. Talk to your urologist, not the internet</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🧠 Mental Health</h3>
+    <ul>
+      <li><strong>Depression rates in SCI are 30-40%</strong> — higher than almost any other condition. It's not weakness. It's neurology + grief + circumstance. Get screened. Get treated</li>
+      <li>Find a therapist who <strong>understands disability</strong>, not just "loss." Many therapists default to grief models. SCI is not just grief — it's adaptation, engineering, problem-solving, and identity reconstruction</li>
+      <li><strong>Peer mentoring</strong> is one of the most effective interventions for post-SCI adjustment. Someone who's been through it and is living well is more powerful than any textbook</li>
+      <li><strong>Substance use</strong> rates are elevated post-SCI — alcohol, opioids, cannabis. If it's managing pain, seek pain-specific treatment. If it's managing despair, seek mental health support. Don't let one problem become two</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🛡️ Skin</h3>
+    <ul>
+      <li><strong>Pressure ulcers are the most preventable catastrophe in SCI.</strong> A Stage IV ulcer means months of bedrest, possible surgery, and lost function. Prevention is everything</li>
+      <li><strong>Weight shifts</strong>: every 15-30 min in wheelchair. Forward lean, side lean, push-up, or tilt-recline. Whatever works for your level — just do it consistently</li>
+      <li><strong>Check skin twice daily</strong>: morning and bedtime. Mirror for areas you can't see. If caregivers do checks, make sure they know what they're looking for (redness that doesn't blanch = Stage I)</li>
+      <li><strong>Cushion matters more than chair.</strong> ROHO (air), Jay (foam/gel), Vicair (air cells) — get a pressure map to pick the right one. Replace cushions on schedule (foam compresses over time)</li>
+      <li>New redness for >30 minutes after pressure is removed = <strong>stay off that area until it clears.</strong> No exceptions. That means side-lying in bed if it's ischial, prone/side-lying if it's sacral</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>❄️ Thermoregulation</h3>
+    <ul>
+      <li>Below the injury: <strong>no sweating, no shivering, no vasoconstriction.</strong> Your body can't regulate temperature below the lesion. This is dangerous in both directions</li>
+      <li><strong>Heat: </strong>cooling vests, spray bottles, shade, air conditioning. Monitor for overheating — confusion, elevated HR, flushed skin above injury level. Heat stroke can happen in 70°F weather with sun exposure</li>
+      <li><strong>Cold: </strong>insulated pants, heated blankets, chemical hand warmers in pockets/on thighs. Frostbite on insensate feet is a real risk. Check feet after cold exposure</li>
+      <li>Pool temperature: <strong>83-86°F for therapy, never above 88°F.</strong> Hot tubs are dangerous — can't feel the burn, can't thermoregulate, BP drops</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>🦴 Bone Health & Fractures</h3>
+    <ul>
+      <li><strong>Fracture risk below the injury is 2-6x normal.</strong> The most common: distal femur and proximal tibia — exactly where stress concentrates during transfers</li>
+      <li>You may not feel a fracture. Signs: <strong>swelling, warmth, redness, increased spasticity, low-grade fever, autonomic dysreflexia</strong>. If a leg suddenly swells or spasms increase — X-ray it</li>
+      <li><strong>Standing programs, FES cycling, vibration plates</strong> all have evidence for slowing bone loss. Not reversing — slowing. Start early (within first year)</li>
+      <li>Bisphosphonates (zoledronic acid) or denosumab — <strong>emerging evidence for SCI-related osteoporosis</strong>. Discuss with endocrinologist who understands neurogenic osteoporosis, not just postmenopausal</li>
+    </ul>
+  </div>
+
+  <div class="cat">
+    <h3>💉 DVT & Cardiovascular</h3>
+    <ul>
+      <li><strong>DVT risk is highest in first 3 months post-injury</strong> but persists lifelong. Leg swelling, warmth, redness — same signs as fracture. If in doubt, get a Doppler ultrasound</li>
+      <li><strong>Compression stockings + sequential compression devices</strong> during acute phase. Long-term: at minimum, compression socks for all-day sitting</li>
+      <li>Cardiovascular disease is the <strong>#1 long-term cause of death in chronic SCI.</strong> Risk factors (diabetes, lipids, inactivity) are all elevated. Annual cardiac screening after 5-year mark</li>
+      <li><strong>Arm-crank ergometry or handcycling</strong> for cardiovascular training. Target 150 min/week moderate intensity (upper body), same as able-bodied guidelines. Achievable at most injury levels</li>
+    </ul>
+  </div>
+</div>
+
+
+<footer class="site-footer">
+  <p>
+    Built by the community. No gatekeeping. No paywall.<br>
+    See something missing? <a href="https://github.com/TimeLordRaps/race-to-walk-again">Submit a tip on GitHub.</a>
+  </p>
+  <p style="margin-top:8px; font-size:0.8rem;">
+    <a href="../index.html">← Home</a> &middot;
+    <a href="../protocols.html">Protocols</a> &middot;
+    <a href="../sim/">Simulator</a>
+  </p>
+</footer>
+
+<script src="../nav.js"></script>
+</body>
+</html>

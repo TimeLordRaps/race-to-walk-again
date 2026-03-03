@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCI Research Leaderboard — Race to Walk Again</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --warn: #d29922;
+    --danger: #f85149;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+  header { text-align: center; padding: 40px 0 12px; }
+  header h1 { font-size: 1.8rem; margin-bottom: 8px; }
+  header p { color: var(--muted); font-size: 0.95rem; max-width: 700px; margin: 0 auto; }
+
+  .nav-link {
+    display: inline-block;
+    margin: 12px 0 20px;
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.85rem;
+  }
+  .nav-link:hover { border-color: var(--accent); background: #1a2332; }
+
+  .gate-explainer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 0 0 28px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .gate-explainer strong { color: var(--accent2); }
+
+  /* Neuron regrowth callout */
+  .callout {
+    background: #0d1f12;
+    border: 1px solid var(--accent2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 0 0 28px;
+    font-size: 0.92rem;
+  }
+  .callout strong { color: var(--accent2); }
+  .callout a { color: var(--accent); text-decoration: none; }
+  .callout a:hover { text-decoration: underline; }
+
+  /* Boards layout */
+  .boards {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+    align-items: start;
+    margin-bottom: 32px;
+  }
+  .board {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 400px;
+  }
+  .board h2 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+  }
+  .board .board-desc {
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .board-left h2 { color: var(--warn); }
+  .board-right h2 { color: var(--accent2); }
+
+  .gate-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    min-height: 200px;
+  }
+  .gate-arrow .arrow {
+    font-size: 2rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .gate-arrow .gate-label {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    color: var(--muted);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 8px;
+  }
+
+  /* Paper entries */
+  .paper-entry {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    transition: border-color 0.15s;
+  }
+  .paper-entry:hover { border-color: var(--accent); }
+  .paper-entry .paper-rank {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: var(--bg);
+    border-radius: 4px;
+    padding: 1px 6px;
+    margin-right: 6px;
+    font-weight: 600;
+  }
+  .paper-entry .paper-title {
+    font-weight: 600;
+    color: var(--text);
+    display: inline;
+  }
+  .paper-entry .paper-meta {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 4px;
+  }
+  .paper-entry .paper-claim {
+    margin-top: 6px;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    color: var(--text);
+    border-left: 2px solid var(--warn);
+    padding-left: 10px;
+  }
+  .board-right .paper-entry .paper-claim {
+    border-left-color: var(--accent2);
+  }
+  .paper-entry .paper-status {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .status-reproducible { background: #1c1e08; color: var(--warn); }
+  .status-reproduced { background: #0f2d1a; color: var(--accent2); }
+  .status-partial { background: #1a2332; color: var(--accent); }
+  .status-failed { background: #1c1012; color: var(--danger); }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .empty-state .empty-icon { font-size: 2rem; margin-bottom: 8px; display: block; }
+
+  /* Submit buttons */
+  .submit-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .submit-btn {
+    display: block;
+    text-align: center;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: opacity 0.15s;
+  }
+  .submit-btn:hover { opacity: 0.85; }
+  .submit-claim {
+    background: transparent;
+    border: 1px solid var(--warn);
+    color: var(--warn);
+  }
+  .submit-repro {
+    background: transparent;
+    border: 1px solid var(--accent2);
+    color: var(--accent2);
+  }
+
+  footer {
+    text-align: center;
+    padding: 32px 0 20px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 768px) {
+    .boards {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .gate-arrow {
+      writing-mode: horizontal-tb;
+      flex-direction: row;
+      min-height: unset;
+      padding: 12px 0;
+    }
+    .gate-arrow .gate-label {
+      writing-mode: horizontal-tb;
+      margin-top: 0;
+      margin-left: 8px;
+    }
+    .submit-row { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .board { background: #fafafa; border-color: #ccc; }
+    .paper-entry { border-color: #ddd; }
+    .submit-row, .nav-link { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>SCI Research Leaderboard</h1>
+    <p>A two-stage gating system. Claims on the left. Proof on the right. The gate between them is reproduction.</p>
+  </header>
+
+  <div style="text-align:center;">
+    <a href="index.html" class="nav-link">&larr; Protocol Quiz</a>
+  </div>
+
+  <div class="gate-explainer">
+    <strong>How this works:</strong> Anyone can submit a paper with a reproducible claim to the left column. It stays there &mdash; unverified &mdash; until an independent team or community member reproduces the result and submits evidence. Only then does it move to the right column. Failed reproductions are documented too. The goal is not to prove anyone right. The goal is to know what&rsquo;s real.
+  </div>
+
+  <div class="callout">
+    <strong>Neuron regrowth researchers:</strong> If you are currently working on non-invasive neuron regrowth procedures, <a href="https://github.com/TimeLordRaps">contact me</a>. Open collaboration. No gatekeeping. If it works, it belongs to everyone.
+  </div>
+
+  <div class="boards">
+    <!-- LEFT: Reproducible Claims -->
+    <div class="board board-left">
+      <h2>Reproducible Claims</h2>
+      <div class="board-desc">Papers with testable experimental procedures. Being on this list means the claim is testable &mdash; not that it&rsquo;s true.</div>
+
+      <div class="paper-entry">
+        <span class="paper-rank">#1</span>
+        <span class="paper-title">Recovery of over-ground walking after chronic motor complete SCI</span>
+        <div class="paper-meta">Angeli et al. &bull; 2018 &bull; NEJM</div>
+        <div class="paper-claim">2 of 4 motor-complete SCI patients achieved over-ground walking with epidural stimulation. Electrode placement, stimulation parameters, and training protocol fully described.</div>
+        <span class="paper-status status-reproducible">Awaiting reproduction</span>
+      </div>
+
+      <div class="paper-entry">
+        <span class="paper-rank">#2</span>
+        <span class="paper-title">Activity-dependent spinal cord neuromodulation rapidly restores trunk and leg motor functions</span>
+        <div class="paper-meta">Rowald et al. &bull; 2022 &bull; Nature Medicine</div>
+        <div class="paper-claim">3 patients with complete paralysis recovered trunk and leg motor function within one day of targeted epidural stimulation. Implant coordinates, stimulation patterns, rehabilitation protocol described.</div>
+        <span class="paper-status status-reproducible">Awaiting reproduction</span>
+      </div>
+
+      <div class="paper-entry">
+        <span class="paper-rank">#3</span>
+        <span class="paper-title">Neuromodulation of lumbosacral spinal networks enables independent stepping</span>
+        <div class="paper-meta">Gill et al. &bull; 2018 &bull; Nature Medicine</div>
+        <div class="paper-claim">1 patient with motor-complete paraplegia achieved independent stepping with epidural stimulation. Surgical approach, electrode config, training schedule described.</div>
+        <span class="paper-status status-reproducible">Awaiting reproduction</span>
+      </div>
+
+      <div class="paper-entry">
+        <span class="paper-rank">#4</span>
+        <span class="paper-title">The neurons that restore walking after paralysis</span>
+        <div class="paper-meta">Kathe et al. &bull; 2022 &bull; Nature</div>
+        <div class="paper-claim">Identified specific neuron populations (SCVsx2::Hoxa10) necessary and sufficient for walking recovery via spinal stimulation. Genetic markers, stimulation protocols, behavioral assays described.</div>
+        <span class="paper-status status-reproducible">Awaiting reproduction</span>
+      </div>
+
+      <div class="paper-entry">
+        <span class="paper-rank">#5</span>
+        <span class="paper-title">Targeted neurotechnology restores walking in humans with SCI</span>
+        <div class="paper-meta">Wagner et al. &bull; 2018 &bull; Nature</div>
+        <div class="paper-claim">Spatiotemporal epidural stimulation enabled overground walking in 3 patients with chronic SCI. Pulse generator specs, electrode mapping, gait training protocol described.</div>
+        <span class="paper-status status-reproducible">Awaiting reproduction</span>
+      </div>
+    </div>
+
+    <!-- GATE -->
+    <div class="gate-arrow">
+      <span class="arrow">&rarr;</span>
+      <span class="gate-label">Reproduction gate</span>
+    </div>
+
+    <!-- RIGHT: Community Reproduced -->
+    <div class="board board-right">
+      <h2>Community Reproduced</h2>
+      <div class="board-desc">Papers independently reproduced by community members, labs, or clinical teams. Full, partial, modified, and failed reproductions all documented.</div>
+
+      <div class="empty-state">
+        <span class="empty-icon">&#9744;</span>
+        Be the first.<br>
+        Reproduce any paper from the left column<br>and submit your evidence.
+      </div>
+    </div>
+  </div>
+
+  <div class="submit-row">
+    <a href="https://github.com/TimeLordRaps/race-to-walk-again/issues/new?title=[CLAIM]%20Paper%20Title%20—%20Author%20et%20al.%20Year&body=**Full%20citation:**%0A%0A**Link%20to%20paper:**%0A%0A**Specific%20claim:**%0A%0A**Why%20the%20method%20is%20reproducible:**%0A%0A**Concerns:**" class="submit-btn submit-claim" target="_blank" rel="noopener">
+      Submit a Reproducible Claim
+    </a>
+    <a href="https://github.com/TimeLordRaps/race-to-walk-again/issues/new?title=[REPRODUCTION]%20Original%20Paper%20—%20Your%20Result&body=**Leaderboard%20entry%20#:**%0A%0A**Your%20methodology:**%0A%0A**Your%20results:**%0A%0A**Category:**%20Full%20/%20Partial%20/%20Modified%20/%20Failed%0A%0A**Deviations%20from%20original:**%0A%0A**Supporting%20evidence:**" class="submit-btn submit-repro" target="_blank" rel="noopener">
+      Submit a Reproduction
+    </a>
+  </div>
+
+  <footer>
+    Race to Walk Again &bull; Time License v1.0 &bull; <a href="https://github.com/TimeLordRaps/race-to-walk-again/blob/main/CONTRIBUTING.md">Full contribution guidelines</a><br>
+    <em>He raised me from a chair. I'm raising him from it.</em>
+  </footer>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>

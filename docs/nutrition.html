@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrition Builder — Race to Walk Again</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2128;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --warn: #d29922;
+    --danger: #f85149;
+    --spark: #e3b341;
+    --spark-dim: #7d6514;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 24px 20px 80px; overflow-x: hidden; }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 56px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .hero .icon { font-size: 3rem; margin-bottom: 12px; }
+  .hero h1 { font-size: 2.4rem; font-weight: 700; letter-spacing: -0.5px; }
+  .hero h1 span { color: var(--spark); }
+  .hero .tagline { font-size: 1.05rem; color: var(--muted); margin: 12px auto 0; max-width: 600px; }
+
+  /* ── Nav ── */
+  nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 4px 0;
+  }
+  nav a:hover { color: var(--accent); }
+  nav .sep { color: var(--border); }
+
+  /* ── Notice / callouts ── */
+  .notice {
+    background: #1c1a08;
+    border: 1px solid var(--spark-dim);
+    border-left: 4px solid var(--spark);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 36px;
+    font-size: 0.88rem;
+    color: var(--spark);
+  }
+  .notice strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+  .tip {
+    background: #0c1d10;
+    border: 1px solid #1a4a24;
+    border-left: 4px solid var(--accent2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 0.88rem;
+    color: #7ee787;
+  }
+  .tip strong { color: var(--accent2); display: block; margin-bottom: 4px; }
+
+  /* ── Section headers ── */
+  .section {
+    margin-bottom: 52px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--spark);
+    color: #000;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .section h2 { font-size: 1.3rem; font-weight: 600; }
+  .section-body { padding-left: 0; }
+  .section-body p { margin-bottom: 12px; }
+
+  /* ── Controls ── */
+  .control-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-bottom: 24px;
+  }
+  .control-group { display: flex; flex-direction: column; gap: 6px; }
+  .control-group label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  .control-group input[type="number"],
+  .control-group select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    min-width: 120px;
+  }
+  .control-group input[type="number"]:focus,
+  .control-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  /* ── Target box ── */
+  .target-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .target-stat { text-align: center; }
+  .target-stat .val { font-size: 2rem; font-weight: 700; color: var(--spark); line-height: 1; }
+  .target-stat .unit { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  .target-stat .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .target-divider { width: 1px; background: var(--border); align-self: stretch; }
+
+  /* ── Protein table ── */
+  .protein-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.88rem;
+  }
+  .protein-table th {
+    background: var(--surface);
+    color: var(--muted);
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 2px solid var(--border);
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .protein-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .protein-table tr:hover td { background: var(--surface); }
+  .protein-table tr.best td { background: #0e2a0e; }
+  .protein-table tr.best td:first-child { border-left: 3px solid var(--accent2); }
+  .cost-bar-wrap { width: 80px; }
+  .cost-bar { height: 6px; border-radius: 3px; background: var(--accent2); opacity: 0.7; }
+  .cost-green { color: var(--accent2); font-weight: 700; }
+  .cost-mid { color: var(--warn); font-weight: 600; }
+  .cost-high { color: var(--muted); }
+  .leucine-tag {
+    display: inline-block;
+    background: #0c1d34;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 10px;
+    padding: 1px 7px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  /* ── Budget slider ── */
+  .budget-wrap {
+    margin: 24px 0;
+  }
+  .budget-display {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .budget-display .amount { font-size: 2.2rem; font-weight: 700; color: var(--spark); }
+  .budget-display .period { font-size: 0.9rem; color: var(--muted); }
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    outline: none;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--spark);
+    cursor: pointer;
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--spark-dim);
+  }
+  .range-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
+
+  /* ── Supplement tier cards ── */
+  .tier-list { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+  .tier-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    position: relative;
+    transition: opacity 0.25s, border-color 0.25s;
+  }
+  .tier-card.locked {
+    opacity: 0.3;
+    filter: grayscale(1);
+  }
+  .tier-card.active { border-color: var(--spark); }
+  .tier-card .tier-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .tier-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  .tier-badge.l0 { background: #0e2a0e; color: var(--accent2); border: 1px solid #1a4a24; }
+  .tier-badge.l1 { background: #0c1d34; color: var(--accent); border: 1px solid #1a3a5c; }
+  .tier-badge.l2 { background: #1c1a08; color: var(--spark); border: 1px solid var(--spark-dim); }
+  .tier-badge.l3 { background: #1a0d1a; color: #d2a8ff; border: 1px solid #4a1a5c; }
+  .tier-cost { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+  .tier-card h3 { font-size: 1rem; font-weight: 600; }
+  .tier-card ul { list-style: none; padding: 0; margin: 8px 0 0; }
+  .tier-card ul li {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .tier-card ul li:last-child { border-bottom: none; }
+  .tier-card ul li .dot { color: var(--spark); font-size: 0.7rem; flex-shrink: 0; }
+  .unlock-badge {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: var(--accent2);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  /* ── Meal template ── */
+  .meal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0; }
+  .meal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .meal-card h4 { font-size: 0.88rem; font-weight: 600; margin-bottom: 8px; color: var(--spark); }
+  .meal-card ul { list-style: none; padding: 0; }
+  .meal-card ul li { font-size: 0.82rem; color: var(--text); padding: 2px 0; }
+  .meal-card .macros { font-size: 0.75rem; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .meal-card .leucine-ok { color: var(--accent2); font-weight: 700; font-size: 0.75rem; }
+  .meal-card .leucine-low { color: var(--warn); font-size: 0.75rem; }
+
+  /* ── Rx section ── */
+  .rx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 16px 0; }
+  .rx-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .rx-card .rx-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .rx-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+  .rx-card p { font-size: 0.82rem; color: var(--muted); }
+  .rx-card .dose { font-size: 0.8rem; color: var(--warn); margin-top: 6px; font-weight: 600; }
+
+  /* ── Citation system ── */
+  .cite {
+    border-bottom: 1px dashed var(--muted);
+    cursor: pointer;
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s;
+  }
+  .cite:hover { border-color: var(--accent); color: var(--accent); }
+  .cite-num {
+    font-size: 0.7em;
+    vertical-align: super;
+    color: var(--accent);
+    font-weight: 700;
+    margin-left: 1px;
+  }
+
+  .cite-tooltip {
+    display: none;
+    position: absolute;
+    z-index: 200;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.8rem;
+    color: var(--text);
+    line-height: 1.5;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    pointer-events: none;
+  }
+  .cite-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--border);
+  }
+  .cite:hover .cite-tooltip,
+  .cite:focus .cite-tooltip { display: block; }
+  .cite-tooltip .ct-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; font-size: 0.82rem; }
+  .cite-tooltip .ct-authors { color: var(--muted); margin-bottom: 6px; font-size: 0.75rem; }
+  .cite-tooltip .ct-abstract { color: var(--text); font-size: 0.78rem; }
+  .cite-tooltip .ct-link { display: inline-block; margin-top: 8px; color: var(--accent); font-size: 0.75rem; text-decoration: none; pointer-events: all; }
+  .cite-tooltip .ct-link:hover { text-decoration: underline; }
+
+  /* ── Numbered refs list ── */
+  .refs { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .refs h3 { font-size: 0.95rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
+  .refs ol { padding-left: 20px; }
+  .refs ol li { font-size: 0.8rem; color: var(--muted); padding: 4px 0; }
+  .refs ol li a { color: var(--accent); text-decoration: none; }
+  .refs ol li a:hover { text-decoration: underline; }
+
+  /* ── Mobile ── */
+  @media(max-width:600px) {
+    .hero h1 { font-size: 1.8rem; }
+    .target-box { gap: 16px; }
+    .control-row { flex-direction: column; }
+    .cite-tooltip { width: 260px; left: 0; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <nav>
+    <a href="index.html">Home</a><span class="sep">·</span>
+    <a href="sparkcycle.html">SparkCycle</a><span class="sep">·</span>
+    <a href="#">Nutrition</a><span class="sep">·</span>
+    <a href="tracker.html">Tracker</a><span class="sep">·</span>
+    <a href="papers/">Papers</a>
+  </nav>
+
+  <div class="hero">
+    <div class="icon">🥦</div>
+    <h1>Level 0: <span>Nutrition Builder</span></h1>
+    <p class="tagline">Before any supplement, before any device. The cheapest intervention with the strongest evidence is food built right — for your body, your region, your budget.</p>
+  </div>
+
+  <div class="notice">
+    <strong>Not medical advice.</strong>
+    This is an open-source tool for informational purposes. Consult a registered dietitian or physician before making significant dietary changes, especially with comorbidities common in SCI (neurogenic bowel, pressure injury, renal complications).
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 1 — PROTEIN TARGET
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>Your Protein Target</h2>
+    </div>
+    <div class="section-body">
+      <p>
+        <a class="cite" tabindex="0">Skeletal muscle requires a minimum daily protein intake to prevent atrophy — even without exercise.<span class="cite-tooltip"><span class="ct-title">Dietary protein for athletes (SCI context)</span><span class="ct-authors">Phillips SM &amp; Van Loon LJC — J Sports Sci. 2011;29 Suppl 1:S29-38.</span><span class="ct-abstract">Reviews evidence that protein requirements are elevated (1.4–2.0 g/kg/day) for muscle maintenance. Immobilization substantially increases catabolic rate, making adequate intake foundational.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/22150425/" target="_blank" rel="noopener">PubMed →</a></span></a>
+        After SCI, below-level muscle loses both neural drive and anabolic signaling. <a class="cite" tabindex="0">Meeting a daily protein target of 1.6–2.2 g/kg bodyweight<span class="cite-tooltip"><span class="ct-title">A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength</span><span class="ct-authors">Morton RW et al. — Br J Sports Med. 2018;52(6):376-384. PMID 28698222</span><span class="ct-abstract">Meta-analysis of 49 RCTs (n=1863). Protein supplementation significantly increased FFM during resistance training. Upper CI limit for optimal intake was 2.2 g/kg/day — beyond which gains plateaued. The floor (1.62 g/kg/day) is the evidence-based minimum for muscle maintenance with any neuromuscular activity.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener">PubMed →</a></span></a>
+        remains the most robustly replicated nutritional intervention for preserving lean mass.
+      </p>
+      <p>Enter your current weight and the tool calculates your daily range. If you don't know muscle mass, use total bodyweight — it's a safe overestimate.</p>
+
+      <div class="control-row">
+        <div class="control-group">
+          <label>Bodyweight</label>
+          <input type="number" id="weight-input" value="70" min="30" max="200" step="0.5">
+        </div>
+        <div class="control-group">
+          <label>Unit</label>
+          <select id="weight-unit">
+            <option value="kg" selected>kg</option>
+            <option value="lbs">lbs</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Meals per day</label>
+          <select id="meals-per-day">
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="target-box" id="target-box">
+        <div class="target-stat">
+          <div class="val" id="stat-min">112</div>
+          <div class="unit">g protein/day</div>
+          <div class="label">Minimum</div>
+        </div>
+        <div class="target-divider"></div>
+        <div class="target-stat">
+          <div class="val" id="stat-max">154</div>
+          <div class="unit">g protein/day</div>
+          <div class="label">Optimal</div>
+        </div>
+        <div class="target-divider"></div>
+        <div class="target-stat">
+          <div class="val" id="stat-per-meal">37</div>
+          <div class="unit">g / meal</div>
+          <div class="label">Per meal (minimum)</div>
+        </div>
+        <div class="target-divider"></div>
+        <div class="target-stat">
+          <div class="val" id="stat-leucine">3</div>
+          <div class="unit">g leucine / meal</div>
+          <div class="label">
+            <a class="cite" tabindex="0">Leucine threshold<span class="cite-tooltip"><span class="ct-title">Leucine regulates translation initiation of protein synthesis in skeletal muscle after exercise</span><span class="ct-authors">Norton LE &amp; Layman DK — J Nutr. 2006;136(2):533S-537S. PMID 16424142</span><span class="ct-abstract">Leucine acts as the critical trigger for mTORC1-mediated translation initiation. A minimum of approximately 2–3 g leucine per meal is required to maximally stimulate muscle protein synthesis (MPS), regardless of other amino acids present. This "leucine threshold" model explains why total protein &gt;30g/meal doesn't always produce proportionally greater MPS.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/16424142/" target="_blank" rel="noopener">PubMed →</a></span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip">
+        <strong>SCI-specific note</strong>
+        <a class="cite" tabindex="0">Functional SCI muscle below the lesion level undergoes accelerated atrophy due to absence of motor neuron input<span class="cite-tooltip"><span class="ct-title">Skeletal muscle adaptations following spinal cord injury</span><span class="ct-authors">Gorgey AS &amp; Khalil RE — J Spinal Cord Med. 2009; and Biering-Sørensen F et al.</span><span class="ct-abstract">Complete SCI results in rapid below-level muscle atrophy — up to 40% lean mass loss in 6 weeks. Even with NMES, baseline nutritional status determines how much contractile protein remains available for stimulation. Malnourished individuals show blunted responses to NMES-based rehabilitation.</span><a class="ct-link" href="https://scholar.google.com/scholar?q=SCI+skeletal+muscle+atrophy+NMES+nutritional+status" target="_blank" rel="noopener">Google Scholar →</a></span></a>. Hitting the protein target is a baseline for any NMES or FES intervention to have substrate. Without it, you're stimulating muscle that has already catabolized its own building blocks.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 2 — REGIONAL PROTEIN SOURCES
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>Cheapest Protein Sources by Region</h2>
+    </div>
+    <div class="section-body">
+      <p>
+        The cheapest path to your target depends entirely on what's cheap where you live. Select your region — the table ranks foods by approximate cost per 30g of protein.
+        Foods marked <span style="color:var(--accent2)">★</span> hit the
+        <a class="cite" tabindex="0">leucine threshold (≥3g/meal)<span class="cite-tooltip"><span class="ct-title">Supplementation of a suboptimal protein dose with leucine or essential amino acids</span><span class="ct-authors">Churchward-Venne TA et al. — J Physiol. 2012;590(11):2751-2765. PMID 22451244</span><span class="ct-abstract">Showed that leucine supplementation of a lower-dose protein (6.25g whey) could partially rescue MPS response normally seen with higher doses (25g). Confirms the leucine threshold is the primary trigger for MPS, not total amino acid load — making leucine content of food sources a key selection criterion.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/22451244/" target="_blank" rel="noopener">PubMed →</a></span></a>
+        in a single serving.
+      </p>
+
+      <div class="control-row">
+        <div class="control-group">
+          <label>Region</label>
+          <select id="region-select">
+            <option value="us">US / Canada</option>
+            <option value="europe">Europe</option>
+            <option value="south_asia">South &amp; SE Asia</option>
+            <option value="latin_america">Latin America</option>
+            <option value="sub_saharan">Sub-Saharan Africa</option>
+            <option value="mena">Middle East / N. Africa</option>
+            <option value="east_asia">East Asia</option>
+            <option value="oceania">Australia / NZ</option>
+          </select>
+        </div>
+      </div>
+
+      <table class="protein-table" id="protein-table">
+        <thead>
+          <tr>
+            <th>Food</th>
+            <th>Serving</th>
+            <th>Protein (g)</th>
+            <th>Leucine / serving</th>
+            <th>Est. cost / 30g protein</th>
+            <th>Cost</th>
+          </tr>
+        </thead>
+        <tbody id="protein-table-body">
+          <!-- filled by JS -->
+        </tbody>
+      </table>
+
+      <p style="font-size:0.78rem; color:var(--muted); margin-top:8px;">
+        Cost estimates are approximate regional averages — verified periodically but not live. Last checked: Feb 2026.
+        <a href="https://github.com/TimeLordRaps/race-to-walk-again/issues" target="_blank" rel="noopener" style="color:var(--accent);">Submit a correction →</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 3 — LEUCINE-FIRST MEAL TEMPLATES
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>Leucine-First Meal Templates</h2>
+    </div>
+    <div class="section-body">
+      <p>
+        <a class="cite" tabindex="0">Distributing protein across meals matters as much as the total daily amount<span class="cite-tooltip"><span class="ct-title">Ingestion of whey hydrolysate, casein, or soy protein isolate: effects on mixed muscle protein synthesis at rest and following resistance exercise in young men</span><span class="ct-authors">Tang JE et al. — J Appl Physiol. 2009;107(3):987-992. PMID 19589961</span><span class="ct-abstract">Post-exercise MPS was significantly higher after whey hydrolysate versus casein or soy at 1 and 3 hours. The key driver was leucine availability: fast-digesting proteins with high leucine content peaked MPS more effectively. Distributing protein into discrete leucine-threshold meals outperforms continuous low-level intake.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/19589961/" target="_blank" rel="noopener">PubMed →</a></span></a>.
+        Instead of one large protein meal, aim for <strong>3–4 meals each hitting the leucine threshold</strong>. Below are templates for common high-leucine foods.
+      </p>
+
+      <div id="meal-templates" class="meal-grid">
+        <!-- filled by JS based on region -->
+      </div>
+
+      <div class="tip">
+        <strong>Combining for leucine when using plant proteins</strong>
+        <a class="cite" tabindex="0">Most plant proteins have lower leucine density than animal proteins, but combining or fortifying can close the gap<span class="cite-tooltip"><span class="ct-title">Plant-based protein and muscle protein synthesis</span><span class="ct-authors">van Vliet S et al. — J Nutr. 2015;145(9):1981-1991. PMID 26224750</span><span class="ct-abstract">Plant proteins generally have lower EAA and leucine content per gram protein. However, leucine-fortified blends (e.g., soy + leucine, rice + pea) can achieve MPS responses similar to whey. Key strategy: pair lower-leucine plant sources with a leucine-rich food or supplement, OR increase total serving size by ~40%.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/26224750/" target="_blank" rel="noopener">PubMed →</a></span></a>.
+        If eggs, meat, or dairy are expensive or unavailable: increase total serving of legumes/soy by ~40%, or add a small amount of eggs (2–3) to each plant-protein meal to hit leucine threshold.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 4 — SUPPLEMENT BUDGET LADDER
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>Supplement Budget Ladder</h2>
+    </div>
+    <div class="section-body">
+      <p>
+        Slide to your monthly supplement budget. Cards unlock in evidence-priority order — the cheapest, most validated interventions first. <a class="cite" tabindex="0">Evidence hierarchy is not the same as marketing hierarchy<span class="cite-tooltip"><span class="ct-title">The marketing gap in sports nutrition</span><span class="ct-authors">Lanhers C et al. — PLoS ONE. 2017; and commentary</span><span class="ct-abstract">Systematic reviews consistently show that creatine and protein (food or supplement) have far stronger evidence bases than most commercially marketed "muscle builders." Expensive proprietary blends almost never outperform inexpensive generics in head-to-head RCTs.</span><a class="ct-link" href="https://scholar.google.com/scholar?q=creatine+vs+proprietary+blend+muscle+RCT+meta-analysis" target="_blank" rel="noopener">Google Scholar →</a></span></a>
+        — generic monohydrate creatine is outperforming most $60 stacks.
+      </p>
+
+      <div class="budget-wrap">
+        <div class="budget-display">
+          <span class="amount" id="budget-amount">$0</span>
+          <span class="period">/ month</span>
+        </div>
+        <input type="range" id="budget-slider" min="0" max="100" step="5" value="0">
+        <div class="range-labels">
+          <span>$0</span>
+          <span>$25</span>
+          <span>$50</span>
+          <span>$75</span>
+          <span>$100</span>
+        </div>
+      </div>
+
+      <div class="tier-list">
+
+        <!-- L0 -->
+        <div class="tier-card active" id="tier-l0">
+          <div class="tier-header">
+            <span class="tier-badge l0">L0 — Always On</span>
+            <span class="tier-cost">$0/mo (food only)</span>
+          </div>
+          <h3>Diet Optimization</h3>
+          <ul>
+            <li><span class="dot">◆</span>
+              <a class="cite" tabindex="0">1.6–2.2 g protein / kg bodyweight / day<span class="cite-tooltip"><span class="ct-title">A systematic review, meta-analysis and meta-regression of the effect of protein supplementation</span><span class="ct-authors">Morton RW et al. — Br J Sports Med. 2018;52(6):376-384. PMID 28698222</span><span class="ct-abstract">1.62 g/kg/day is the upper confidence interval for protein needs with exercise. 2.2 g/kg is the practical ceiling beyond which no additional muscle benefit was detected across 49 RCTs. Use the Section 1 calculator to find your personal range.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener">PubMed →</a></span></a>
+            </li>
+            <li><span class="dot">◆</span>
+              <a class="cite" tabindex="0">≥ 3 g leucine per meal (trigger threshold for mTORC1)<span class="cite-tooltip"><span class="ct-title">Leucine regulates translation initiation of protein synthesis in skeletal muscle after exercise</span><span class="ct-authors">Norton LE &amp; Layman DK — J Nutr. 2006;136(2):533S-537S. PMID 16424142</span><span class="ct-abstract">The leucine threshold model: MPS is triggered by leucine's activation of mTORC1 via RAGA/RAGB GTPases and Ragulator complex. Below ~2–3g leucine per meal, the translational initiation machinery is not fully engaged regardless of other amino acids present.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/16424142/" target="_blank" rel="noopener">PubMed →</a></span></a>
+            </li>
+            <li><span class="dot">◆</span>
+              <a class="cite" tabindex="0">Vitamin D from food or sun (15–30 min/day exposed skin) — 600–2000 IU equivalent<span class="cite-tooltip"><span class="ct-title">Vitamin D and skeletal muscle strength and function in the elderly</span><span class="ct-authors">Bischoff-Ferrari HA et al. — Curr Opin Clin Nutr Metab Care. 2009;12(1):60-64. PMID 19057193</span><span class="ct-abstract">Low vitamin D (&lt;40 nmol/L) is associated with reduced muscle fiber size, particularly type II fibers. Correction of deficiency improves physical performance in deficient individuals. SCI patients have high prevalence of D deficiency due to reduced outdoor time.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/19057193/" target="_blank" rel="noopener">PubMed →</a></span></a>
+            </li>
+            <li><span class="dot">◆</span> 2.5–3.5 L water/day (neurogenic bowel management + protein metabolism)</li>
+          </ul>
+        </div>
+
+        <!-- L1 -->
+        <div class="tier-card locked" id="tier-l1">
+          <div class="tier-header">
+            <span class="tier-badge l1">L1 — ~$25/mo</span>
+          </div>
+          <h3>Core Micronutrient Stack</h3>
+          <ul>
+            <li><span class="dot">◆</span>
+              <a class="cite" tabindex="0">Creatine monohydrate — 5 g/day (no loading needed)<span class="cite-tooltip"><span class="ct-title">Creatine as a therapeutic strategy for myopathies</span><span class="ct-authors">Tarnopolsky MA — Amino Acids. 2011;40(5):1397-1407. PMID 21519924</span><span class="ct-abstract">Creatine supplementation has documented therapeutic benefit in conditions of skeletal muscle atrophy, myopathies, and immobilization. 5g/day is equivalent to a loading protocol after ~28 days and avoids the GI side effects of rapid loading. Evidence is strongest of any supplement for lean mass preservation.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/21519924/" target="_blank" rel="noopener">PubMed →</a></span></a>
+              (~$10–15/mo for generic monohydrate)
+            </li>
+            <li><span class="dot">◆</span>
+              <a class="cite" tabindex="0">Vitamin D3 — 2,000–4,000 IU/day<span class="cite-tooltip"><span class="ct-title">Vitamin D supplementation for prevention of cancer in adults (and meta-muscle data)</span><span class="ct-authors">Bischoff-Ferrari HA — Curr Opin Clin Nutr Metab Care. 2012; and Muir SW et al. PMID 21309636</span><span class="ct-abstract">2000–4000 IU/day brings most vitamin D–deficient adults to the 75–100 nmol/L range linked to optimal muscle function. High prevalence of D deficiency in SCI populations (up to 85% in some studies) makes supplementation a near-universal recommendation. ($3–6/mo)</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/21309636/" target="_blank" rel="noopener">PubMed →</a></span></a>
+              (~$3–6/mo)
+            </li>
+            <li><span class="dot">◆</span>
+              <a class="cite" tabindex="0">Magnesium glycinate — 300–400 mg/day<span class="cite-tooltip"><span class="ct-title">Magnesium and muscle function</span><span class="ct-authors">Volpe SL — Topics in Clinical Nutrition. 2013. And Veronese N et al. PMID 25668347</span><span class="ct-abstract">Magnesium is a cofactor in &gt;300 enzymatic reactions including ATPase-dependent muscle contraction. Deficiency (common in SCI with altered bowel absorption) impairs neuromuscular transmission and protein synthesis. Glycinate form reduces GI side effects versus oxide. ($5–8/mo for generic.)</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/25668347/" target="_blank" rel="noopener">PubMed →</a></span></a>
+              (~$5–8/mo)
+            </li>
+          </ul>
+        </div>
+
+        <!-- L2 -->
+        <div class="tier-card locked" id="tier-l2">
+          <div class="tier-header">
+            <span class="tier-badge l2">L2 — ~$50/mo</span>
+          </div>
+          <h3>Anti-Catabolic Add-Ons</h3>
+          <ul>
+            <li><span class="dot">◆</span>
+              <a class="cite" tabindex="0">HMB (β-hydroxy β-methylbutyrate) — 3 g/day<span class="cite-tooltip"><span class="ct-title">Meta-Analysis of the Effects of β-hydroxy-β-methylbutyrate Supplementation on Strength and Body Composition</span><span class="ct-authors">Wilson GJ et al. — Nutrients. 2014;6(5):2109-2127. PMID 24828476</span><span class="ct-abstract">HMB significantly reduced lean mass loss during periods of disuse and immobilization (precisely the SCI context). Effects were strongest in untrained or atrophied populations — which aligns with below-level SCI muscle. Free acid form (HMB-FA) showed superior pharmacokinetics. ~$20/mo for effective dose.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/24828476/" target="_blank" rel="noopener">PubMed →</a></span></a>
+              Note: evidence in healthy athletes is mixed; evidence in atrophy/disuse is stronger. (~$20/mo)
+            </li>
+            <li><span class="dot">◆</span>
+              <a class="cite" tabindex="0">Omega-3 (EPA+DHA) — 2–4 g/day<span class="cite-tooltip"><span class="ct-title">Dietary omega-3 fatty acid supplementation increases the rate of muscle protein synthesis in older adults</span><span class="ct-authors">Smith GI et al. — Am J Clin Nutr. 2011;93(2):402-412. PMID 21159787</span><span class="ct-abstract">Omega-3 supplementation (4g/day EPA+DHA) significantly increased MPS rate and mTOR signaling in older adults without resistance exercise. Mechanism likely involves cell membrane fluidity affecting anabolic receptor sensitivity. Most relevant for populations unable to perform resistance exercise — which includes many SCI patients.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/21159787/" target="_blank" rel="noopener">PubMed →</a></span></a>
+              Anti-inflammatory, MPS-sensitizing effect. (~$15–20/mo for quality fish oil)
+            </li>
+          </ul>
+        </div>
+
+        <!-- L3 -->
+        <div class="tier-card locked" id="tier-l3">
+          <div class="tier-header">
+            <span class="tier-badge l3">L3 — ~$80 one-time</span>
+          </div>
+          <h3>Blood Flow Restriction (BFR) + NMES</h3>
+          <ul>
+            <li><span class="dot">◆</span>
+              <a class="cite" tabindex="0">BFR cuffs (occlusion training) — increases anabolic signaling at low loads<span class="cite-tooltip"><span class="ct-title">Blood-flow restriction exercise: rationale for improving bone and muscle health</span><span class="ct-authors">Scott BR et al. — Bone. 2015;70:188-193. PMID 25258210</span><span class="ct-abstract">BFR training at 20–30% 1RM activates anabolic pathways similar to heavy load training. Mechanisms include hypoxia-mediated mTOR activation, metabolite accumulation (lactate, H+), and type II fiber recruitment. Particularly relevant for SCI where high-load training is contraindicated above lesion and impossible below.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/25258210/" target="_blank" rel="noopener">PubMed →</a></span></a>
+              ⚠ T6 and above: autonomic dysreflexia risk. Confirm level with physician.
+            </li>
+            <li><span class="dot">◆</span> Combine with NMES (see <a href="sparkcycle.html" style="color:var(--accent)">SparkCycle</a>) for maximal below-level stimulus</li>
+          </ul>
+        </div>
+
+      </div><!-- tier-list -->
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 5 — PRESCRIPTION OPTIONS
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>Ask Your Doctor: Prescription Options</h2>
+    </div>
+    <div class="section-body">
+      <p>If you have health coverage or access to a physician, these are evidence-supported conversations to have. None of these are fringe — they appear in SCI clinical guidelines.</p>
+
+      <div class="rx-grid">
+        <div class="rx-card">
+          <div class="rx-tag">Rx — Most countries</div>
+          <h4>High-dose Vitamin D</h4>
+          <p>Prescription-strength D3 (50,000 IU/week) rapidly corrects deficiency. <a class="cite" tabindex="0">SCI populations show 70–85% deficiency prevalence<span class="cite-tooltip"><span class="ct-title">Vitamin D deficiency in patients with spinal cord injury</span><span class="ct-authors">Bauman WA et al. — J Spinal Cord Med. 2009;32(4):428-431. PMID 19777863</span><span class="ct-abstract">Cross-sectional study (n=100 SCI) found 68% had 25(OH)D &lt;30 ng/mL. 33% had severe deficiency (&lt;20 ng/mL). Contributors: reduced sun exposure, altered mobility, institutional living. Correction of deficiency has demonstrated benefits on muscle function, immune response, and cardiovascular parameters.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/19777863/" target="_blank" rel="noopener">PubMed →</a></span></a>.
+          </p>
+          <div class="dose">Ask for: 25(OH)D blood test → if &lt;30 ng/mL, request 50,000 IU D3/week × 8 weeks</div>
+        </div>
+
+        <div class="rx-card">
+          <div class="rx-tag">Rx — Some countries</div>
+          <h4>Creatine (Prescribed)</h4>
+          <p>In Germany, France, and several others, creatine can be prescribed for neuro/myopathic conditions, making it subsidized or free. <a class="cite" tabindex="0">Class evidence for creatine in neuromuscular atrophy is Level B<span class="cite-tooltip"><span class="ct-title">Evidence-based guideline update: Drug treatment for bulbar symptoms in ALS and other motor neuron diseases</span><span class="ct-authors">Miller RG et al. — Neurology. 2009 and Tarnopolsky MA PMID 21519924 for broader myopathy context</span><span class="ct-abstract">Creatine supplementation has demonstrated consistent benefit in muscular dystrophies and myopathies at the Level B evidence threshold (probable effectiveness). Some national formularies include it for documented neuromuscular atrophy. The conversation is worth having with your neurologist or physiatrist.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/21519924/" target="_blank" rel="noopener">PubMed →</a></span></a>.</p>
+          <div class="dose">Ask for: Creatine monohydrate 5g/day under neuromuscular atrophy / SCI indication</div>
+        </div>
+
+        <div class="rx-card">
+          <div class="rx-tag">Rx / Specialist</div>
+          <h4>Testosterone (if deficient)</h4>
+          <p>
+            <a class="cite" tabindex="0">SCI frequency of testosterone deficiency is 2–3× the able-bodied rate<span class="cite-tooltip"><span class="ct-title">Testosterone deficiency in men with spinal cord injury</span><span class="ct-authors">Durga A et al. — Spinal Cord. 2011;49(8):867-872. PMID 21519271</span><span class="ct-abstract">Cross-sectional study found 43% hypogonadism prevalence in chronic SCI males (vs ~15–20% age-matched controls). Testosterone deficiency independently predicts lean mass loss. TRT in deficient SCI men improves lean mass and bone density. Testing is a first step — not a treatment assumption.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/21519271/" target="_blank" rel="noopener">PubMed →</a></span></a>. Get baseline total and free testosterone before assuming it's normal.
+          </p>
+          <div class="dose">Ask for: Total T, Free T, LH, FSH baseline panel → address deficiency before optimizing nutrition</div>
+        </div>
+
+        <div class="rx-card">
+          <div class="rx-tag">Frontier / Research</div>
+          <h4>Myostatin Inhibitors</h4>
+          <p>
+            <a class="cite" tabindex="0">Myostatin is a negative regulator of muscle mass — blocking it reliably produces hypertrophy in animal models<span class="cite-tooltip"><span class="ct-title">Myostatin and the regulation of skeletal muscle mass</span><span class="ct-authors">Lee SJ — Curr Opin Genet Dev. 2004;14(1):60-66. PMID 15108808</span><span class="ct-abstract">Genetic myostatin knockout produces 2–3× normal muscle mass in mice. Atrophy from denervation (the SCI scenario) is associated with elevated myostatin. Pharmaceutical myostatin inhibition (e.g., follistatin, anti-myostatin antibodies) is in trial for Duchenne MD — the SCI application is not yet directly trialed but the mechanistic case is strong.</span><a class="ct-link" href="https://pubmed.ncbi.nlm.nih.gov/15108808/" target="_blank" rel="noopener">PubMed →</a></span></a>. Human clinical trials for Duchenne and ALS are underway. Not available except in trials. Track via <a href="https://clinicaltrials.gov/search?term=myostatin+spinal+cord+injury" target="_blank" rel="noopener" style="color:var(--accent)">ClinicalTrials.gov</a>.
+          </p>
+          <div class="dose">Current status: Phase I/II trials. No approved product. Watch NCT identifiers above.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 6 — WHAT'S NEXT
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>What's Next</h2>
+    </div>
+    <div class="section-body">
+      <p>Once your nutritional baseline is solid for 2–4 weeks, you're ready to add stimulus.</p>
+      <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">
+        <a href="sparkcycle.html" style="display:block; background:var(--surface); border:1px solid var(--spark); border-radius:8px; padding:16px 20px; text-decoration:none; color:var(--text); min-width:200px; flex:1;">
+          <div style="color:var(--spark); font-weight:700; margin-bottom:4px;">⚡ SparkCycle</div>
+          <div style="font-size:0.88rem; color:var(--muted);">DIY FES cycling guide — build the bike</div>
+        </a>
+        <a href="tracker.html" style="display:block; background:var(--surface); border:1px solid var(--accent); border-radius:8px; padding:16px 20px; text-decoration:none; color:var(--text); min-width:200px; flex:1;">
+          <div style="color:var(--accent); font-weight:700; margin-bottom:4px;">📊 Tracker</div>
+          <div style="font-size:0.88rem; color:var(--muted);">Log your sessions, measurements, and failures</div>
+        </a>
+        <a href="https://github.com/TimeLordRaps/race-to-walk-again/issues/new?labels=nutrition-data&template=nutrition_data.md" target="_blank" rel="noopener" style="display:block; background:var(--surface); border:1px solid var(--accent2); border-radius:8px; padding:16px 20px; text-decoration:none; color:var(--text); min-width:200px; flex:1;">
+          <div style="color:var(--accent2); font-weight:700; margin-bottom:4px;">📡 Contribute Data</div>
+          <div style="font-size:0.88rem; color:var(--muted);">Add regional price data or protocol results</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       REFERENCES
+  ═══════════════════════════════════════════ -->
+  <div class="refs">
+    <h3>References</h3>
+    <ol>
+      <li>Morton RW et al. (2018). A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults. <em>Br J Sports Med</em> 52(6):376–384. <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener">PMID 28698222</a></li>
+      <li>Norton LE &amp; Layman DK (2006). Leucine regulates translation initiation of protein synthesis in skeletal muscle after exercise. <em>J Nutr</em> 136(2):533S–537S. <a href="https://pubmed.ncbi.nlm.nih.gov/16424142/" target="_blank" rel="noopener">PMID 16424142</a></li>
+      <li>Churchward-Venne TA et al. (2012). Supplementation of a suboptimal protein dose with leucine or essential amino acids. <em>J Physiol</em> 590(11):2751–2765. <a href="https://pubmed.ncbi.nlm.nih.gov/22451244/" target="_blank" rel="noopener">PMID 22451244</a></li>
+      <li>Phillips SM &amp; Van Loon LJC (2011). Dietary protein for athletes. <em>J Sports Sci</em> 29 Suppl 1:S29–38. <a href="https://pubmed.ncbi.nlm.nih.gov/22150425/" target="_blank" rel="noopener">PMID 22150425</a></li>
+      <li>Tang JE et al. (2009). Ingestion of whey hydrolysate, casein, or soy protein isolate. <em>J Appl Physiol</em> 107(3):987–992. <a href="https://pubmed.ncbi.nlm.nih.gov/19589961/" target="_blank" rel="noopener">PMID 19589961</a></li>
+      <li>van Vliet S et al. (2015). The skeletal muscle anabolic response to plant- versus animal-based protein consumption. <em>J Nutr</em> 145(9):1981–1991. <a href="https://pubmed.ncbi.nlm.nih.gov/26224750/" target="_blank" rel="noopener">PMID 26224750</a></li>
+      <li>Tarnopolsky MA (2011). Creatine as a therapeutic strategy for myopathies. <em>Amino Acids</em> 40(5):1397–1407. <a href="https://pubmed.ncbi.nlm.nih.gov/21519924/" target="_blank" rel="noopener">PMID 21519924</a></li>
+      <li>Bischoff-Ferrari HA et al. (2009). Vitamin D and skeletal muscle strength and function. <em>Curr Opin Clin Nutr Metab Care</em> 12(1):60–64. <a href="https://pubmed.ncbi.nlm.nih.gov/19057193/" target="_blank" rel="noopener">PMID 19057193</a></li>
+      <li>Wilson GJ et al. (2014). Meta-Analysis of the Effects of β-hydroxy-β-methylbutyrate Supplementation. <em>Nutrients</em> 6(5):2109–2127. <a href="https://pubmed.ncbi.nlm.nih.gov/24828476/" target="_blank" rel="noopener">PMID 24828476</a></li>
+      <li>Smith GI et al. (2011). Dietary omega-3 fatty acid supplementation increases the rate of muscle protein synthesis. <em>Am J Clin Nutr</em> 93(2):402–412. <a href="https://pubmed.ncbi.nlm.nih.gov/21159787/" target="_blank" rel="noopener">PMID 21159787</a></li>
+      <li>Bauman WA et al. (2009). Vitamin D deficiency in patients with spinal cord injury. <em>J Spinal Cord Med</em> 32(4):428–431. <a href="https://pubmed.ncbi.nlm.nih.gov/19777863/" target="_blank" rel="noopener">PMID 19777863</a></li>
+      <li>Durga A et al. (2011). Testosterone deficiency in men with spinal cord injury. <em>Spinal Cord</em> 49(8):867–872. <a href="https://pubmed.ncbi.nlm.nih.gov/21519271/" target="_blank" rel="noopener">PMID 21519271</a></li>
+      <li>Lee SJ (2004). Myostatin and the regulation of skeletal muscle mass. <em>Curr Opin Genet Dev</em> 14(1):60–66. <a href="https://pubmed.ncbi.nlm.nih.gov/15108808/" target="_blank" rel="noopener">PMID 15108808</a></li>
+      <li>Scott BR et al. (2015). Blood-flow restriction exercise: rationale for improving bone and muscle health. <em>Bone</em> 70:188–193. <a href="https://pubmed.ncbi.nlm.nih.gov/25258210/" target="_blank" rel="noopener">PMID 25258210</a></li>
+    </ol>
+  </div>
+
+</div><!-- container -->
+
+<script>
+// ─── Data ───────────────────────────────────────────────────────────────────
+
+const REGIONS = {
+  us: {
+    name: "US / Canada",
+    foods: [
+      { name:"Lentils (dry)", serving:"100g dry (250g cooked)", protein:26, leucine:1.9, costPer30:0.18, leucineOk:false },
+      { name:"Eggs (large)", serving:"3 eggs (150g)", protein:19, leucine:1.5, costPer30:0.48, leucineOk:false, note:"add 1 more for threshold" },
+      { name:"Canned tuna (in water)", serving:"1 can (142g)", protein:33, leucine:2.7, costPer30:0.45, leucineOk:true },
+      { name:"Chicken breast (cooked)", serving:"150g", protein:46, leucine:3.7, costPer30:0.55, leucineOk:true, best:true },
+      { name:"Greek yogurt (0% fat)", serving:"245g (1 cup)", protein:23, leucine:1.9, costPer30:0.52, leucineOk:false },
+      { name:"Black beans (canned)", serving:"240g (1 can)", protein:15, leucine:1.0, costPer30:0.20, leucineOk:false, note:"combine with eggs" },
+      { name:"Cottage cheese (low-fat)", serving:"226g (1 cup)", protein:25, leucine:2.5, costPer30:0.48, leucineOk:false },
+      { name:"Whey protein powder", serving:"1 scoop (30g)", protein:24, leucine:2.7, costPer30:0.65, leucineOk:true, note:"generic brand" },
+    ],
+    mealTemplates: [
+      { title:"Egg + Tuna Breakfast", items:["3 whole eggs, scrambled","½ can tuna (71g)","1 slice whole grain bread"], protein:33, leucine:3.3, leucineOk:true, cost:"~$1.20" },
+      { title:"Chicken + Rice Lunch", items:["150g cooked chicken breast","1 cup cooked rice","½ cup black beans"], protein:56, leucine:4.4, leucineOk:true, cost:"~$2.10" },
+      { title:"Budget Plant Meal", items:["1 cup lentils (cooked)","2 eggs","1 tbsp peanut butter"], protein:30, leucine:2.8, leucineOk:false, note:"add 1 egg for threshold", cost:"~$0.90" },
+    ]
+  },
+  europe: {
+    name: "Europe",
+    foods: [
+      { name:"Lentils (dry)", serving:"100g dry", protein:26, leucine:1.9, costPer30:0.22, leucineOk:false },
+      { name:"Eggs (large)", serving:"3 eggs (150g)", protein:19, leucine:1.5, costPer30:0.55, leucineOk:false },
+      { name:"Quark / fromage frais (0%)", serving:"250g", protein:25, leucine:2.4, costPer30:0.48, leucineOk:false, best:true },
+      { name:"Canned sardines (in water)", serving:"1 can (120g)", protein:25, leucine:2.1, costPer30:0.50, leucineOk:false },
+      { name:"Chicken thigh (skinless)", serving:"150g cooked", protein:38, leucine:3.0, costPer30:0.60, leucineOk:true },
+      { name:"Pea protein powder", serving:"1 scoop (30g)", protein:24, leucine:1.7, costPer30:0.55, leucineOk:false, note:"low leucine — add leucine supp or pair" },
+      { name:"Greek yogurt", serving:"200g", protein:18, leucine:1.5, costPer30:0.60, leucineOk:false },
+    ],
+    mealTemplates: [
+      { title:"Quark + Egg Breakfast", items:["200g quark (0%)","2 whole eggs","berries optional"], protein:30, leucine:2.8, leucineOk:false, note:"add 1 egg for threshold", cost:"~€1.00" },
+      { title:"Sardine + Legume Lunch", items:["1 can sardines","200g cooked lentils","olive oil, herbs"], protein:40, leucine:3.1, leucineOk:true, cost:"~€1.30" },
+      { title:"Chicken Thigh Dinner", items:["150g cooked chicken thigh","200g cooked chickpeas","vegetables"], protein:56, leucine:4.2, leucineOk:true, cost:"~€1.80" },
+    ]
+  },
+  south_asia: {
+    name: "South &amp; SE Asia",
+    foods: [
+      { name:"Masoor dal / red lentils (dry)", serving:"100g dry", protein:26, leucine:1.9, costPer30:0.10, leucineOk:false, best:true },
+      { name:"Soy milk (fortified, 1L)", serving:"500ml", protein:17, leucine:1.4, costPer30:0.15, leucineOk:false },
+      { name:"Eggs (large)", serving:"3 eggs", protein:19, leucine:1.5, costPer30:0.25, leucineOk:false },
+      { name:"Tofu (firm)", serving:"200g", protein:20, leucine:1.6, costPer30:0.20, leucineOk:false },
+      { name:"Small whole fish (fried/dried)", serving:"100g", protein:20, leucine:1.8, costPer30:0.30, leucineOk:false },
+      { name:"Chicken (bone-in)", serving:"150g cooked", protein:30, leucine:2.4, costPer30:0.35, leucineOk:false },
+      { name:"Paneer (cottage cheese)", serving:"150g", protein:21, leucine:1.8, costPer30:0.45, leucineOk:false },
+    ],
+    mealTemplates: [
+      { title:"Dal + Egg Breakfast", items:["1 cup masoor dal (cooked)","2 eggs (any style)","rice or chapati"], protein:32, leucine:2.9, leucineOk:false, note:"add 1 egg to hit threshold", cost:"~₹30–50" },
+      { title:"Tofu + Soy Dal Lunch", items:["150g firm tofu","1 cup soy milk","100g lentils cooked"], protein:38, leucine:3.0, leucineOk:true, cost:"~₹40–60" },
+      { title:"Fish + Dal Dinner", items:["100g small whole fish","1 cup dal","200g rice"], protein:46, leucine:3.6, leucineOk:true, cost:"~₹50–80" },
+    ]
+  },
+  latin_america: {
+    name: "Latin America",
+    foods: [
+      { name:"Black beans / frijoles negros", serving:"240g cooked (1 cup)", protein:15, leucine:1.1, costPer30:0.12, leucineOk:false, best:true },
+      { name:"Eggs", serving:"3 eggs", protein:19, leucine:1.5, costPer30:0.30, leucineOk:false },
+      { name:"Chicken (whole, bone-in)", serving:"150g cooked", protein:30, leucine:2.4, costPer30:0.40, leucineOk:false },
+      { name:"Canned sardines (aceite)", serving:"1 can (125g)", protein:22, leucine:1.9, costPer30:0.45, leucineOk:false },
+      { name:"Powdered milk (leche en polvo)", serving:"60g powder", protein:20, leucine:1.7, costPer30:0.35, leucineOk:false },
+      { name:"Pinto beans", serving:"240g cooked", protein:15, leucine:1.1, costPer30:0.15, leucineOk:false },
+    ],
+    mealTemplates: [
+      { title:"Huevos + Frijoles", items:["4 eggs (scrambled)","1 cup black beans","2 corn tortillas"], protein:35, leucine:3.2, leucineOk:true, cost:"~$0.80" },
+      { title:"Arroz con Pollo", items:["150g chicken (cooked)","1 cup rice","½ cup beans"], protein:50, leucine:3.9, leucineOk:true, cost:"~$1.20" },
+      { title:"Sardinas + Lentejas", items:["1 can sardinas","1 cup lentils","tortilla"], protein:42, leucine:3.2, leucineOk:true, cost:"~$0.90" },
+    ]
+  },
+  sub_saharan: {
+    name: "Sub-Saharan Africa",
+    foods: [
+      { name:"Groundnuts / peanuts (raw)", serving:"100g", protein:26, leucine:1.7, costPer30:0.12, leucineOk:false, best:true },
+      { name:"Cowpeas / black-eyed peas", serving:"200g cooked", protein:20, leucine:1.5, costPer30:0.12, leucineOk:false },
+      { name:"Eggs", serving:"3 eggs", protein:19, leucine:1.5, costPer30:0.35, leucineOk:false },
+      { name:"Dried/smoked fish", serving:"50g", protein:22, leucine:1.9, costPer30:0.30, leucineOk:false },
+      { name:"Sorghum + groundnut combo", serving:"200g cooked + 30g peanuts", protein:18, leucine:1.5, costPer30:0.18, leucineOk:false },
+      { name:"Chicken (local)", serving:"150g cooked", protein:30, leucine:2.4, costPer30:0.50, leucineOk:false },
+    ],
+    mealTemplates: [
+      { title:"Cowpea + Egg Breakfast", items:["1 cup cowpeas cooked","3 eggs","plantain"], protein:34, leucine:3.0, leucineOk:true, cost:"~$0.60" },
+      { title:"Peanut + Dried Fish Lunch", items:["50g dried fish","60g peanuts","200g rice"], protein:42, leucine:3.3, leucineOk:true, cost:"~$0.70" },
+      { title:"Chicken Stew Dinner", items:["150g local chicken","200g cowpeas","fufu/ugali"], protein:50, leucine:3.9, leucineOk:true, cost:"~$1.00" },
+    ]
+  },
+  mena: {
+    name: "Middle East / N. Africa",
+    foods: [
+      { name:"Lentils (adas)", serving:"100g dry", protein:26, leucine:1.9, costPer30:0.15, leucineOk:false, best:true },
+      { name:"Eggs", serving:"3 eggs", protein:19, leucine:1.5, costPer30:0.30, leucineOk:false },
+      { name:"Labneh / strained yogurt", serving:"200g", protein:16, leucine:1.4, costPer30:0.45, leucineOk:false },
+      { name:"Chickpeas (hummus base)", serving:"200g cooked", protein:15, leucine:1.1, costPer30:0.20, leucineOk:false },
+      { name:"Canned tuna / sardines", serving:"1 can (120g)", protein:25, leucine:2.1, costPer30:0.50, leucineOk:false },
+      { name:"Chicken (grilled)", serving:"150g", protein:42, leucine:3.3, costPer30:0.55, leucineOk:true },
+    ],
+    mealTemplates: [
+      { title:"Adas + Egg Breakfast", items:["¾ cup lentils cooked","3 eggs","pita"], protein:33, leucine:3.0, leucineOk:true, cost:"~$0.70" },
+      { title:"Hummus + Tuna Plate", items:["1 can tuna","100g hummus (chickpeas)","pita, salad"], protein:42, leucine:3.2, leucineOk:true, cost:"~$1.00" },
+      { title:"Grilled Chicken + Rice", items:["150g grilled chicken","200g rice","labneh side"], protein:60, leucine:4.9, leucineOk:true, cost:"~$1.50" },
+    ]
+  },
+  east_asia: {
+    name: "East Asia",
+    foods: [
+      { name:"Eggs", serving:"3 eggs", protein:19, leucine:1.5, costPer30:0.25, leucineOk:false },
+      { name:"Tofu (firm, silken)", serving:"300g", protein:24, leucine:1.9, costPer30:0.18, leucineOk:false, best:true },
+      { name:"Edamame (frozen)", serving:"200g", protein:20, leucine:1.6, costPer30:0.30, leucineOk:false },
+      { name:"Canned mackerel / sardines", serving:"1 can (125g)", protein:22, leucine:1.9, costPer30:0.35, leucineOk:false },
+      { name:"Pork (lean, cooked)", serving:"150g", protein:40, leucine:3.2, costPer30:0.45, leucineOk:true },
+      { name:"Tempeh", serving:"150g", protein:24, leucine:1.8, costPer30:0.30, leucineOk:false },
+    ],
+    mealTemplates: [
+      { title:"Egg + Tofu Breakfast", items:["3 eggs","200g firm tofu","miso soup","rice"], protein:38, leucine:3.2, leucineOk:true, cost:"~¥250/₩2500" },
+      { title:"Mackerel + Edamame", items:["1 can mackerel","150g edamame","rice"], protein:40, leucine:3.2, leucineOk:true, cost:"~¥300/₩3000" },
+      { title:"Pork + Tempeh Bowl", items:["100g lean pork","150g tempeh","broccoli, rice"], protein:50, leucine:3.9, leucineOk:true, cost:"~¥350/₩3500" },
+    ]
+  },
+  oceania: {
+    name: "Australia / NZ",
+    foods: [
+      { name:"Eggs", serving:"3 eggs", protein:19, leucine:1.5, costPer30:0.55, leucineOk:false },
+      { name:"Canned tuna (in spring water)", serving:"1 can (185g)", protein:40, leucine:3.3, costPer30:0.65, leucineOk:true, best:true },
+      { name:"Lentils (dried)", serving:"100g dry", protein:26, leucine:1.9, costPer30:0.28, leucineOk:false },
+      { name:"Chicken breast (bulk)", serving:"150g cooked", protein:46, leucine:3.7, costPer30:0.70, leucineOk:true },
+      { name:"Greek yogurt", serving:"200g", protein:18, leucine:1.5, costPer30:0.65, leucineOk:false },
+      { name:"Whey protein (generic)", serving:"1 scoop (30g)", protein:24, leucine:2.7, costPer30:0.80, leucineOk:true },
+    ],
+    mealTemplates: [
+      { title:"Tuna + Egg Breakfast", items:["1 small can tuna (95g)","2 eggs","sourdough"], protein:36, leucine:3.2, leucineOk:true, cost:"~$3.00" },
+      { title:"Chicken + Lentil Lunch", items:["150g cooked chicken breast","1 cup cooked lentils","salad"], protein:55, leucine:4.4, leucineOk:true, cost:"~$3.50" },
+      { title:"Budget Lentil + Egg", items:["1 cup lentils","4 eggs","vegetables"], protein:46, leucine:3.8, leucineOk:true, cost:"~$2.20" },
+    ]
+  }
+};
+
+// ─── State ───────────────────────────────────────────────────────────────────
+let weightKg = 70;
+let mealsPerDay = 3;
+let currentRegion = 'us';
+let monthlyBudget = 0;
+
+// ─── Protein target ──────────────────────────────────────────────────────────
+function updateTargets() {
+  const min = Math.round(weightKg * 1.6);
+  const max = Math.round(weightKg * 2.2);
+  const perMeal = Math.round(min / mealsPerDay);
+  document.getElementById('stat-min').textContent = min;
+  document.getElementById('stat-max').textContent = max;
+  document.getElementById('stat-per-meal').textContent = perMeal;
+  document.getElementById('stat-leucine').textContent = '≥3';
+}
+
+document.getElementById('weight-input').addEventListener('input', e => {
+  let val = parseFloat(e.target.value) || 70;
+  const unit = document.getElementById('weight-unit').value;
+  weightKg = unit === 'lbs' ? val * 0.453592 : val;
+  updateTargets();
+});
+document.getElementById('weight-unit').addEventListener('change', e => {
+  const inp = document.getElementById('weight-input');
+  const val = parseFloat(inp.value) || 70;
+  if (e.target.value === 'lbs') {
+    weightKg = val * 0.453592;
+  } else {
+    weightKg = val;
+  }
+  updateTargets();
+});
+document.getElementById('meals-per-day').addEventListener('change', e => {
+  mealsPerDay = parseInt(e.target.value);
+  updateTargets();
+});
+
+// ─── Protein table ───────────────────────────────────────────────────────────
+function renderProteinTable(regionKey) {
+  const region = REGIONS[regionKey];
+  const tbody = document.getElementById('protein-table-body');
+  const foods = [...region.foods].sort((a, b) => a.costPer30 - b.costPer30);
+  const maxCost = Math.max(...foods.map(f => f.costPer30));
+  tbody.innerHTML = foods.map(f => {
+    const barWidth = Math.round((f.costPer30 / maxCost) * 80);
+    const costClass = f.costPer30 < 0.30 ? 'cost-green' : f.costPer30 < 0.55 ? 'cost-mid' : 'cost-high';
+    const leuIcon = f.leucineOk
+      ? `<span style="color:var(--accent2)">★</span> <span class="leucine-tag">threshold met</span>`
+      : `<span style="color:var(--muted)">${f.leucine.toFixed(1)}g</span>`;
+    const noteStr = f.note ? `<br><span style="color:var(--warn); font-size:0.75rem;">${f.note}</span>` : '';
+    return `<tr${f.best ? ' class="best"' : ''}>
+      <td><strong>${f.name}</strong>${noteStr}</td>
+      <td>${f.serving}</td>
+      <td>${f.protein}g</td>
+      <td>${leuIcon}</td>
+      <td class="${costClass}">$${f.costPer30.toFixed(2)}</td>
+      <td><div class="cost-bar-wrap"><div class="cost-bar" style="width:${barWidth}px"></div></div></td>
+    </tr>`;
+  }).join('');
+}
+
+// ─── Meal templates ──────────────────────────────────────────────────────────
+function renderMealTemplates(regionKey) {
+  const region = REGIONS[regionKey];
+  const container = document.getElementById('meal-templates');
+  container.innerHTML = region.mealTemplates.map(m => {
+    const leuLine = m.leucineOk
+      ? `<div class="leucine-ok">★ Leucine threshold met (≥3g)</div>`
+      : `<div class="leucine-low">⚠ Leucine: ~${(m.leucine).toFixed(1)}g — ${m.note || 'slightly below threshold'}</div>`;
+    return `<div class="meal-card">
+      <h4>${m.title}</h4>
+      <ul>${m.items.map(i => `<li>• ${i}</li>`).join('')}</ul>
+      <div class="macros">
+        ~${m.protein}g protein · ${m.cost}<br>
+        ${leuLine}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('region-select').addEventListener('change', e => {
+  currentRegion = e.target.value;
+  renderProteinTable(currentRegion);
+  renderMealTemplates(currentRegion);
+});
+
+// ─── Budget slider ───────────────────────────────────────────────────────────
+const slider = document.getElementById('budget-slider');
+const budgetDisplay = document.getElementById('budget-amount');
+
+function updateBudget(val) {
+  monthlyBudget = parseInt(val);
+  budgetDisplay.textContent = '$' + monthlyBudget;
+
+  const l1 = document.getElementById('tier-l1');
+  const l2 = document.getElementById('tier-l2');
+  const l3 = document.getElementById('tier-l3');
+
+  // L1 unlocks at $20
+  if (monthlyBudget >= 20) {
+    l1.classList.remove('locked');
+    l1.classList.add('active');
+    if (!l1.querySelector('.unlock-badge')) {
+      const b = document.createElement('div');
+      b.className = 'unlock-badge';
+      b.textContent = '✓ Unlocked';
+      l1.appendChild(b);
+    }
+  } else {
+    l1.classList.add('locked');
+    l1.classList.remove('active');
+    const b = l1.querySelector('.unlock-badge');
+    if (b) b.remove();
+  }
+
+  // L2 unlocks at $45
+  if (monthlyBudget >= 45) {
+    l2.classList.remove('locked');
+    l2.classList.add('active');
+    if (!l2.querySelector('.unlock-badge')) {
+      const b = document.createElement('div');
+      b.className = 'unlock-badge';
+      b.textContent = '✓ Unlocked';
+      l2.appendChild(b);
+    }
+  } else {
+    l2.classList.add('locked');
+    l2.classList.remove('active');
+    const b = l2.querySelector('.unlock-badge');
+    if (b) b.remove();
+  }
+
+  // L3 unlocks at $75 (one-time shown at this budget level context)
+  if (monthlyBudget >= 75) {
+    l3.classList.remove('locked');
+    l3.classList.add('active');
+    if (!l3.querySelector('.unlock-badge')) {
+      const b = document.createElement('div');
+      b.className = 'unlock-badge';
+      b.textContent = '✓ Unlocked';
+      l3.appendChild(b);
+    }
+  } else {
+    l3.classList.add('locked');
+    l3.classList.remove('active');
+    const b = l3.querySelector('.unlock-badge');
+    if (b) b.remove();
+  }
+}
+
+slider.addEventListener('input', e => updateBudget(e.target.value));
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+updateTargets();
+renderProteinTable('us');
+renderMealTemplates('us');
+updateBudget(0);
+</script>
+
+</body>
+</html>

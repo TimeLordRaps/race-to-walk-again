@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocol Optimizer — SCI Recovery Protocol Selection</title>
+<script src="optimizer.js"></script>
+<script src="protocols.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0e18; --surface: #111827; --border: #1e293b;
+    --text: #e2e8f0; --muted: #64748b; --accent: #38bdf8;
+    --green: #4ade80; --yellow: #facc15; --orange: #fb923c; --red: #f87171;
+    --purple: #c084fc;
+    --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --mono: 'Courier New', Courier, monospace;
+  }
+  html { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; }
+  body { display: grid; grid-template-rows: auto 1fr; min-height: 100vh; }
+
+  header { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 16px; }
+  header h1 { font-size: 1.1rem; font-weight: 700; }
+  header .sub { font-size: 0.8rem; color: var(--muted); }
+  .stats { margin-left: auto; font-size: 0.78rem; color: var(--muted); font-family: var(--mono); }
+
+  .main { display: grid; grid-template-columns: 220px 1fr 340px; height: calc(100vh - 57px); overflow: hidden; }
+  .panel { overflow-y: auto; padding: 16px; border-right: 1px solid var(--border); }
+  .panel:last-child { border-right: none; }
+
+  h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 10px; }
+
+  /* Filters */
+  .filter-group { margin-bottom: 16px; }
+  .filter-group label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+  select { width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 5px 8px; border-radius: 4px; font-size: 0.8rem; font-family: var(--font); }
+  select:focus { outline: 1px solid var(--accent); }
+  button.run-btn { width: 100%; padding: 8px; background: var(--purple); color: #050a15; font-weight: 700; border: none; border-radius: 5px; cursor: pointer; font-size: 0.85rem; margin-top: 8px; }
+  button.run-btn:hover { opacity: 0.85; }
+
+  /* Heatmap */
+  .heatmap-wrap { padding: 16px; }
+  .heatmap-title { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
+  .heatmap { display: grid; grid-template-columns: 80px repeat(16, 1fr); gap: 2px; font-size: 0.6rem; }
+  .hm-corner { }
+  .hm-col-label { text-align: center; color: var(--muted); padding: 2px; font-size: 0.55rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; writing-mode: vertical-rl; transform: rotate(180deg); height: 60px; }
+  .hm-row-label { display: flex; align-items: center; color: var(--muted); padding-right: 4px; font-size: 0.6rem; }
+  .hm-cell { height: 28px; border-radius: 2px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; font-family: var(--mono); transition: outline 0.1s; }
+  .hm-cell:hover { outline: 2px solid white; }
+  .hm-cell.infeasible { background: #0d1117; color: var(--border); }
+  .hm-cell.selected { outline: 2px solid white; }
+
+  /* Results table */
+  .results-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  .results-table th { text-align: left; padding: 4px 8px; color: var(--muted); border-bottom: 1px solid var(--border); font-weight: 500; position: sticky; top: 0; background: var(--bg); }
+  .results-table td { padding: 4px 8px; border-bottom: 1px solid var(--border); font-family: var(--mono); }
+  .results-table tr:hover { background: var(--surface); cursor: pointer; }
+  .results-table tr.selected { background: #1e2a3a; }
+  .score-cell { font-weight: 700; }
+
+  /* Detail panel */
+  .detail-panel { font-size: 0.8rem; }
+  .detail-empty { color: var(--muted); font-size: 0.78rem; padding-top: 8px; }
+  .detail-combo { margin-bottom: 16px; }
+  .det-score { font-size: 1.5rem; font-weight: 800; color: var(--green); margin-bottom: 4px; }
+  .det-score small { font-size: 0.7rem; color: var(--muted); font-weight: 400; }
+  .var-block { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; }
+  .var-header { font-weight: 700; font-size: 0.8rem; margin-bottom: 4px; }
+  .var-header .domain-label { color: var(--muted); font-weight: 400; font-size: 0.7rem; margin-left: 6px; }
+  .var-info { font-size: 0.75rem; color: var(--muted); }
+  .var-meta { font-size: 0.7rem; color: var(--accent); margin-top: 4px; font-family: var(--mono); }
+  .clause-list { margin-top: 12px; }
+  .clause-item { font-size: 0.72rem; padding: 4px 8px; border-radius: 4px; margin-bottom: 4px; }
+  .clause-item.pass { background: #0d2a0d; color: var(--green); }
+  .clause-item.fail { background: #2a0d0d; color: var(--red); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Protocol Optimizer</h1>
+    <div class="sub">SCI Recovery Protocol Selection — maximize ambulatory function</div>
+  </div>
+  <div class="stats" id="stats">Loading…</div>
+</header>
+
+<div class="main">
+  <!-- LEFT: filters -->
+  <div class="panel">
+    <h2>Protocols</h2>
+    <div class="filter-group">
+      <label>Load Protocol</label>
+      <select id="sel-protocol" onchange="loadProtocol(this.value)">
+        <option value="">— Custom —</option>
+      </select>
+    </div>
+    <div id="protocol-info" style="font-size:0.72rem;color:var(--muted);margin-bottom:12px;line-height:1.5;"></div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">
+    <h2>Filters</h2>
+    <div class="filter-group" id="filter-STIMULATION">
+      <label>Stimulation</label>
+      <select id="sel-STIMULATION"><option value="all">All</option></select>
+    </div>
+    <div class="filter-group" id="filter-THERAPY">
+      <label>Therapy</label>
+      <select id="sel-THERAPY"><option value="all">All</option></select>
+    </div>
+    <div class="filter-group" id="filter-NEUROPLASTICITY">
+      <label>Neuroplasticity</label>
+      <select id="sel-NEUROPLASTICITY"><option value="all">All</option></select>
+    </div>
+    <div class="filter-group" id="filter-HARDWARE">
+      <label>Hardware</label>
+      <select id="sel-HARDWARE"><option value="all">All</option></select>
+    </div>
+    <button class="run-btn" onclick="runSolve()">Solve</button>
+    <div style="margin-top:16px; font-size:0.7rem; color:var(--muted); line-height:1.5;">
+      Select "All" to show full solution space.<br><br>
+      Score = ambulatory function (0–10, WISCI-II equivalent).<br><br>
+      Dark cells = incompatible combination.
+    </div>
+  </div>
+
+  <!-- CENTER: heatmap -->
+  <div class="heatmap-wrap" style="overflow-y:auto;">
+    <div class="heatmap-title">
+      Heatmap: X = STIMULATION × THERAPY (16 combinations) · Y = NEUROPLASTICITY × HARDWARE (16 combinations)
+    </div>
+    <div class="heatmap" id="heatmap"></div>
+  </div>
+
+  <!-- RIGHT: table + detail -->
+  <div class="panel" style="display:grid;grid-template-rows:1fr 1fr;">
+    <div>
+      <h2>Ranked Solutions</h2>
+      <table class="results-table">
+        <thead><tr>
+          <th>#</th>
+          <th>Score</th>
+          <th>Stim</th>
+          <th>Therapy</th>
+          <th>Neuro</th>
+          <th>HW</th>
+        </tr></thead>
+        <tbody id="results-tbody"></tbody>
+      </table>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:12px;">
+      <h2>Selected Detail</h2>
+      <div class="detail-panel" id="detail-panel">
+        <div class="detail-empty">Click a cell or row to inspect.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let solver, allSolutions, filteredSolutions;
+let selectedIdx = null;
+
+function scoreToColor(score) {
+  const t = Math.max(0, Math.min(1, score / 10));
+  const r = Math.round(255 * (1 - t));
+  const g = Math.round(220 * t);
+  const b = Math.round(50 * (1 - t * 0.5));
+  return `rgb(${r},${g},${b})`;
+}
+
+function initSelects() {
+  const domains = solver.getDomains();
+  for (const [key, options] of Object.entries(domains)) {
+    const sel = document.getElementById('sel-' + key);
+    if (!sel) continue;
+    options.forEach(opt => {
+      const o = document.createElement('option');
+      o.value = opt.id; o.textContent = opt.label;
+      sel.appendChild(o);
+    });
+  }
+}
+
+function getFilters() {
+  const keys = ['STIMULATION','THERAPY','NEUROPLASTICITY','HARDWARE'];
+  const f = {};
+  keys.forEach(k => {
+    const v = document.getElementById('sel-'+k).value;
+    f[k] = v === 'all' ? null : v;
+  });
+  return f;
+}
+
+function runSolve() {
+  allSolutions = solver.solve();
+  const filters = getFilters();
+  filteredSolutions = allSolutions.filter(s => {
+    const a = s.assignment;
+    if (filters.STIMULATION && a.STIMULATION.id !== filters.STIMULATION) return false;
+    if (filters.THERAPY && a.THERAPY.id !== filters.THERAPY) return false;
+    if (filters.NEUROPLASTICITY && a.NEUROPLASTICITY.id !== filters.NEUROPLASTICITY) return false;
+    if (filters.HARDWARE && a.HARDWARE.id !== filters.HARDWARE) return false;
+    return true;
+  });
+  selectedIdx = null;
+  renderHeatmap(); renderTable();
+  document.getElementById('stats').textContent =
+    `${allSolutions.length} feasible / ${solver.allCombinations()} total | ${solver.infeasible()} infeasible`;
+}
+
+function renderHeatmap() {
+  const domains = solver.getDomains();
+  const rows = [];
+  for (const N of domains.NEUROPLASTICITY) for (const H of domains.HARDWARE) rows.push([N, H]);
+  const cols = [];
+  for (const S of domains.STIMULATION) for (const T of domains.THERAPY) cols.push([S, T]);
+
+  const container = document.getElementById('heatmap');
+  container.innerHTML = '';
+
+  // corner
+  container.appendChild(Object.assign(document.createElement('div'), {className:'hm-corner'}));
+  // col headers
+  cols.forEach(([S,T]) => {
+    const d = document.createElement('div');
+    d.className = 'hm-col-label';
+    d.title = S.label + ' / ' + T.label;
+    d.textContent = S.label.substring(0,6) + '/' + T.label.substring(0,6);
+    container.appendChild(d);
+  });
+
+  rows.forEach(([N, H]) => {
+    const rl = document.createElement('div');
+    rl.className = 'hm-row-label';
+    rl.textContent = N.label.substring(0,8) + '/' + H.label.substring(0,6);
+    rl.title = N.label + ' / ' + H.label;
+    container.appendChild(rl);
+
+    cols.forEach(([S, T]) => {
+      const cell = document.createElement('div');
+      cell.className = 'hm-cell';
+      const fullAssign = {STIMULATION:S, THERAPY:T, NEUROPLASTICITY:N, HARDWARE:H};
+      const match = filteredSolutions.find(s =>
+        s.assignment.STIMULATION.id === S.id && s.assignment.THERAPY.id === T.id &&
+        s.assignment.NEUROPLASTICITY.id === N.id && s.assignment.HARDWARE.id === H.id
+      );
+      if (!match) {
+        cell.classList.add('infeasible'); cell.textContent = '✗';
+      } else {
+        cell.style.background = scoreToColor(match.score);
+        cell.textContent = match.score.toFixed(1);
+        cell.title = `${S.label} + ${T.label} + ${N.label} + ${H.label}\nScore: ${match.score}`;
+        const idx = filteredSolutions.indexOf(match);
+        cell.addEventListener('click', () => selectSolution(idx));
+      }
+      container.appendChild(cell);
+    });
+  });
+}
+
+function renderTable() {
+  const tbody = document.getElementById('results-tbody');
+  tbody.innerHTML = '';
+  filteredSolutions.slice(0, 40).forEach((s, i) => {
+    const tr = document.createElement('tr');
+    if (i === selectedIdx) tr.classList.add('selected');
+    tr.innerHTML = `
+      <td>${i+1}</td>
+      <td class="score-cell" style="color:${scoreToColor(s.score)}">${s.score}</td>
+      <td>${s.assignment.STIMULATION.label.substring(0,12)}</td>
+      <td>${s.assignment.THERAPY.label.substring(0,12)}</td>
+      <td>${s.assignment.NEUROPLASTICITY.label.substring(0,12)}</td>
+      <td>${s.assignment.HARDWARE.label.substring(0,12)}</td>`;
+    tr.addEventListener('click', () => selectSolution(i));
+    tbody.appendChild(tr);
+  });
+}
+
+function encodeState(a) {
+  return '#stim=' + a.STIMULATION.id + '&therapy=' + a.THERAPY.id + '&neuro=' + a.NEUROPLASTICITY.id + '&hw=' + a.HARDWARE.id;
+}
+function copyShareURL() {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    const btn = document.getElementById('share-btn');
+    if (btn) { btn.textContent = '✓ Copied!'; setTimeout(() => btn.textContent = 'Share Result', 1600); }
+  });
+}
+function restoreFromHash() {
+  const h = window.location.hash.slice(1);
+  if (!h) return;
+  const p = Object.fromEntries(h.split('&').map(x => x.split('=')));
+  const idx = filteredSolutions.findIndex(s =>
+    s.assignment.STIMULATION.id === p.stim &&
+    s.assignment.THERAPY.id === p.therapy &&
+    s.assignment.NEUROPLASTICITY.id === p.neuro &&
+    s.assignment.HARDWARE.id === p.hw
+  );
+  if (idx >= 0) selectSolution(idx);
+}
+
+function selectSolution(idx) {
+  selectedIdx = idx;
+  renderTable();
+  document.querySelectorAll('.hm-cell.selected').forEach(c => c.classList.remove('selected'));
+  history.replaceState(null, '', encodeState(filteredSolutions[idx].assignment));
+
+  const s = filteredSolutions[idx];
+  const a = s.assignment;
+  const panel = document.getElementById('detail-panel');
+  panel.innerHTML = `
+    <div class="detail-combo">
+      <div class="det-score">${s.score} <small>/ 10.0 ambulatory score</small></div>
+      <button id="share-btn" onclick="copyShareURL()" style="background:var(--purple);color:#050a15;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;font-size:0.75rem;font-weight:700;margin-top:6px;">Share Result</button>
+    </div>
+    ${['STIMULATION','THERAPY','NEUROPLASTICITY','HARDWARE'].map(k => `
+      <div class="var-block">
+        <div class="var-header">${a[k].label}<span class="domain-label">${k}</span></div>
+        <div class="var-info">${a[k].info}</div>
+        ${a[k].baseline_score !== undefined ? `<div class="var-meta">baseline_score: ${a[k].baseline_score}</div>` : ''}
+        ${a[k].cost_usd !== undefined ? `<div class="var-meta">cost: ~$${a[k].cost_usd.toLocaleString()}</div>` : ''}
+        ${a[k].repetitions_per_session !== undefined ? `<div class="var-meta">reps/session: ${a[k].repetitions_per_session}</div>` : ''}
+      </div>`).join('')}
+    <div class="clause-list">
+      <h2>Rules</h2>
+      ${solver.getRules().map(c => {
+        const pass = c.check(a);
+        return `<div class="clause-item ${pass?'pass':'fail'}">${pass?'✓':'✗'} ${c.name}</div>`;
+      }).join('')}
+    </div>`;
+}
+
+function initProtocolSelect() {
+  const sel = document.getElementById('sel-protocol');
+  if (!window.SCI_PROTOCOLS) return;
+  const groups = {};
+  SCI_PROTOCOLS.forEach(p => {
+    const key = `${p.quadrant.sex} ${p.quadrant.injury}`;
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(p);
+  });
+  for (const [group, protos] of Object.entries(groups)) {
+    const og = document.createElement('optgroup');
+    og.label = group.charAt(0).toUpperCase() + group.slice(1);
+    protos.forEach(p => {
+      const o = document.createElement('option');
+      o.value = p.id;
+      o.textContent = `${p.id}: ${p.tier === 'A' ? 'Recent' : p.tier === 'B' ? 'Mid-Term' : 'Long-Term'} (${p.population_pct})`;
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
+  }
+}
+
+function loadProtocol(id) {
+  const info = document.getElementById('protocol-info');
+  if (!id) { info.innerHTML = ''; return; }
+  const p = window.getProtocol(id);
+  if (!p) return;
+  // Set filters
+  document.getElementById('sel-STIMULATION').value = p.device_config.STIMULATION;
+  document.getElementById('sel-THERAPY').value = p.device_config.THERAPY;
+  document.getElementById('sel-NEUROPLASTICITY').value = p.device_config.NEUROPLASTICITY;
+  document.getElementById('sel-HARDWARE').value = p.device_config.HARDWARE;
+  runSolve();
+  // Show protocol info
+  const pills = Object.entries(p.pills).map(([cat, meds]) =>
+    `<b>${cat}:</b> ${meds.map(m => m.name + ' ' + m.dose).join('; ')}`
+  ).join('<br>');
+  info.innerHTML = `
+    <div style="color:var(--accent);font-weight:700;margin-bottom:4px;">${p.name}</div>
+    <div>Pop: ~${p.population_estimate.toLocaleString()} (${p.population_pct})</div>
+    <div>YSI: ${p.profile.years_since_injury} | Age: ${p.profile.typical_age_range}</div>
+    <div style="margin-top:6px;color:var(--green);">Neuroplasticity: ${p.profile.neuroplasticity_window.split(' — ')[0]}</div>
+    <div style="margin-top:6px;"><b>Comorbidities:</b></div>
+    <ul style="padding-left:16px;margin:2px 0 6px;">${p.profile.common_comorbidities.map(c => '<li>' + c + '</li>').join('')}</ul>
+    <div style="margin-top:6px;"><b>Pill Regimen (no opiates):</b></div>
+    <div style="margin-top:2px;font-size:0.68rem;line-height:1.6;">${pills}</div>
+    <div style="margin-top:6px;"><b>Schedule:</b></div>
+    <div style="font-size:0.68rem;">Daily: ${p.schedule.daily}</div>
+    <div style="font-size:0.68rem;">Weekly: ${p.schedule.weekly}</div>
+    <div style="font-size:0.68rem;">Monthly: ${p.schedule.monthly}</div>
+    <div style="margin-top:6px;"><b>Contraindications:</b></div>
+    <ul style="padding-left:16px;margin:2px 0;font-size:0.68rem;color:var(--red);">${p.contraindications.map(c => '<li>' + c + '</li>').join('')}</ul>
+    <div style="margin-top:6px;color:var(--yellow);">Expected score: ${p.expected_score}/10</div>
+  `;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  solver = new ProtocolOptimizer();
+  initSelects();
+  initProtocolSelect();
+  runSolve();
+  restoreFromHash();
+});
+</script>
+<style>body{padding-bottom:40px!important}</style>
+<div style="position:fixed;bottom:0;left:0;right:0;background:#050910;border-top:1px solid #1e293b;padding:8px 20px;font-size:0.73rem;color:#64748b;display:flex;align-items:center;justify-content:center;gap:10px;z-index:9999;"><a href="https://github.com/sponsors/TimeLordRaps" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:700;text-decoration:none;">Support this work ↗</a><span> · </span><span>Open-source SCI recovery. Time License v1.0.</span></div>
+<script src="../nav.js"></script>
+</body>
+</html>

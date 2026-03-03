@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCI Recovery Protocol Builder</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --warn: #d29922;
+    --danger: #f85149;
+    --quad-color: #da3633;
+    --para-color: #1f6feb;
+    --spark: #e3b341;
+    --spark-dim: #7d6514;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+
+  /* Header */
+  header { text-align: center; padding: 40px 0 20px; }
+  header h1 { font-size: 1.8rem; margin-bottom: 8px; }
+  header p { color: var(--muted); font-size: 0.95rem; max-width: 600px; margin: 0 auto; }
+
+  /* Disclaimer */
+  .disclaimer {
+    background: #1c1208;
+    border: 1px solid var(--warn);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 20px 0 30px;
+    font-size: 0.85rem;
+    color: var(--warn);
+  }
+  .disclaimer strong { display: block; margin-bottom: 4px; }
+
+  /* Entry cards */
+  .entry-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 30px 0;
+  }
+  .entry-card {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 40px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--surface);
+  }
+  .entry-card:hover { transform: translateY(-2px); }
+  .entry-card.quad { border-color: var(--quad-color); }
+  .entry-card.quad:hover { background: #1a1012; box-shadow: 0 4px 24px rgba(218,54,51,0.15); }
+  .entry-card.para { border-color: var(--para-color); }
+  .entry-card.para:hover { background: #0d1520; box-shadow: 0 4px 24px rgba(31,111,235,0.15); }
+  .entry-card h2 { font-size: 1.6rem; margin-bottom: 8px; }
+  .entry-card .subtitle { color: var(--muted); font-size: 0.9rem; }
+  .entry-card .level { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+
+  /* Quiz */
+  .quiz { display: none; }
+  .quiz.active { display: block; }
+  .quiz h3 { margin-bottom: 16px; font-size: 1.2rem; }
+  .quiz-step { display: none; }
+  .quiz-step.active { display: block; }
+  .step-label { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+  .question { font-size: 1.1rem; margin-bottom: 16px; }
+
+  .options { display: grid; gap: 12px; margin-bottom: 24px; }
+  .option-btn {
+    display: block;
+    width: 100%;
+    padding: 16px 20px;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .option-btn:hover {
+    border-color: var(--accent);
+    background: #1a2332;
+  }
+  .option-btn .option-desc { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+
+  .back-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-top: 8px;
+  }
+  .back-btn:hover { border-color: var(--text); color: var(--text); }
+
+  /* Protocol output */
+  #protocol-output { display: none; }
+  #protocol-output.active { display: block; }
+
+  .proto-header {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .proto-header h2 { font-size: 1.4rem; margin-bottom: 4px; }
+  .proto-header .proto-id { color: var(--accent); font-family: monospace; font-size: 0.9rem; }
+  .proto-header .proto-meta { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+
+  .proto-section {
+    margin-bottom: 28px;
+  }
+  .proto-section h3 {
+    font-size: 1.1rem;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+
+  .profile-grid {
+    display: grid;
+    gap: 8px;
+  }
+  .profile-item {
+    display: flex;
+    gap: 12px;
+    font-size: 0.9rem;
+  }
+  .profile-item .label { color: var(--muted); min-width: 160px; flex-shrink: 0; }
+  .profile-item .value { color: var(--text); }
+
+  .comorbidity-list {
+    list-style: none;
+    display: grid;
+    gap: 4px;
+  }
+  .comorbidity-list li {
+    font-size: 0.9rem;
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+  .comorbidity-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--warn);
+  }
+
+  .device-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .device-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+  }
+  .device-item .device-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
+  .device-item .device-value { font-size: 0.9rem; margin-top: 2px; }
+
+  .rationale-block {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+  }
+  .rationale-block .rationale-label { color: var(--accent); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 4px; }
+  .rationale-block p { font-size: 0.9rem; }
+
+  /* Pill tables */
+  .pill-category {
+    margin-bottom: 16px;
+  }
+  .pill-category h4 {
+    font-size: 0.95rem;
+    color: var(--accent2);
+    margin-bottom: 8px;
+    text-transform: capitalize;
+  }
+  .pill-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  .pill-table th {
+    text-align: left;
+    padding: 8px 10px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .pill-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .pill-table td.pill-name { font-weight: 600; white-space: nowrap; }
+  .pill-table td.pill-notes { color: var(--muted); font-size: 0.82rem; }
+
+  .schedule-grid { display: grid; gap: 8px; }
+  .schedule-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+  }
+  .schedule-item .sched-label { color: var(--accent2); font-size: 0.8rem; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+  .schedule-item p { font-size: 0.9rem; }
+
+  .contra-list {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+  .contra-list li {
+    font-size: 0.9rem;
+    padding: 8px 12px 8px 28px;
+    background: #1c1012;
+    border: 1px solid rgba(248,81,73,0.2);
+    border-radius: 6px;
+    position: relative;
+  }
+  .contra-list li::before {
+    content: '⚠';
+    position: absolute;
+    left: 8px;
+    color: var(--danger);
+  }
+
+  .score-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .score-high { background: #0f2d1a; color: var(--accent2); }
+  .score-mid { background: #1c1e08; color: var(--warn); }
+  .score-low { background: #1c1012; color: var(--danger); }
+
+  /* Doctor questions */
+  .doctor-questions {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 32px;
+  }
+  .doctor-questions h3 {
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+  }
+  .doctor-questions p.intro {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+  }
+  .dq-category { margin-bottom: 16px; }
+  .dq-category h4 {
+    font-size: 0.9rem;
+    color: var(--accent2);
+    margin-bottom: 8px;
+  }
+  .dq-category ol {
+    padding-left: 20px;
+    display: grid;
+    gap: 6px;
+  }
+  .dq-category li { font-size: 0.88rem; }
+
+  /* Print */
+  .print-btn {
+    display: inline-block;
+    padding: 10px 24px;
+    background: var(--accent);
+    color: #0d1117;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 24px;
+  }
+  .print-btn:hover { opacity: 0.9; }
+
+  .restart-btn {
+    display: inline-block;
+    padding: 10px 24px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin-top: 24px;
+    margin-left: 12px;
+  }
+  .restart-btn:hover { color: var(--text); border-color: var(--text); }
+
+  footer {
+    text-align: center;
+    padding: 40px 0 20px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* No data message */
+  .no-pills { color: var(--muted); font-size: 0.9rem; font-style: italic; }
+  .med-disclaimer { color: var(--muted); font-size: 0.88rem; margin-bottom: 12px; font-style: italic; }
+  .med-category-list { list-style: disc; padding-left: 24px; }
+  .med-category-list li { padding: 4px 0; font-size: 0.95rem; }
+
+  /* Intro statement */
+  .intro-statement {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 0 0 32px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text);
+    text-align: center;
+  }
+
+  /* FES Guide */
+  .fes-guide {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 0 0 32px;
+  }
+  .fes-guide h2 {
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+  }
+  .fes-guide .fes-subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+  .fes-guide h3 {
+    font-size: 1.05rem;
+    color: var(--accent);
+    margin: 20px 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .fes-guide h3:first-of-type { margin-top: 0; }
+  .fes-guide ol, .fes-guide ul {
+    padding-left: 22px;
+    margin-bottom: 12px;
+  }
+  .fes-guide li {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+  .fes-guide li strong { color: var(--accent2); }
+  .fes-guide .fes-note {
+    background: #1c1208;
+    border: 1px solid var(--warn);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    color: var(--warn);
+    margin-top: 16px;
+  }
+  .fes-guide .fes-note strong { display: block; margin-bottom: 4px; }
+  .fes-guide .parts-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+  .fes-guide .parts-table th {
+    text-align: left;
+    padding: 8px 10px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .fes-guide .parts-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .fes-toggle {
+    display: inline-block;
+    padding: 8px 20px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 8px;
+  }
+  .fes-toggle:hover { background: #1a2332; }
+  .fes-content { display: none; }
+  .fes-content.open { display: block; }
+
+  @media (max-width: 600px) {
+    .entry-cards { grid-template-columns: 1fr; }
+    .device-grid { grid-template-columns: 1fr; }
+    .profile-item { flex-direction: column; gap: 2px; }
+    .profile-item .label { min-width: unset; }
+    .pill-table { font-size: 0.8rem; }
+    .pill-table td, .pill-table th { padding: 6px; }
+  }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .container { max-width: 100%; }
+    .entry-cards, .quiz, .print-btn, .restart-btn, .back-btn, .disclaimer, .fes-guide, .intro-statement { display: none !important; }
+    #protocol-output { display: block !important; }
+    .proto-section h3 { color: #111; }
+    .pill-table th { background: #f0f0f0; }
+    .device-item, .schedule-item, .rationale-block, .doctor-questions { background: #fafafa; border-color: #ccc; }
+    .contra-list li { background: #fff5f5; }
+    header h1 { font-size: 1.4rem; }
+    footer { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- ── Personal story hero ── -->
+  <header style="text-align:left; padding: 48px 0 28px;">
+    <p style="font-size:0.85rem; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:14px;">A note from the person who built this</p>
+    <h1 style="font-size:2rem; font-weight:700; line-height:1.3; margin-bottom:18px;">My dad has been in a chair for 40 years.<br>I'm a walking person.</h1>
+    <p style="color:var(--muted); font-size:1rem; max-width:640px; line-height:1.8; margin-bottom:14px;">
+      I didn't go to medical school. I grew up watching someone I love navigate a world that wasn't built for him — the equipment that was too big to move every time we relocated, the machines that required a second person just to get started, the research that existed but never seemed to reach him.
+    </p>
+    <p style="color:var(--muted); font-size:1rem; max-width:640px; line-height:1.8; margin-bottom:14px;">
+      He stopped cycling almost twenty years ago. Not because cycling stopped working — because the only FES bike available weighed as much as a refrigerator and cost as much as a car.
+    </p>
+    <p style="color:var(--text); font-size:1rem; max-width:640px; line-height:1.8;">
+      So I went looking. I found some things. Some of them are well-established and just never made it out of the journals. Some of them I built myself. None of this is medical advice — I can't promise any of it works for you, and I won't. What I can promise is that I looked as hard as I could and I'm putting everything I found right here, free, open-source, with the reasoning visible so you can judge for yourself.
+    </p>
+  </header>
+
+  <!-- ── Treasure map ── -->
+  <div style="margin: 0 0 36px; border-top: 1px solid var(--border); padding-top: 28px;">
+    <p style="font-size:0.78rem; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px;">What's here</p>
+    <div style="display:flex; flex-direction:column; gap:0;">
+
+      <!-- Find 1 -->
+      <div style="display:flex; align-items:flex-start; gap:16px; padding:16px 0; border-bottom:1px solid var(--border);">
+        <div style="flex-shrink:0; width:32px; height:32px; border-radius:50%; background:var(--spark); color:#000; font-weight:700; font-size:0.85rem; display:flex; align-items:center; justify-content:center;">1</div>
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+            <strong style="color:var(--spark);">⚡ SparkCycle</strong>
+            <span style="font-size:0.75rem; background:#1c1a08; border:1px solid var(--spark-dim); color:var(--spark); border-radius:10px; padding:2px 10px;">easy to find</span>
+          </div>
+          <p style="color:var(--muted); font-size:0.88rem; line-height:1.7; margin-bottom:8px;">A DIY FES cycling build — designed from the start to be portable, solo-operable, and $317 instead of $14,000. This is Invention #1. Step-by-step Instructables-style guide, parts list, firmware, safety protocol.</p>
+          <a href="sparkcycle.html" style="color:var(--spark); font-size:0.88rem; text-decoration:none;">Build guide &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Find 2 -->
+      <div style="display:flex; align-items:flex-start; gap:16px; padding:16px 0; border-bottom:1px solid var(--border);">
+        <div style="flex-shrink:0; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#000; font-weight:700; font-size:0.85rem; display:flex; align-items:center; justify-content:center;">2</div>
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+            <strong style="color:var(--accent);">Protocol Builder</strong>
+            <span style="font-size:0.75rem; background:#0d1520; border:1px solid #1f3a5c; color:var(--accent); border-radius:10px; padding:2px 10px;">just below</span>
+          </div>
+          <p style="color:var(--muted); font-size:0.88rem; line-height:1.7;">Answer a few questions about your injury. Get the best evidence-based protocol the published literature supports for your specific situation. Runs entirely in your browser — nothing leaves your device.</p>
+        </div>
+      </div>
+
+      <!-- Find 3 -->
+      <div style="display:flex; align-items:flex-start; gap:16px; padding:16px 0; border-bottom:1px solid var(--border);">
+        <div style="flex-shrink:0; width:32px; height:32px; border-radius:50%; background:#2d1f52; border:1px solid #9b59f0; color:#9b59f0; font-weight:700; font-size:0.85rem; display:flex; align-items:center; justify-content:center;">3</div>
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+            <strong style="color:#9b59f0;">Research stack</strong>
+            <span style="font-size:0.75rem; background:#16102a; border:1px solid #2d1f52; color:#9b59f0; border-radius:10px; padding:2px 10px;">you have to look</span>
+          </div>
+          <p style="color:var(--muted); font-size:0.88rem; line-height:1.7; margin-bottom:8px;">The papers, the leaderboard of what interventions have the most evidence behind them, and data from the community. None of this is new — all of it is published. Most of it never reaches the people it would help the most.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="leaderboard.html" style="color:var(--accent); font-size:0.85rem; text-decoration:none;">Leaderboard &rarr;</a>
+            <a href="papers/" style="color:#9b59f0; font-size:0.85rem; text-decoration:none;">Papers &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Find 4 — buried -->
+      <div style="display:flex; align-items:flex-start; gap:16px; padding:16px 0; opacity:0.38;" id="buried-find">
+        <div style="flex-shrink:0; width:32px; height:32px; border-radius:50%; background:#1a0d08; border:1px solid #3a1a0f; color:#6b3020; font-weight:700; font-size:0.85rem; display:flex; align-items:center; justify-content:center;">4</div>
+        <div>
+          <div style="margin-bottom:4px;">
+            <strong style="color:#6b3020;">Something I won't name here</strong>
+          </div>
+          <p style="color:#5a4a40; font-size:0.85rem; line-height:1.7;">There's one more thing at the bottom of the stack. I found it. I haven't tested it properly and I won't describe it here because words like that, aimed at people who are already hurting and waiting, can do real damage without a trial behind them. If you're the kind of person who already knows what the upstream problem is — the one that makes all of this necessary in the first place — scroll to the very bottom of this page.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Not medical advice.</strong>
+    None of this is a prescription. Everything here is based on published research. Review it with your care team. No data is collected or transmitted — this runs entirely in your browser.
+  </div>
+
+  <!-- ── Entry ── -->
+  <div id="entry" class="entry-cards">
+    <div class="entry-card quad" onclick="startQuiz('quadriplegia')">
+      <h2>Quads</h2>
+      <div class="subtitle">Cervical injury (C1&ndash;C8)</div>
+      <div class="level">Tetraplegia &mdash; arms and legs affected</div>
+    </div>
+    <div class="entry-card para" onclick="startQuiz('paraplegia')">
+      <h2>Paras</h2>
+      <div class="subtitle">Thoracic / Lumbar / Sacral injury</div>
+      <div class="level">Paraplegia &mdash; legs affected, arms functional</div>
+    </div>
+  </div>
+
+  <div class="intro-statement">
+    This document proposes a testable, low-cost path toward restoring walking function after spinal cord injury. It is written to be verified, not believed. The goal is simple: define a protocol, define success metrics, and make replication straightforward for independent teams.
+  </div>
+
+  <!-- ── DIY FES Bike Guide ── -->
+  <div class="fes-guide" id="fes-guide">
+    <h2>Build Your Own FES Cycling Bike</h2>
+    <div class="fes-subtitle">Any bike. Any stationary spin cycle. Step by step.</div>
+    <button class="fes-toggle" onclick="document.getElementById('fes-content').classList.toggle('open'); this.textContent = this.textContent === 'Show Build Guide' ? 'Hide Build Guide' : 'Show Build Guide';">Show Build Guide</button>
+
+    <div class="fes-content" id="fes-content">
+
+      <h3>What This Is</h3>
+      <p style="font-size:0.9rem;margin-bottom:12px;">FES (functional electrical stimulation) cycling uses surface electrode pads on paralyzed leg muscles to make them contract in sequence, pedaling a bike. It maintains muscle mass, bone density, cardiovascular health, and neuromuscular junction viability &mdash; even with zero voluntary control. Commercial FES bikes cost $15,000&ndash;$30,000. You can build one for under $500.</p>
+
+      <h3>What You Need</h3>
+      <table class="parts-table">
+        <thead><tr><th>Part</th><th>Details</th><th>Approx. Cost</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Bike</strong></td><td>Any stationary spin cycle, recumbent trainer, or standard bike on a trainer stand. Recumbent is safest &mdash; no balance required, lower transfer height.</td><td>$50&ndash;$200 (used)</td></tr>
+          <tr><td><strong>FES Stimulator</strong></td><td>2-channel TENS/NMES unit with adjustable frequency (20&ndash;50 Hz), pulse width (200&ndash;400 &mu;s), and amplitude (up to 100+ mA). Needs to be NMES-capable, not just TENS. Look for units that say "EMS" or "NMES" &mdash; they drive actual muscle contraction. Two units = 4 channels = both legs.</td><td>$30&ndash;$80 each (x2)</td></tr>
+          <tr><td><strong>Electrode Pads</strong></td><td>Self-adhesive, reusable, 2"x4" rectangular for quads/hams, 2"x2" round for tibialis anterior and calf. Snap-connector type that fits your stimulator leads.</td><td>$15&ndash;$25 (pack)</td></tr>
+          <tr><td><strong>Crank Position Sensor</strong></td><td>Optional for manual timing, required for automatic switching. A simple reed switch + magnet on the crank, or a Hall effect sensor. Arduino-compatible.</td><td>$5&ndash;$15</td></tr>
+          <tr><td><strong>Microcontroller (optional)</strong></td><td>Arduino Nano or ESP32 to read crank angle and trigger stimulator channels in sequence. Not required if doing manual switching.</td><td>$5&ndash;$15</td></tr>
+          <tr><td><strong>Relay Module (optional)</strong></td><td>2-channel or 4-channel relay to let the microcontroller switch stimulator outputs on/off per crank position.</td><td>$5&ndash;$10</td></tr>
+          <tr><td><strong>Leg Straps / Cuffs</strong></td><td>Velcro straps or neoprene cuffs to secure feet to pedals and stabilize knees. Prevents foot slippage and knee valgus during cycling.</td><td>$10&ndash;$20</td></tr>
+          <tr><td><strong>Transfer Board / Ramp</strong></td><td>For getting onto the bike safely. A sliding transfer board or a simple ramp if using a recumbent.</td><td>$20&ndash;$40</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Electrode Placement</h3>
+      <ol>
+        <li><strong>Quadriceps (front of thigh):</strong> One pad on the proximal (upper) quad, one on the distal (lower) quad, about 4&ndash;6 inches apart. Place over the muscle belly &mdash; you can feel it as the thickest part of the front thigh. This extends the knee (pushes the pedal down).</li>
+        <li><strong>Hamstrings (back of thigh):</strong> One pad on the upper hamstring just below the glute fold, one on the lower hamstring just above the back of the knee. This flexes the knee (pulls the pedal up).</li>
+        <li><strong>Tibialis Anterior (front of shin):</strong> One pad just below and lateral to the knee, one about 4 inches down the shin. This dorsiflexes the ankle (lifts the foot, prevents foot drop during the upstroke).</li>
+        <li><strong>Gastrocnemius (calf):</strong> One pad on each head of the calf muscle. This plantarflexes the ankle (pushes the toe down during the power stroke). Optional but helps with pedaling efficiency.</li>
+      </ol>
+
+      <h3>Timing Sequence &mdash; Which Muscles Fire When</h3>
+      <p style="font-size:0.9rem;margin-bottom:12px;">Think of the crank as a clock. 12 o&rsquo;clock = pedal at the top. 6 o&rsquo;clock = pedal at the bottom.</p>
+      <ol>
+        <li><strong>12 to 5 o&rsquo;clock (power phase):</strong> Quadriceps ON &mdash; extending the knee, pushing the pedal down. This is where the work happens.</li>
+        <li><strong>4 to 8 o&rsquo;clock (transition):</strong> Quads OFF, hamstrings ON &mdash; pulling the pedal through the bottom of the stroke and starting the upstroke.</li>
+        <li><strong>7 to 12 o&rsquo;clock (recovery phase):</strong> Hamstrings ON, tibialis anterior ON &mdash; pulling the pedal up and keeping the foot from dropping.</li>
+        <li><strong>Throughout:</strong> Calf fires briefly at 3&ndash;5 o&rsquo;clock to assist the power phase. Optional.</li>
+      </ol>
+      <p style="font-size:0.9rem;margin-bottom:12px;">Left and right legs are 180&deg; out of phase &mdash; when left quads fire, right hams fire, and vice versa.</p>
+
+      <h3>Method A &mdash; Manual Switching (No Electronics)</h3>
+      <ol>
+        <li>Secure feet to pedals with straps. Stabilize knees with lateral supports or a towel roll.</li>
+        <li>Set both NMES units to: frequency 35 Hz, pulse width 300 &mu;s, ramp-up 1 second, hold time 5 seconds, ramp-down 1 second, rest time 5 seconds.</li>
+        <li>Start with low amplitude (20&ndash;30 mA). Increase until you see a visible contraction that actually moves the pedal. This might be 50&ndash;100+ mA depending on the person.</li>
+        <li>Channel 1 (unit 1): right quads. Channel 2 (unit 1): left hams. Channel 1 (unit 2): left quads. Channel 2 (unit 2): right hams. Set the two units so their on/off cycles alternate &mdash; when unit 1 is ON, unit 2 is OFF.</li>
+        <li>The alternation creates a basic pedaling motion. It won&rsquo;t be smooth at first. The bike&rsquo;s flywheel momentum helps carry through the dead spots.</li>
+        <li>Session: 20&ndash;30 minutes, 3 times per week. Increase to 45&ndash;60 minutes as tolerance builds.</li>
+      </ol>
+
+      <h3>Method B &mdash; Arduino-Controlled Automatic Switching</h3>
+      <ol>
+        <li>Mount a magnet on the crank arm. Mount a Hall effect sensor on the frame so it triggers once per revolution at the 12 o&rsquo;clock position.</li>
+        <li>Wire the Hall sensor to an Arduino digital input. Wire 4 relay channels to Arduino digital outputs. Wire each relay in series with one stimulator channel&rsquo;s electrode leads.</li>
+        <li>Program the Arduino to: detect the magnet trigger (crank at top), then switch relays on/off based on timing fractions of the revolution. E.g., if one revolution takes 2 seconds, right quads ON from 0&ndash;0.8s (12&ndash;5 o&rsquo;clock), right hams ON from 0.7&ndash;1.4s (4&ndash;8 o&rsquo;clock), etc.</li>
+        <li>Set all stim channels to continuous mode (no built-in cycling) and let the Arduino handle the timing via relays.</li>
+        <li>Calibrate by turning the crank slowly by hand and watching which muscles fire when. Adjust timing offsets until the sequence produces smooth pedaling.</li>
+      </ol>
+
+      <h3>Safety</h3>
+      <ul>
+        <li><strong>Autonomic dysreflexia (AD):</strong> If your injury is T6 or above, monitor for AD during every session. Sudden headache, flushing, high blood pressure, sweating above the injury level = STOP immediately. Sit upright, remove electrodes, check for triggers (electrode pinching skin, full bladder, tight straps).</li>
+        <li><strong>Skin checks:</strong> Inspect skin under every electrode pad before and after each session. Red marks lasting &gt;30 minutes after pad removal = reduce intensity or reposition pads. Never place pads over broken skin, pressure injuries, or bony prominences.</li>
+        <li><strong>Fracture risk:</strong> Bones below the injury level lose density. In the first 2&ndash;4 weeks, use very low resistance on the bike and low stimulation intensity. Let the bones adapt to loading gradually. If you have known osteoporosis (DEXA T-score &lt; -2.5 at femoral neck), consult your doctor before starting.</li>
+        <li><strong>Burns:</strong> Ensure full pad contact with skin. Air gaps concentrate current and can cause burns. Replace pads when they lose stickiness. Never use damaged pads.</li>
+        <li><strong>Spasms:</strong> If a muscle spasms hard during cycling, reduce intensity for that channel. A controlled contraction is the goal, not a maximal spasm.</li>
+        <li><strong>No pacemakers or implanted stimulators</strong> in the current path without medical clearance.</li>
+      </ul>
+
+      <h3>Progression</h3>
+      <ol>
+        <li><strong>Weeks 1&ndash;2:</strong> 15&ndash;20 minutes, 3x/week, zero or minimal bike resistance. Focus on getting the timing right and finding the right stim intensity for each muscle group.</li>
+        <li><strong>Weeks 3&ndash;4:</strong> 25&ndash;30 minutes, 3x/week. Add slight resistance. Increase stim amplitude if needed to maintain pedaling against resistance.</li>
+        <li><strong>Month 2+:</strong> 30&ndash;45 minutes, 3&ndash;5x/week. Gradually increase resistance. Target 40&ndash;60 RPM. Track total distance or revolutions per session.</li>
+        <li><strong>Month 3+:</strong> 45&ndash;60 minutes if tolerated. Some people add tibialis anterior and calf channels at this stage for a more complete pedaling pattern.</li>
+        <li><strong>Ongoing:</strong> This is maintenance. The goal is consistency, not intensity. 3x/week minimum, indefinitely. Muscle and bone benefits require ongoing stimulation &mdash; they regress if you stop.</li>
+      </ol>
+
+      <h3>What to Expect</h3>
+      <ul>
+        <li><strong>Week 1:</strong> Muscles will fatigue in 5&ndash;10 minutes. This is normal. Paralyzed muscles have converted to fatigue-prone fast-twitch fibers. They&rsquo;ll convert back with training.</li>
+        <li><strong>Month 1:</strong> Visible increase in muscle bulk in quads and hams. Legs will look different. Skin color may improve (better circulation).</li>
+        <li><strong>Month 3:</strong> Measurable increase in pedaling duration and resistance tolerance. Reduced spasticity in many people. Improved bowel regularity (the cycling motion helps).</li>
+        <li><strong>Month 6+:</strong> Bone density stabilization (DEXA-measurable). Cardiovascular improvement. Some people report reduced neuropathic pain.</li>
+        <li><strong>Does not require voluntary control.</strong> The stimulator does all the work. If voluntary signals start to emerge during cycling, that&rsquo;s a bonus worth documenting and reporting to your care team.</li>
+      </ul>
+
+      <div class="fes-note">
+        <strong>Insurance note.</strong>
+        FES cycling is a recognized therapy covered by many insurers as durable medical equipment (DME) under HCPCS code E1399 or specific FES cycling codes. If you build your own and later want insurance to cover a commercial unit, document your DIY cycling sessions (dates, duration, outcomes) &mdash; this creates the clinical record showing medical necessity and benefit.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Quiz ── -->
+  <div id="quiz" class="quiz">
+    <div id="step-sex" class="quiz-step">
+      <div class="step-label">Step 1 of 2</div>
+      <div class="question">Biological sex at birth?</div>
+      <div class="options">
+        <button class="option-btn" onclick="setSex('male')">
+          Male
+          <span class="option-desc">Affects medication dosing, bone protocol, and cardiovascular risk profile</span>
+        </button>
+        <button class="option-btn" onclick="setSex('female')">
+          Female
+          <span class="option-desc">Affects bone protocol, hormonal considerations, and nutrient requirements</span>
+        </button>
+      </div>
+      <button class="back-btn" onclick="backToEntry()">&larr; Back</button>
+    </div>
+
+    <div id="step-ysi" class="quiz-step">
+      <div class="step-label">Step 2 of 2</div>
+      <div class="question">How long since injury?</div>
+      <div class="options">
+        <button class="option-btn" onclick="setTier('A')">
+          Less than 5 years
+          <span class="option-desc">Recent injury &mdash; highest neuroplasticity window</span>
+        </button>
+        <button class="option-btn" onclick="setTier('B')">
+          5 to 20 years
+          <span class="option-desc">Mid-term &mdash; established patterns, managed comorbidities</span>
+        </button>
+        <button class="option-btn" onclick="setTier('C')">
+          More than 20 years
+          <span class="option-desc">Long-term &mdash; complex comorbidities, focus on quality of life AND recovery</span>
+        </button>
+      </div>
+      <button class="back-btn" onclick="backToSex()">&larr; Back</button>
+    </div>
+  </div>
+
+  <!-- ── Protocol output ── -->
+  <div id="protocol-output"></div>
+</div>
+
+<script src="protocols.js"></script>
+<script>
+(function() {
+  let injury = '';
+  let sex = '';
+  let tier = '';
+
+  window.startQuiz = function(inj) {
+    injury = inj;
+    document.getElementById('entry').style.display = 'none';
+    document.querySelector('.intro-statement').style.display = 'none';
+    document.getElementById('fes-guide').style.display = 'none';
+    const quiz = document.getElementById('quiz');
+    quiz.classList.add('active');
+    showStep('step-sex');
+  };
+
+  window.backToEntry = function() {
+    document.getElementById('quiz').classList.remove('active');
+    document.getElementById('entry').style.display = '';
+    document.querySelector('.intro-statement').style.display = '';
+    document.getElementById('fes-guide').style.display = '';
+    hideAllSteps();
+  };
+
+  window.setSex = function(s) {
+    sex = s;
+    showStep('step-ysi');
+  };
+
+  window.backToSex = function() {
+    showStep('step-sex');
+  };
+
+  window.setTier = function(t) {
+    tier = t;
+    buildProtocol();
+  };
+
+  function showStep(id) {
+    hideAllSteps();
+    document.getElementById(id).classList.add('active');
+  }
+
+  function hideAllSteps() {
+    document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  }
+
+  function buildProtocol() {
+    const abbr = (sex === 'male' ? 'M' : 'F') + (injury === 'quadriplegia' ? 'Q' : 'P') + '-' + tier;
+    const proto = window.getProtocol(abbr);
+    if (!proto) {
+      alert('Protocol not found: ' + abbr);
+      return;
+    }
+
+    document.getElementById('quiz').classList.remove('active');
+    const out = document.getElementById('protocol-output');
+    out.innerHTML = renderProtocol(proto);
+    out.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderProtocol(p) {
+    const scoreClass = p.expected_score >= 6.5 ? 'score-high' : p.expected_score >= 5 ? 'score-mid' : 'score-low';
+    let html = '';
+
+    // Header
+    html += `<div class="proto-header">
+      <div class="proto-id">${esc(p.id)}</div>
+      <h2>${esc(p.name)}</h2>
+      <div class="proto-meta">
+        Population: ~${p.population_estimate.toLocaleString()} in the US (${esc(p.population_pct)} of SCI population) &bull;
+        Expected recovery score: <span class="${scoreClass} score-badge">${p.expected_score}/10</span>
+      </div>
+    </div>`;
+
+    // Profile
+    html += `<div class="proto-section">
+      <h3>Clinical Profile</h3>
+      <div class="profile-grid">
+        <div class="profile-item"><span class="label">Years since injury</span><span class="value">${esc(p.profile.years_since_injury)}</span></div>
+        <div class="profile-item"><span class="label">Typical age range</span><span class="value">${esc(p.profile.typical_age_range)}</span></div>
+        <div class="profile-item"><span class="label">Neuroplasticity</span><span class="value">${esc(p.profile.neuroplasticity_window)}</span></div>
+      </div>
+    </div>`;
+
+    // Comorbidities
+    html += `<div class="proto-section">
+      <h3>Common Comorbidities in This Group</h3>
+      <ul class="comorbidity-list">
+        ${p.profile.common_comorbidities.map(c => `<li>${esc(c)}</li>`).join('')}
+      </ul>
+    </div>`;
+
+    // Device config
+    html += `<div class="proto-section">
+      <h3>Device &amp; Therapy Configuration</h3>
+      <div class="device-grid">
+        ${Object.entries(p.device_config).map(([k,v]) =>
+          `<div class="device-item"><div class="device-label">${esc(k.replace(/_/g,' '))}</div><div class="device-value">${esc(v.replace(/_/g,' '))}</div></div>`
+        ).join('')}
+      </div>
+    </div>`;
+
+    // Rationale
+    html += `<div class="proto-section">
+      <h3>Why This Configuration</h3>
+      ${Object.entries(p.rationale).map(([k,v]) =>
+        `<div class="rationale-block"><div class="rationale-label">${esc(k)}</div><p>${esc(v)}</p></div>`
+      ).join('')}
+    </div>`;
+
+    // Medication categories (no prescriptive suggestions)
+    const categoryLabels = {
+      spasticity: 'Spasticity Management',
+      pain: 'Pain Management',
+      nutrients: 'Nutrients &amp; Supplements',
+      bowel: 'Bowel Program',
+      bladder: 'Bladder Management',
+      mood: 'Mood / Mental Health',
+      bone: 'Bone Health',
+      cardiovascular: 'Cardiovascular',
+      metabolic: 'Metabolic',
+      sleep: 'Sleep',
+    };
+    const pillOrder = ['spasticity','pain','nutrients','bone','cardiovascular','metabolic','bowel','bladder','sleep','mood'];
+    const activeCategories = pillOrder.filter(c => p.pills[c] && p.pills[c].length > 0);
+    if (activeCategories.length > 0) {
+      html += `<div class="proto-section"><h3>Medication Categories to Discuss With Your Doctor</h3>`;
+      html += `<p class="med-disclaimer">This tool does not recommend specific medications. The categories below are relevant to your profile &mdash; discuss options, doses, and risks with your care team.</p>`;
+      html += `<ul class="med-category-list">`;
+      for (const cat of activeCategories) {
+        html += `<li>${categoryLabels[cat] || cat}</li>`;
+      }
+      html += `</ul></div>`;
+    }
+
+    // Schedule
+    html += `<div class="proto-section">
+      <h3>Schedule</h3>
+      <div class="schedule-grid">
+        <div class="schedule-item"><div class="sched-label">Daily</div><p>${esc(p.schedule.daily)}</p></div>
+        <div class="schedule-item"><div class="sched-label">Weekly</div><p>${esc(p.schedule.weekly)}</p></div>
+        <div class="schedule-item"><div class="sched-label">Monthly</div><p>${esc(p.schedule.monthly)}</p></div>
+      </div>
+    </div>`;
+
+    // Contraindications
+    html += `<div class="proto-section">
+      <h3>Contraindications &amp; Safety</h3>
+      <ul class="contra-list">
+        ${p.contraindications.map(c => `<li>${esc(c)}</li>`).join('')}
+      </ul>
+    </div>`;
+
+    // Doctor questions
+    html += renderDoctorQuestions(p);
+
+    // Actions
+    html += `<div style="text-align:center;">
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+      <button class="restart-btn" onclick="restart()">Start Over</button>
+    </div>`;
+
+    // Footer
+    html += `<footer>
+      Race to Walk Again &bull; Time License v1.0 &bull; No data collected. Everything runs in your browser.<br>
+      All protocols derived from published peer-reviewed SCI research. Not medical advice.
+    </footer>`;
+
+    return html;
+  }
+
+  function renderDoctorQuestions(p) {
+    const isQuad = p.quadrant.injury === 'quadriplegia';
+    const isLongTerm = p.tier === 'C';
+    const isMidTerm = p.tier === 'B';
+    const isFemale = p.quadrant.sex === 'female';
+
+    let html = `<div class="doctor-questions">
+      <h3>Questions to Ask Your Doctor</h3>
+      <p class="intro">These are specific questions based on YOUR protocol. Many doctors may not know the answers &mdash; that's okay. The point is to start the conversation. Bring this printout.</p>`;
+
+    // Universal questions
+    html += `<div class="dq-category">
+      <h4>Neurostimulation</h4>
+      <ol>
+        <li>Have you heard of transcutaneous spinal cord stimulation (tSCS)? It's non-invasive, no surgery, applied on the skin over the spine. Published trials since 2015 show voluntary movement recovery in chronic SCI. Can we discuss whether I'm a candidate?</li>
+        <li>Has anyone ever mapped my motor evoked potentials (MEPs) with transcranial magnetic stimulation (TMS)? This tells us if my brain still sends signals to my muscles &mdash; even signals too weak to produce movement. If those signals exist, they can potentially be amplified.</li>
+        <li>Has anyone done somatosensory evoked potentials (SSEPs) across my injury level? This shows whether any signal &mdash; even sub-clinical &mdash; crosses the lesion.</li>
+        <li>Functional electrical stimulation (FES) cycling is covered by many insurers as durable medical equipment. Has anyone evaluated me for an FES bike? It maintains muscle mass, bone density, and cardiovascular health even without voluntary control.</li>
+      </ol>
+    </div>`;
+
+    // Neuroplasticity
+    html += `<div class="dq-category">
+      <h4>Neuroplasticity</h4>
+      <ol>
+        <li>I've read that aerobic exercise immediately before spinal stimulation increases BDNF (brain-derived neurotrophic factor), which enhances neuroplasticity. Is there a way to incorporate FES cycling right before my therapy sessions?</li>
+        <li>${isLongTerm
+          ? 'I know my injury is over 20 years old. But Angeli et al. 2018 in the New England Journal of Medicine showed motor recovery in patients with chronic, motor-complete SCI using spinal stimulation. Has my care team considered that long-standing injury is not the same as permanent inability to improve?'
+          : isMidTerm
+            ? 'Courtine\'s group published in Nature Medicine (2022) showing recovery-directed neuromodulation works at 10+ years post-injury. My injury is in that range. Is there a neuromodulation center you can refer me to for evaluation?'
+            : 'My injury is recent and my neuroplasticity window is at its peak. Am I getting the maximum possible repetition volume in my therapy sessions? Research shows 1,000-2,000+ repetitions per session drives the strongest motor learning.'
+        }</li>
+      </ol>
+    </div>`;
+
+    // Medication
+    html += `<div class="dq-category">
+      <h4>Medication Stack</h4>
+      <ol>
+        <li>Can we do a full medication reconciliation? I want to make sure nothing I'm taking is working against my recovery goals or causing unnecessary side effects.</li>
+        ${p.pills.spasticity ? '<li>Is my spasticity medication at the right dose? Too much can mask voluntary signals I might be developing. Too little lets spasticity interfere with function. Can we find the sweet spot?</li>' : ''}
+        ${p.pills.pain ? '<li>Is there a non-opiate pain management approach we haven\'t tried? There are several non-opioid classes that can manage SCI neuropathic pain &mdash; ask your care team which might work for you.</li>' : ''}
+        <li>Am I getting enough vitamin D? SCI patients are deficient at rates of 75-90%. My bones, immune system, and mood all need adequate levels. Can we check my serum 25-hydroxyvitamin D?</li>
+      </ol>
+    </div>`;
+
+    // Bone
+    html += `<div class="dq-category">
+      <h4>Bone Health</h4>
+      <ol>
+        <li>When was my last DEXA scan? Sublesional bone loss starts within the first week of SCI and never stops without intervention. ${isFemale ? 'As a woman, I have compounded risk from both SCI immobilisation and hormonal changes.' : ''} I need regular monitoring.</li>
+        <li>Am I on a bisphosphonate or denosumab? If my T-score is below -2.5, published guidelines recommend pharmacological treatment. FES cycling and standing frames also provide mechanical bone loading.</li>
+      </ol>
+    </div>`;
+
+    // Quad-specific
+    if (isQuad) {
+      html += `<div class="dq-category">
+        <h4>Cervical Injury-Specific</h4>
+        <ol>
+          <li>Has anyone assessed me for a mobile arm support (balanced forearm orthosis)? If I have any shoulder or elbow movement at all, this gravity-balanced device can restore independent feeding and reaching in days, not months.</li>
+          <li>What is my FVC (forced vital capacity)? Cervical injuries affect respiratory muscles. If mine is below 60% predicted, I should have a cough assist device and respiratory therapy.</li>
+          <li>Do all my caregivers know how to recognize and manage autonomic dysreflexia? Blood pressure over 150/100 with headache, flushing, or sweating is a medical emergency. The response must be immediate.</li>
+          <li>Has anyone evaluated me for alternative wheelchair drive controls? Head array, chin control, sip-and-puff, or eye gaze systems may give me better, safer control than a standard joystick.</li>
+        </ol>
+      </div>`;
+    }
+
+    // Para-specific
+    if (!isQuad) {
+      html += `<div class="dq-category">
+        <h4>Paraplegia-Specific</h4>
+        <ol>
+          <li>How are my shoulders? After years of wheelchair propulsion, rotator cuff wear and impingement are common. Can we get imaging before it becomes a crisis? I need my arms.</li>
+          <li>Have I been evaluated for a standing frame? Regular standing provides bone loading, spasticity management, bowel function improvement, and cardiovascular conditioning. Insurance often covers it.</li>
+          <li>My spinal circuits below the injury are more intact than in quadriplegia. That means I may respond better to transcutaneous spinal cord stimulation. Has anyone evaluated me specifically for lumbosacral tSCS?</li>
+        </ol>
+      </div>`;
+    }
+
+    // Long-term specific
+    if (isLongTerm) {
+      html += `<div class="dq-category">
+        <h4>Long-Term Injury (&gt;20 Years)</h4>
+        <ol>
+          <li>I know I've been in this chair a long time. But the clinical research doesn't support the idea that chronic injury means no possibility of improvement. Can we approach this with an open mind and actually test what's possible?</li>
+          <li>My cardiovascular risk is equivalent to someone 10 years older than my age. Can we do a full cardiac workup &mdash; echocardiogram, lipid panel, HbA1c? Cardiovascular disease is the leading cause of death in chronic SCI.</li>
+          <li>I'm on a lot of medications. Can we do a formal pharmacy reconciliation to check for interactions, redundancies, and whether every drug is still necessary?</li>
+          <li>Sleep quality matters more than people realize. Decades of pain, position changes, and nocturia fragment sleep. Can we address my sleep architecture &mdash; consistent schedule, melatonin timing, room temperature, pain management timed to sleep?</li>
+        </ol>
+      </div>`;
+    }
+
+    html += `</div>`;
+    return html;
+  }
+
+  function esc(s) {
+    if (s == null) return '';
+    const d = document.createElement('div');
+    d.textContent = String(s);
+    return d.innerHTML;
+  }
+
+  window.restart = function() {
+    injury = ''; sex = ''; tier = '';
+    document.getElementById('protocol-output').classList.remove('active');
+    document.getElementById('protocol-output').innerHTML = '';
+    document.getElementById('entry').style.display = '';
+    document.querySelector('.intro-statement').style.display = '';
+    document.getElementById('fes-guide').style.display = '';
+    hideAllSteps();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+})();
+</script>
+<script src="../nav.js"></script>
+
+<!-- ── Buried signal ── do not move this to the top ── -->
+<div style="margin-top:120px; padding:40px 0 60px; border-top:1px solid #1a1210;" aria-hidden="true">
+  <div style="max-width:520px; margin:0 auto; text-align:center;">
+    <p style="font-size:0.72rem; color:#2a1f1a; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:24px;">for whoever made it this far</p>
+    <p style="font-size:0.88rem; color:#3d2d25; line-height:1.9; margin-bottom:20px;">
+      The FES bike addresses the signal pathway. The nutrition protocol addresses the substrate. The research stack addresses the literature. None of that addresses the thing that was damaged in the first place.
+    </p>
+    <p style="font-size:0.88rem; color:#3d2d25; line-height:1.9; margin-bottom:24px;">
+      I found work that points toward it. Not around it. Toward it. It's small, underfunded, and the people doing it don't know each other yet. I'm not a researcher. I can't run the trials. But I have been thinking about this for a long time and I have things worth sharing with someone who has the methods.
+    </p>
+    <p style="font-size:0.82rem; color:#2a1f1a; line-height:1.9;">
+      If you are that person — if you work on the part of this problem that nobody talks about in the rehab literature, the part that happens before rehab becomes relevant — find me.<br><br>
+      <a href="https://github.com/TimeLordRaps" style="color:#4a2a1a; text-decoration:none; border-bottom:1px solid #3a1a0f;">github.com/TimeLordRaps</a>
+    </p>
+  </div>
+</div>
+
+</body>
+</html>

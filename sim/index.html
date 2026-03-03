@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpineCap Simulator — Race to Walk Again</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #060a12;
+  --surface: #0f1520;
+  --surface2: #151d2c;
+  --border: #1e293b;
+  --text: #f1f5f9;
+  --text2: #94a3b8;
+  --accent: #38bdf8;
+  --green: #4ade80;
+  --yellow: #facc15;
+  --orange: #fb923c;
+  --red: #f87171;
+  --purple: #a78bfa;
+  --cyan: #22d3ee;
+}
+html, body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ══ MOBILE-FIRST LAYOUT ══ */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.top-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+.top-bar h1 { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+.top-bar h1 .brand { color: var(--accent); }
+.top-bar h1 .sub { color: var(--text2); font-weight: 500; font-size: 0.8rem; }
+.top-bar .home-link { color: var(--text2); text-decoration: none; font-size: 0.78rem; margin-left: auto; }
+.top-bar .home-link:hover { color: var(--accent); }
+
+/* ── Quick controls bar ── */
+.quick-controls {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.quick-controls select {
+  flex: 1; min-width: 100px; max-width: 160px;
+  background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 6px; padding: 7px 8px; font-size: 0.85rem; font-family: inherit;
+}
+.quick-controls .btn-play {
+  padding: 7px 14px; background: var(--accent); color: #060a12; font-weight: 700;
+  font-size: 0.85rem; border: none; border-radius: 6px; cursor: pointer; font-family: inherit;
+  min-width: 70px;
+}
+.quick-controls .btn-play:hover { opacity: 0.9; }
+.quick-controls .speed-group {
+  display: flex; align-items: center; gap: 4px; font-size: 0.78rem; color: var(--text2);
+}
+.quick-controls .speed-group input { width: 60px; }
+
+/* ── Canvas container ── */
+.canvas-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #030610;
+}
+.canvas-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.canvas-panel.side-view {
+  aspect-ratio: 16/10;
+}
+.canvas-panel canvas { image-rendering: crisp-edges; }
+.canvas-label {
+  position: absolute; top: 6px; left: 10px;
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--accent); opacity: 0.7;
+  pointer-events: none;
+}
+.canvas-overlay {
+  position: absolute; bottom: 6px; left: 8px;
+  font-size: 0.72rem; color: var(--text2); font-family: 'Courier New', monospace;
+  pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+}
+
+/* ── Gait timeline ── */
+.timeline-strip {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 4px 0;
+  height: 56px;
+  position: relative;
+}
+.timeline-strip canvas { width: 100%; height: 100%; display: block; }
+
+/* ── SpineCap cards ── */
+.cap-row {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.cap-card {
+  flex: 0 0 auto;
+  min-width: 130px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.cap-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(56,189,248,0.15);
+}
+.cap-card .cap-name { font-weight: 700; font-size: 0.82rem; margin-bottom: 4px; }
+.cap-card .cap-levels { color: var(--text2); font-size: 0.72rem; font-family: 'Courier New', monospace; }
+.cap-card .cap-battery {
+  display: flex; align-items: center; gap: 4px; margin-top: 4px;
+}
+.cap-battery-bar {
+  flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden;
+}
+.cap-battery-fill { height: 100%; border-radius: 2px; transition: width 0.3s; }
+.cap-battery-pct { font-size: 0.68rem; color: var(--text2); font-family: 'Courier New', monospace; min-width: 28px; text-align: right; }
+
+/* ── Charger dock ── */
+.charger-dock {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 12px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.78rem;
+}
+.charger-dock .dock-visual {
+  display: flex; gap: 3px;
+}
+.dock-slot {
+  width: 18px; height: 10px; border: 1px solid var(--border); border-radius: 2px;
+  background: var(--surface2);
+}
+.dock-slot.charging { border-color: var(--green); background: rgba(74,222,128,0.1); }
+.dock-slot.charged { background: var(--green); border-color: var(--green); }
+.charger-label { color: var(--text2); }
+.set-selector { display: flex; gap: 4px; margin-left: auto; }
+.set-btn {
+  padding: 3px 8px; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 4px; color: var(--text2); font-size: 0.72rem; cursor: pointer;
+  font-family: inherit;
+}
+.set-btn.active { background: var(--accent); color: #060a12; border-color: var(--accent); font-weight: 700; }
+
+/* ── Results panel ── */
+.results-panel {
+  background: var(--surface);
+  padding: 12px;
+}
+.result-card {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 8px;
+}
+.result-card h4 {
+  font-size: 0.75rem; font-weight: 700; color: var(--accent);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+}
+.result-row { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 2px; }
+.result-row .lbl { color: var(--text2); }
+.result-row .val { font-weight: 600; font-family: 'Courier New', monospace; }
+.result-row .val.good { color: var(--green); }
+.result-row .val.warn { color: var(--yellow); }
+.result-row .val.bad { color: var(--red); }
+
+/* ── Advanced controls (collapsible) ── */
+.advanced-section {
+  background: var(--surface);
+  padding: 0 12px 12px;
+}
+.adv-toggle {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 10px 14px; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text2); font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; font-family: inherit; margin-bottom: 8px;
+}
+.adv-toggle:hover { border-color: var(--accent); color: var(--text); }
+.adv-toggle .arr { transition: transform 0.2s; }
+.adv-toggle.open .arr { transform: rotate(90deg); }
+.adv-body { display: none; }
+.adv-body.open { display: block; }
+.ctrl-group { margin-bottom: 16px; }
+.ctrl-group h5 {
+  font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--accent); margin-bottom: 8px;
+  padding-bottom: 4px; border-bottom: 1px solid var(--border);
+}
+label { display: block; font-size: 0.82rem; color: var(--text2); margin-bottom: 3px; font-weight: 500; }
+.range-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.range-row input[type="range"] { flex: 1; }
+.range-val {
+  font-size: 0.78rem; font-weight: 700; color: var(--accent);
+  font-family: 'Courier New', monospace; min-width: 44px; text-align: right;
+}
+input[type="range"] {
+  -webkit-appearance: none; height: 5px; background: var(--border);
+  border-radius: 3px; outline: none; cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent); cursor: pointer;
+}
+.view-tabs { display: flex; gap: 0; margin-bottom: 10px; }
+.view-tab {
+  flex: 1; padding: 5px 6px; background: var(--surface2); color: var(--text2);
+  border: 1px solid var(--border); font-size: 0.75rem; font-weight: 600;
+  cursor: pointer; text-align: center; font-family: inherit;
+}
+.view-tab:first-child { border-radius: 5px 0 0 5px; }
+.view-tab:last-child { border-radius: 0 5px 5px 0; }
+.view-tab.active { background: var(--accent); color: #060a12; border-color: var(--accent); }
+.btn {
+  display: block; width: 100%; padding: 8px 14px; background: var(--accent);
+  color: #060a12; font-weight: 700; font-size: 0.85rem; border: none;
+  border-radius: 6px; cursor: pointer; margin-bottom: 6px; font-family: inherit;
+}
+.btn:hover { opacity: 0.9; }
+.btn.sec {
+  background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+}
+.btn.sec:hover { border-color: var(--accent); }
+.check-row {
+  display: flex; align-items: center; gap: 6px; font-size: 0.82rem;
+  color: var(--text2); margin-bottom: 4px; cursor: pointer;
+}
+.check-row input { cursor: pointer; }
+
+/* ── Legend ── */
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; font-size: 0.72rem; }
+.legend-item { display: flex; align-items: center; gap: 5px; }
+.legend-sw { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+/* ── About ── */
+.about-text { font-size: 0.78rem; color: var(--text2); line-height: 1.6; }
+.about-text strong { color: var(--text); }
+
+/* ══ DESKTOP LAYOUT ══ */
+@media (min-width: 1000px) {
+  html, body { height: 100%; overflow: hidden; }
+  .app {
+    display: grid;
+    grid-template-columns: 260px 1fr 280px;
+    grid-template-rows: auto 1fr;
+    height: 100vh;
+  }
+  .top-bar { grid-column: 1 / -1; }
+  .quick-controls { display: none; }
+
+  .left-panel {
+    grid-column: 1; grid-row: 2;
+    border-right: 1px solid var(--border);
+    overflow-y: auto; background: var(--surface);
+    display: flex; flex-direction: column;
+  }
+  .center-area {
+    grid-column: 2; grid-row: 2;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .right-panel {
+    grid-column: 3; grid-row: 2;
+    border-left: 1px solid var(--border);
+    overflow-y: auto; background: var(--surface);
+  }
+
+  .canvas-row { flex: 1; flex-direction: row; min-height: 0; }
+  .canvas-panel { aspect-ratio: unset; flex: 1; height: 100%; }
+  .canvas-panel.side-view { aspect-ratio: unset; flex: 1; }
+  .timeline-strip { flex-shrink: 0; height: 60px; }
+  .cap-row { flex-shrink: 0; }
+  .charger-dock { flex-shrink: 0; }
+
+  .adv-toggle { display: none; }
+  .adv-body { display: block !important; }
+
+  /* Move sections into panels */
+  .mobile-only { display: none; }
+}
+
+/* Zoom button */
+.zoom-btn {
+  position: absolute; top: 8px; right: 8px; z-index: 10;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text-secondary); font-size: 0.72rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  letter-spacing: 0.06em; transition: all 0.2s;
+  display: flex; align-items: center; gap: 5px;
+}
+.zoom-btn:hover { background: var(--surface2); color: var(--text); }
+.zoom-btn.active {
+  background: rgba(56,189,248,0.15); border-color: var(--accent);
+  color: var(--accent); box-shadow: 0 0 8px rgba(56,189,248,0.2);
+}
+.zoom-btn .zoom-icon { font-size: 1rem; }
+
+/* Wave speed control (visible only in zoom mode) */
+.wave-ctrl { display: none; padding: 4px 12px 0; }
+.wave-ctrl.visible { display: block; }
+.wave-ctrl label { font-size: 0.78rem; color: var(--text-secondary); }
+
+/* Mobile: wrap everything in a column */
+@media (max-width: 999px) {
+  .left-panel, .right-panel, .center-area { display: contents; }
+  .desktop-only { display: none; }
+}
+
+/* Touch targets */
+@media (pointer: coarse) {
+  .view-tab { padding: 9px 6px; font-size: 0.8rem; }
+  input[type="range"] { height: 8px; }
+  input[type="range"]::-webkit-slider-thumb { width: 20px; height: 20px; }
+  .cap-card { min-width: 150px; padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ═══ TOP BAR ═══ -->
+<div class="top-bar">
+  <h1><span class="brand">SpineCap</span> Simulator <span class="sub">powered by Acoustrode</span></h1>
+  <a href="../docs/index.html" class="home-link">← Back</a>
+</div>
+
+<!-- ═══ QUICK CONTROLS (mobile) ═══ -->
+<div class="quick-controls mobile-only">
+  <select id="levelSelect" aria-label="Injury Level"></select>
+  <button class="btn-play" id="playBtn">▶ Play</button>
+  <div class="speed-group">
+    <span>Speed</span>
+    <input type="range" id="gaitSpeedM" min="0.2" max="10" value="1" step="0.1">
+  </div>
+</div>
+
+<!-- ═══ LEFT PANEL (desktop controls) ═══ -->
+<div class="left-panel">
+
+  <div class="ctrl-group desktop-only" style="padding:12px">
+    <h5>Injury Level</h5>
+    <select id="levelSelectD" style="width:100%;margin-bottom:8px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 8px;font-size:0.85rem;font-family:inherit"></select>
+    <div style="display:flex;gap:6px">
+      <button class="btn" id="playBtnD" style="flex:1">▶ Play</button>
+      <button class="btn sec" id="stepBtn" style="flex:0 0 auto;width:60px" title="Single step">⏭</button>
+    </div>
+  </div>
+
+  <div class="advanced-section">
+    <button class="adv-toggle mobile-only" id="advToggle"><span class="arr">▶</span> Controls</button>
+    <div class="adv-body" id="advBody">
+
+      <div class="ctrl-group" style="padding:0 12px">
+        <h5>Gait</h5>
+        <label>Speed</label>
+        <div class="range-row">
+          <input type="range" id="gaitSpeed" min="0.2" max="10" value="1" step="0.1">
+          <span class="range-val" id="gaitSpeedVal">1.0×</span>
+        </div>
+        <label>Phase</label>
+        <div class="range-row">
+          <input type="range" id="gaitPhase" min="0" max="100" value="0" step="1">
+          <span class="range-val" id="gaitPhaseVal">0%</span>
+        </div>
+        <div class="wave-ctrl" id="waveCtrl">
+          <label>Wave Speed</label>
+          <div class="range-row">
+            <input type="range" id="waveSpeed" min="0.02" max="2" value="0.25" step="0.02">
+            <span class="range-val" id="waveSpeedVal">0.25×</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ctrl-group" style="padding:0 12px">
+        <h5>Transducer Array</h5>
+        <label>Elements per cap</label>
+        <div class="range-row">
+          <input type="range" id="nElements" min="3" max="12" value="5" step="1">
+          <span class="range-val" id="nElementsVal">5</span>
+        </div>
+        <label>Frequency (MHz)</label>
+        <div class="range-row">
+          <input type="range" id="acFreq" min="0.5" max="3.0" value="1.0" step="0.05">
+          <span class="range-val" id="acFreqVal">1.00</span>
+        </div>
+        <label>Beat Freq (Hz)</label>
+        <div class="range-row">
+          <input type="range" id="beatFreq" min="50" max="1000" value="200" step="10">
+          <span class="range-val" id="beatFreqVal">200</span>
+        </div>
+      </div>
+
+      <div class="ctrl-group" style="padding:0 12px">
+        <h5>Cross-Section View</h5>
+        <div class="view-tabs" id="viewTabs">
+          <button class="view-tab active" data-view="tissue">Tissue</button>
+          <button class="view-tab" data-view="acoustic">Wave</button>
+          <button class="view-tab" data-view="beat">Focus</button>
+          <button class="view-tab" data-view="neural">Neural</button>
+        </div>
+        <label>Overlay</label>
+        <div class="range-row">
+          <input type="range" id="overlayAlpha" min="0" max="1" value="0.65" step="0.05">
+          <span class="range-val" id="overlayAlphaVal">65%</span>
+        </div>
+        <label class="check-row"><input type="checkbox" id="showGrid" checked> Grid</label>
+        <label class="check-row"><input type="checkbox" id="showLabels" checked> Labels</label>
+        <label class="check-row"><input type="checkbox" id="showElements" checked> Transducers</label>
+        <label class="check-row"><input type="checkbox" id="showNeurons" checked> Motor neurons</label>
+      </div>
+
+      <div style="padding:0 12px">
+        <button class="btn sec" id="resetBtn">Reset Defaults</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CENTER AREA ═══ -->
+<div class="center-area">
+  <div class="canvas-row">
+    <div class="canvas-panel" id="crossArea" style="position:relative">
+      <canvas id="crossCanvas"></canvas>
+      <button class="zoom-btn" id="zoomBtn" title="Zoom into spinal cord with slow-mo wave interference">
+        <span class="zoom-icon">🔬</span> ZOOM
+      </button>
+      <div class="canvas-label" id="crossLabel">Cross-Section</div>
+      <div class="canvas-overlay" id="crossOverlay"></div>
+    </div>
+    <div class="canvas-panel side-view" id="sideArea">
+      <canvas id="sideCanvas"></canvas>
+      <div class="canvas-label">External View</div>
+      <div class="canvas-overlay" id="sideOverlay"></div>
+    </div>
+  </div>
+  <div class="timeline-strip">
+    <canvas id="timelineCanvas"></canvas>
+  </div>
+  <div class="cap-row" id="capRow"></div>
+  <div class="charger-dock" id="chargerDock">
+    <div class="dock-visual" id="dockSlots"></div>
+    <span class="charger-label">SpineCap Charger</span>
+    <div class="set-selector" id="setSel"></div>
+  </div>
+</div>
+
+<!-- ═══ RIGHT PANEL ═══ -->
+<div class="right-panel">
+  <div class="results-panel">
+
+    <div class="result-card">
+      <h4 id="levelTitle">—</h4>
+      <div class="result-row"><span class="lbl">Region</span><span class="val" id="rRegion">—</span></div>
+      <div class="result-row"><span class="lbl">Cord size</span><span class="val" id="rCordSize">—</span></div>
+      <div class="result-row"><span class="lbl">Depth to cord</span><span class="val" id="rDepth">—</span></div>
+      <div class="result-row"><span class="lbl">SpineCaps</span><span class="val" id="rCapCount">—</span></div>
+    </div>
+
+    <div class="result-card">
+      <h4>Neural Targeting</h4>
+      <div class="result-row"><span class="lbl">Active cap</span><span class="val" id="rActiveCap">—</span></div>
+      <div class="result-row"><span class="lbl">Target level</span><span class="val" id="rTargetLevel">—</span></div>
+      <div class="result-row"><span class="lbl">Motor neurons</span><span class="val" id="rMotor">—</span></div>
+      <div class="result-row"><span class="lbl">Sensory paths</span><span class="val" id="rSensory">—</span></div>
+      <div class="result-row"><span class="lbl">FWHM</span><span class="val" id="rFWHM">—</span></div>
+      <div class="result-row"><span class="lbl">In cord?</span><span class="val" id="rInCord">—</span></div>
+    </div>
+
+    <div class="result-card">
+      <h4>Gait Cycle</h4>
+      <div class="result-row"><span class="lbl">Phase</span><span class="val" id="rPhase">0%</span></div>
+      <div class="result-row"><span class="lbl">Period</span><span class="val" id="rPeriod">—</span></div>
+      <div class="result-row"><span class="lbl">Active muscles</span><span class="val" id="rMuscles">—</span></div>
+      <div class="result-row"><span class="lbl">Gait event</span><span class="val" id="rGaitEvent">—</span></div>
+    </div>
+
+    <div class="result-card">
+      <h4>Tissue Legend</h4>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="result-card">
+      <h4>About</h4>
+      <p class="about-text">
+        SpineCap: modular acoustic-electric neuromodulation devices that snap onto the spine
+        via haptic mounts. Each cap contains a phased transducer array targeting specific
+        motor neuron pools through focused interference.
+        <br><br>
+        <strong>Not a medical device.</strong> Illustrative simulation only.
+        <br><strong>Author:</strong> TimeLord &middot; <strong>License:</strong> Time License v1.0
+      </p>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// SPINECAP SIMULATOR — Dual-view wave propagation + gait animation
+// Author: TimeLord · License: Time License v1.0
+// ═══════════════════════════════════════════════════════════════════
+
+// ─── 1. TISSUE PROPERTIES ────────────────────────────────────────
+const TISSUE = {
+  muscle:          { c: 1580, rho: 1050, alpha: 1.0,   rgb: [192,64,64]    },
+  skin:            { c: 1540, rho: 1090, alpha: 0.5,   rgb: [232,196,160]  },
+  fat:             { c: 1450, rho: 920,  alpha: 0.6,   rgb: [245,230,160]  },
+  bone_cortical:   { c: 3500, rho: 1900, alpha: 10.0,  rgb: [224,224,224]  },
+  bone_cancellous: { c: 2000, rho: 1200, alpha: 7.0,   rgb: [200,200,176]  },
+  csf:             { c: 1520, rho: 1000, alpha: 0.002, rgb: [64,128,192]   },
+  white_matter:    { c: 1555, rho: 1040, alpha: 0.8,   rgb: [200,210,230]  },
+  gray_matter:     { c: 1555, rho: 1040, alpha: 0.8,   rgb: [130,120,140]  },
+  epidural_fat:    { c: 1450, rho: 920,  alpha: 0.6,   rgb: [216,208,144]  },
+  ligament:        { c: 1550, rho: 1050, alpha: 1.5,   rgb: [176,160,128]  },
+  nerve_root:      { c: 1555, rho: 1040, alpha: 0.8,   rgb: [96,160,224]   },
+  blood_vessel:    { c: 1570, rho: 1060, alpha: 0.2,   rgb: [208,32,32]    },
+  cartilage:       { c: 1660, rho: 1100, alpha: 3.0,   rgb: [160,176,192]  },
+};
+const TISSUE_KEYS = Object.keys(TISSUE);
+
+// Legend colors
+const LEGEND_DATA = [
+  ['Skin',       '#e8c4a0'], ['Fat',           '#f5e6a0'],
+  ['Muscle',     '#c04040'], ['Cortical bone', '#e0e0e0'],
+  ['Cancellous', '#c8c8b0'], ['CSF',           '#4080c0'],
+  ['White matter','#c8d2e6'],['Gray matter',   '#827890'],
+  ['Epidural fat','#d8d090'],['Ligament',      '#b0a080'],
+  ['Nerve root', '#60a0e0'], ['Motor neuron',  '#4ade80'],
+];
+
+// ─── 2. VERTEBRAL ANATOMY DATABASE (C1–S5) ─────────────────────
+const VERT_DATA = {};
+function V(name, region, body_ap, body_lr, canal_ap, canal_lr, ped_w, lam,
+           cord_ap, cord_lr, csf_r, skin, fat, muscle, va, va_d, rib) {
+  VERT_DATA[name] = {
+    name, region, body_ap, body_lr, canal_ap, canal_lr, ped_w, lam,
+    cord_ap, cord_lr, csf_r, skin, fat, muscle, va: !!va, va_d: va_d||0, rib: !!rib,
+    get depth() { return this.skin + this.fat + this.muscle + this.lam + (this.canal_ap - this.cord_ap)/2 + this.cord_ap/2; },
+    get domain() { return Math.max(this.body_lr, this.depth * 2) + 30; }
+  };
+}
+V('C1','cervical', 0,0, 30,28, 8,5, 9,11, 14, 2,3,18, 1,3.5,0);
+V('C2','cervical', 15,17, 20,23, 7.5,5, 8.5,11.5,11, 2,3,20, 1,3.5,0);
+V('C3','cervical', 15,18.5, 16,24, 5.5,3.5, 8,13, 10.5, 2,3,20, 1,3.2,0);
+V('C4','cervical', 15.5,19.5,15.5,24.5,5.5,3.5, 7.5,13, 10.5, 2,3.5,20, 1,3.2,0);
+V('C5','cervical', 16,21, 15,25, 5.8,3.5, 7.5,13.5, 10, 2,3.5,22, 1,3,0);
+V('C6','cervical', 16.5,22, 14.5,25.5,6,3.5, 7.5,13.5, 10, 2,4,22, 1,3,0);
+V('C7','cervical', 17,23, 14.5,24, 6.5,4, 7,12.5, 10, 2,4,24, 1,2.8,0);
+function lerp(a,b,t){ return a+(b-a)*t; }
+const T_ANCHORS = {
+  1:[17.5,24,14,20,6.5,4.5,6.8,10,9.5,2,5,28], 4:[20,28,13,18,5,5,6,8.5,8.5,2,6,32],
+  7:[23,32,13.5,18.5,5.5,5,6,8,8,2,7,35], 10:[28,38,14.5,20,7,4.5,6.5,8.5,8.5,2,7,32],
+  12:[32,42,16,22,8.5,4,7,9,9,2,6,30],
+};
+const T_KEYS = Object.keys(T_ANCHORS).map(Number).sort((a,b)=>a-b);
+for(let t=1;t<=12;t++){
+  let lo=T_KEYS.filter(k=>k<=t).pop(), hi=T_KEYS.filter(k=>k>=t).shift();
+  let f=lo===hi?0:(t-lo)/(hi-lo), a=T_ANCHORS[lo], b=T_ANCHORS[hi];
+  let d=a.map((v,i)=>lerp(v,b[i],f));
+  V('T'+t,'thoracic',d[0],d[1],d[2],d[3],d[4],d[5],d[6],d[7],d[8],d[9],d[10],d[11],0,0,1);
+}
+[[33,43,17,23,8.5,5,7,9.5,9.5,2,8,28],[34,46,16.5,23.5,9,5,5,7,9,2,10,25],
+ [35,48,16,24,10.5,4.5,3.5,5,8.5,2,12,22],[36,49,15.5,25,12,4,2.5,4,8,2,14,20],
+ [36,50,15,27,15,3.5,1.5,3,7.5,2,15,18]].forEach((d,i)=>
+  V('L'+(i+1),'lumbar',d[0],d[1],d[2],d[3],d[4],d[5],d[6],d[7],d[8],d[9],d[10],d[11],0,0,0));
+[[35,48,14,25,14,5,0,0,7,2,16,15],[30,45,12,22,12,5,0,0,6,2,16,12],
+ [25,40,10,18,0,5,0,0,4,2,15,10],[20,35,5,10,0,4,0,0,2,2,14,8],
+ [15,25,3,6,0,3,0,0,1,2,12,6]].forEach((d,i)=>
+  V('S'+(i+1),'sacral',d[0],d[1],d[2],d[3],d[4],d[5],d[6],d[7],d[8],d[9],d[10],d[11],0,0,0));
+
+const ALL_LEVELS = Object.keys(VERT_DATA);
+
+// ─── 3. SPINAL LEVEL → MUSCLE MAP ──────────────────────────────
+const LEVEL_MUSCLES = {
+  C1: ['diaphragm'],
+  C2: ['diaphragm'],
+  C3: ['diaphragm','trapezius_upper'],
+  C4: ['diaphragm','trapezius_upper','trapezius_mid'],
+  C5: ['deltoid','biceps','diaphragm'],
+  C6: ['biceps','wrist_ext','brachioradialis'],
+  C7: ['triceps','wrist_flex'],
+  C8: ['hand_grip','hand_intrinsics'],
+  T1: ['hand_intrinsics'],
+  L2: ['iliopsoas','hip_adductors'],
+  L3: ['quadriceps','iliopsoas'],
+  L4: ['quadriceps','tibialis_anterior'],
+  L5: ['tibialis_anterior','gluteus_medius','ext_hallucis'],
+  S1: ['gastrocnemius','gluteus_maximus','peroneals'],
+  S2: ['hamstrings','gastrocnemius'],
+};
+
+// Muscle → gait activation (phase 0–1, returns 0–1 intensity)
+function gaussPulse(phase, center, width) {
+  let d = phase - center;
+  if (d > 0.5) d -= 1; if (d < -0.5) d += 1;
+  return Math.exp(-0.5 * (d / width) ** 2);
+}
+
+const MUSCLE_GAIT = {
+  gluteus_maximus: p => gaussPulse(p, 0.05, 0.08) * 0.9,
+  quadriceps:      p => gaussPulse(p, 0.05, 0.1) * 0.85 + gaussPulse(p, 0.92, 0.06) * 0.5,
+  hamstrings:      p => gaussPulse(p, 0.95, 0.08) * 0.8 + gaussPulse(p, 0.55, 0.06) * 0.4,
+  gastrocnemius:   p => gaussPulse(p, 0.4, 0.1) * 0.95,
+  tibialis_anterior: p => gaussPulse(p, 0.0, 0.08) * 0.7 + gaussPulse(p, 0.72, 0.1) * 0.8,
+  iliopsoas:       p => gaussPulse(p, 0.65, 0.1) * 0.75,
+  gluteus_medius:  p => gaussPulse(p, 0.15, 0.15) * 0.6,
+  hip_adductors:   p => gaussPulse(p, 0.1, 0.12) * 0.5,
+  peroneals:       p => gaussPulse(p, 0.35, 0.1) * 0.5,
+  ext_hallucis:    p => gaussPulse(p, 0.7, 0.08) * 0.5,
+  deltoid:         p => 0,
+  biceps:          p => 0,
+  triceps:         p => 0,
+  wrist_ext:       p => 0,
+  wrist_flex:      p => 0,
+  brachioradialis: p => 0,
+  hand_grip:       p => 0,
+  hand_intrinsics: p => 0,
+  diaphragm:       p => 0.3 + 0.7 * gaussPulse(p, 0.0, 0.2),  // rhythmic breathing
+  trapezius_upper: p => 0,
+  trapezius_mid:   p => 0,
+};
+
+// ─── 4. SPINECAP MODEL ──────────────────────────────────────────
+function getSpineCapPreset(injuryLevel) {
+  const idx = ALL_LEVELS.indexOf(injuryLevel);
+  const region = VERT_DATA[injuryLevel].region;
+  const caps = [];
+
+  // C1-C4: Breathing Cap for phrenic nerve stimulation (diaphragm)
+  if (idx <= ALL_LEVELS.indexOf('C4')) {
+    caps.push({ id:'breath', label:'Breathing Cap', levels:['C3','C4','C5'], color:'#22d3ee',
+      muscles:['diaphragm'],
+      firingPhases:[{start:0,end:1}], // continuous — breathing never stops
+      description:'Phrenic nerve stimulation for diaphragm control' });
+  }
+
+  // C1-C4: Shoulder Cap (trapezius/deltoid recovery)
+  if (idx <= ALL_LEVELS.indexOf('C4')) {
+    caps.push({ id:'shoulder', label:'Shoulder Cap', levels:['C4','C5'], color:'#06b6d4',
+      muscles:['trapezius_upper','trapezius_mid','deltoid'],
+      firingPhases:[{start:0,end:1}],
+      description:'Shoulder girdle stabilization and arm elevation' });
+  }
+
+  // C5-C7 (or any cervical): Arm + Hand caps
+  if (region === 'cervical' || idx <= ALL_LEVELS.indexOf('C7')) {
+    caps.push({ id:'arm', label:'Arm Cap', levels:['C5','C6','C7'], color:'#3b82f6',
+      muscles:['deltoid','biceps','triceps','wrist_ext','wrist_flex','brachioradialis'],
+      firingPhases:[{start:0,end:1}] });
+    caps.push({ id:'hand', label:'Hand Cap', levels:['C8','T1'], color:'#8b5cf6',
+      muscles:['hand_grip','hand_intrinsics'],
+      firingPhases:[{start:0,end:1}] });
+  }
+
+  // Thoracic & above: Core Cap for trunk stability
+  if (idx <= ALL_LEVELS.indexOf('T12')) {
+    caps.push({ id:'core', label:'Core Cap', levels:['T4','T6','T8'], color:'#10b981',
+      muscles:[],
+      firingPhases:[{start:0,end:1}] });
+  }
+
+  // Everyone with injury at or above L4 gets leg caps
+  if (idx <= ALL_LEVELS.indexOf('L4')) {
+    caps.push({ id:'hip', label:'Hip Cap', levels:['L2','L3','L4'], color:'#f59e0b',
+      muscles:['iliopsoas','quadriceps','tibialis_anterior','hip_adductors'],
+      firingPhases:[{start:0.0,end:0.2},{start:0.6,end:0.85}] });
+    caps.push({ id:'ankle', label:'Ankle Cap', levels:['L5','S1','S2'], color:'#ef4444',
+      muscles:['gastrocnemius','hamstrings','gluteus_maximus','gluteus_medius','peroneals'],
+      firingPhases:[{start:0.0,end:0.15},{start:0.3,end:0.55},{start:0.85,end:1.0}] });
+  }
+  // L5-S2: Ankle Cap only (partial lower limb)
+  else if (idx <= ALL_LEVELS.indexOf('S2')) {
+    caps.push({ id:'ankle', label:'Ankle Cap', levels:['L5','S1','S2'], color:'#ef4444',
+      muscles:['gastrocnemius','hamstrings','gluteus_maximus','gluteus_medius','peroneals'],
+      firingPhases:[{start:0.0,end:0.15},{start:0.3,end:0.55},{start:0.85,end:1.0}] });
+  }
+
+  return caps;
+}
+
+// ─── 5. STATE ────────────────────────────────────────────────────
+const state = {
+  injuryLevel: 'T6',
+  // Transducer params
+  nElements: 5,
+  acFreq: 1.0e6,
+  beatFreq: 200,
+  // Display
+  view: 'tissue',
+  overlayAlpha: 0.65,
+  showGrid: true,
+  showLabels: true,
+  showElements: true,
+  showNeurons: true,
+  // Gait
+  gaitPhase: 0,
+  gaitSpeed: 1.0,
+  playing: false,
+  // SpineCap
+  caps: [],
+  activeCapIdx: 0,
+  currentSet: 0,
+  numSets: 3,
+  capBatteries: [],
+  // Computed
+  tissueMap: null,
+  acField: null,
+  elField: null,
+  beatField: null,
+  N: 0, domain: 0, res: 0,
+  _acMax: 0, _elMax: 0,
+  _focal: null,
+  _arrays: null,
+  // Zoom / slow-mo
+  zoomMode: false,
+  waveTime: 0,
+  waveSpeed: 0.25,
+};
+
+// ─── 6. TISSUE MAP BUILDER (enhanced with gray matter) ──────────
+function buildTissueMap(level) {
+  const v = VERT_DATA[level];
+  const domain = v.domain;
+  const isMobile = window.innerWidth < 1000;
+  const res = isMobile ? 0.3 : 0.18;
+  const N = Math.ceil(domain / res);
+  const half = domain / 2;
+  const speed = new Float32Array(N * N);
+  const alpha = new Float32Array(N * N);
+  const tid = new Uint8Array(N * N);
+
+  const mIdx = TISSUE_KEYS.indexOf('muscle');
+  speed.fill(TISSUE.muscle.c); alpha.fill(TISSUE.muscle.alpha); tid.fill(mIdx);
+
+  function fill(mask, tkey) {
+    const t = TISSUE[tkey], ti = TISSUE_KEYS.indexOf(tkey);
+    for (let i = 0; i < N * N; i++) if (mask[i]) { speed[i] = t.c; alpha[i] = t.alpha; tid[i] = ti; }
+  }
+
+  const xx = new Float32Array(N*N), yy = new Float32Array(N*N), rr = new Float32Array(N*N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const idx = j*N+i; xx[idx] = -half+i*res; yy[idx] = -half+j*res;
+    rr[idx] = Math.sqrt(xx[idx]**2+yy[idx]**2);
+  }
+  function makeMask(fn) {
+    const m = new Uint8Array(N*N);
+    for (let i = 0; i < N*N; i++) m[i] = fn(xx[i],yy[i],rr[i]) ? 1 : 0;
+    return m;
+  }
+
+  // Skin, fat, bone, CSF, etc. — same structure as before
+  const outerR = half - 2, skinInner = outerR - v.skin;
+  fill(makeMask((x,y,r) => r >= skinInner && r <= outerR), 'skin');
+  const fatInner = skinInner - v.fat;
+  fill(makeMask((x,y,r) => y < -(v.muscle*0.3) && r >= fatInner && r < skinInner), 'fat');
+
+  const bodyCy = v.canal_ap/2 + v.body_ap/2;
+  if (v.body_ap > 0 && v.body_lr > 0) {
+    fill(makeMask((x,y) => x*x/(v.body_lr/2)**2+((y-bodyCy)**2)/(v.body_ap/2)**2<=1), 'bone_cortical');
+    if (v.body_lr > 4 && v.body_ap > 4)
+      fill(makeMask((x,y) => x*x/(v.body_lr/2-2)**2+((y-bodyCy)**2)/(v.body_ap/2-2)**2<=1), 'bone_cancellous');
+  }
+  const lamOuter = v.canal_ap/2+v.lam+2, lamInner = v.canal_ap/2+2;
+  fill(makeMask((x,y,r) => r>=lamInner && r<=lamOuter && !(y>(v.canal_ap/2) && Math.abs(x)<v.canal_lr/3)), 'bone_cortical');
+  if (v.ped_w > 0) {
+    const pedHw=v.ped_w/2, pedCx=v.canal_lr/2+pedHw/2;
+    for (const s of [-1,1]) {
+      fill(makeMask((x,y)=>Math.abs(x-s*pedCx)<(pedHw+1) && Math.abs(y-1)<5), 'bone_cortical');
+      fill(makeMask((x,y)=>((x-s*pedCx)**2)/(pedHw-0.5)**2+((y-1)**2)/4.5**2<=1), 'bone_cancellous');
+    }
+  }
+  fill(makeMask((x,y,r) => r>=v.csf_r+0.5 && r<lamInner && !(y>(v.canal_ap/2)&&Math.abs(x)<v.canal_lr/3)), 'epidural_fat');
+  fill(makeMask((x,y,r) => r < v.csf_r), 'csf');
+
+  // Spinal cord: white matter (outer), gray matter (butterfly), central canal
+  if (v.cord_ap > 0 && v.cord_lr > 0) {
+    const cAP = v.cord_ap/2, cLR = v.cord_lr/2;
+    fill(makeMask((x,y) => x*x/cLR**2+y*y/cAP**2<=1), 'white_matter');
+
+    // Gray matter butterfly shape
+    const gW = cLR * 0.55; // gray matter half-width
+    const gH = cAP * 0.7;  // gray matter half-height
+    // Anterior horns (ventral, wider)
+    const ahW = gW * 0.85, ahH = gH * 0.45;
+    for (const s of [-1,1]) {
+      fill(makeMask((x,y) => {
+        const cx = s * gW * 0.35, cy = gH * 0.3;
+        return ((x-cx)**2)/(ahW*0.6)**2+((y-cy)**2)/(ahH)**2 <= 1;
+      }), 'gray_matter');
+    }
+    // Posterior horns (dorsal, narrower)
+    const phW = gW * 0.3, phH = gH * 0.5;
+    for (const s of [-1,1]) {
+      fill(makeMask((x,y) => {
+        const cx = s * gW * 0.25, cy = -gH * 0.35;
+        return ((x-cx)**2)/(phW)**2+((y-cy)**2)/(phH)**2 <= 1;
+      }), 'gray_matter');
+    }
+    // Gray commissure (connecting bridge)
+    fill(makeMask((x,y) => Math.abs(x) < gW*0.15 && Math.abs(y) < gH*0.2), 'gray_matter');
+  }
+
+  // Vertebral arteries
+  if (v.va && v.va_d > 0) {
+    const vaR=v.va_d/2, vaX=v.canal_lr/2+v.ped_w+3;
+    for (const s of [-1,1]) fill(makeMask((x,y)=>(x-s*vaX)**2+y*y<=vaR**2), 'blood_vessel');
+  }
+  if (v.rib) {
+    const ribY=v.canal_ap/2+v.body_ap*0.3, ribX=v.body_lr/2+2;
+    for (const s of [-1,1]) fill(makeMask((x,y)=>(x-s*ribX)**2+(y-ribY)**2<=16), 'cartilage');
+  }
+  const ligY = -(v.canal_ap/2+v.lam+2);
+  fill(makeMask((x,y) => Math.abs(y-ligY)<1.5 && Math.abs(x)<v.canal_lr/2), 'ligament');
+  if (v.cord_lr > 0) {
+    for (const s of [-1,1]) {
+      fill(makeMask((x,y) => y>-1.5 && y<1.5 && x*s>v.cord_lr/2+0.5 && x*s<v.csf_r-0.5), 'nerve_root');
+    }
+  }
+
+  return { speed, alpha, tid, N, domain, res };
+}
+
+// ─── 7. WAVE SIMULATION ─────────────────────────────────────────
+function buildArrays(level, nEl, acFreqHz, beatHz) {
+  const v = VERT_DATA[level];
+  const surfaceY = -(v.skin+v.fat+v.muscle+v.lam+v.canal_ap/2);
+  const span = v.canal_lr * 1.2;
+  const halfSpan = span / 2;
+  const elFreqHz = acFreqHz + beatHz;
+  const acoustic = [], electric = [];
+
+  for (let i = 0; i < nEl; i++) {
+    const t = nEl===1 ? 0 : (i/(nEl-1))*2-1;
+    const x = t * halfSpan;
+    const arc = (1 - Math.sqrt(Math.max(0,1-t*t))) * (v.muscle*0.15);
+    const y = surfaceY + arc;
+    const dist = Math.sqrt(x*x+y*y);
+    acoustic.push({ x,y, freq:acFreqHz, amp:1, phase:(2*Math.PI*acFreqHz/TISSUE.muscle.c)*dist });
+    electric.push({ x,y, freq:elFreqHz, amp:1, phase:(2*Math.PI*elFreqHz/TISSUE.muscle.c)*dist });
+  }
+  const ci = Math.floor(nEl/2);
+  const aRef = acoustic[ci].phase, eRef = electric[ci].phase;
+  acoustic.forEach(e=>e.phase-=aRef); electric.forEach(e=>e.phase-=eRef);
+  return { acoustic, electric };
+}
+
+function computeField(elements, tissueMap) {
+  const {speed, alpha: alphaMap, N, domain, res} = tissueMap;
+  const half = domain/2, mag = new Float32Array(N*N);
+  for (let j = 0; j < N; j++) {
+    const y = -half + j*res;
+    for (let i = 0; i < N; i++) {
+      const x = -half + i*res, idx = j*N+i;
+      let re=0, im=0;
+      for (const el of elements) {
+        const dx=x-el.x, dy=y-el.y, r=Math.sqrt(dx*dx+dy*dy)+0.001;
+        const k=2*Math.PI*el.freq/speed[idx];
+        const alphaNpm = alphaMap[idx] * (el.freq/1e6) * 100 * 0.1151;
+        const amp = el.amp * Math.exp(-alphaNpm*r*0.001) / (r+0.5);
+        const phase = k*r+el.phase;
+        re += amp*Math.cos(phase); im += amp*Math.sin(phase);
+      }
+      mag[idx] = Math.sqrt(re*re+im*im);
+    }
+  }
+  return mag;
+}
+
+function computeBeat(acField, elField, N) {
+  const beat = new Float32Array(N*N); let max=0;
+  for (let i=0;i<N*N;i++) { beat[i]=acField[i]*elField[i]; if(beat[i]>max) max=beat[i]; }
+  if (max>0) for (let i=0;i<N*N;i++) beat[i]/=max;
+  return beat;
+}
+
+function boxBlur(data,N,radius) {
+  const out=new Float32Array(N*N), s=radius*2+1, a=s*s;
+  for(let j=0;j<N;j++) for(let i=0;i<N;i++) {
+    let sum=0;
+    for(let dj=-radius;dj<=radius;dj++) for(let di=-radius;di<=radius;di++)
+      sum+=data[Math.max(0,Math.min(N-1,j+dj))*N+Math.max(0,Math.min(N-1,i+di))];
+    out[j*N+i]=sum/a;
+  }
+  return out;
+}
+
+function analyzeFocal(beat,N,domain,res,level) {
+  const sm=boxBlur(beat,N,3), half=domain/2;
+  let maxV=0, maxI=0;
+  for(let i=0;i<N*N;i++) if(sm[i]>maxV){maxV=sm[i];maxI=i;}
+  const pJ=Math.floor(maxI/N), pI=maxI%N;
+  const peakX=-half+pI*res, peakY=-half+pJ*res;
+  let above=0; const hm=maxV*0.5;
+  for(let i=0;i<N*N;i++) if(sm[i]>hm) above++;
+  const fwhm = Math.sqrt(above/Math.PI)*2*res;
+  const v=VERT_DATA[level];
+  const inCord = v.cord_ap>0 && v.cord_lr>0 &&
+    peakX*peakX/(v.cord_lr/2)**2+peakY*peakY/(v.cord_ap/2)**2<=1;
+  // Check if peak is in anterior horn (motor neuron zone)
+  const gW = (v.cord_lr/2)*0.55, ahCy = (v.cord_ap/2)*0.7*0.3;
+  const inMotor = inCord && peakY > -0.5 && peakY < ahCy + (v.cord_ap/2)*0.35;
+  // Check dorsal root / sensory
+  const inSensory = inCord && peakY < 0;
+  return { peakX, peakY, fwhm, inCord, inMotor, inSensory, maxVal: maxV };
+}
+
+// ─── 8. GAIT ENGINE ─────────────────────────────────────────────
+function getHipAngle(p) {
+  p *= 100;
+  if(p<12) return lerp(30,15,p/12);
+  if(p<31) return lerp(15,-10,(p-12)/19);
+  if(p<50) return lerp(-10,-15,(p-31)/19);
+  if(p<62) return lerp(-15,0,(p-50)/12);
+  if(p<75) return lerp(0,25,(p-62)/13);
+  if(p<87) return lerp(25,30,(p-75)/12);
+  return lerp(30,30,(p-87)/13);
+}
+function getKneeAngle(p) {
+  p *= 100;
+  if(p<5)  return lerp(5,10,p/5);
+  if(p<12) return lerp(10,20,(p-5)/7);
+  if(p<31) return lerp(20,5,(p-12)/19);
+  if(p<50) return lerp(5,5,(p-31)/19);
+  if(p<62) return lerp(5,40,(p-50)/12);
+  if(p<75) return lerp(40,65,(p-62)/13);
+  if(p<87) return lerp(65,25,(p-75)/12);
+  return lerp(25,5,(p-87)/13);
+}
+function getAnkleAngle(p) {
+  p *= 100;
+  if(p<12) return lerp(0,-5,p/12);
+  if(p<31) return lerp(-5,5,(p-12)/19);
+  if(p<50) return lerp(5,10,(p-31)/19);
+  if(p<62) return lerp(10,-20,(p-50)/12);
+  if(p<75) return lerp(-20,0,(p-62)/13);
+  return lerp(0,0,(p-75)/25);
+}
+
+function getLimbPos(hipX, hipY, hipAng, kneeAng, ankleAng, thighL, shinL, footL) {
+  const d2r = Math.PI/180;
+  const tA = hipAng*d2r, sA = (hipAng-kneeAng)*d2r;
+  const kneeX = hipX + thighL*Math.sin(tA);
+  const kneeY = hipY + thighL*Math.cos(tA);
+  const ankleX = kneeX + shinL*Math.sin(sA);
+  const ankleY = kneeY + shinL*Math.cos(sA);
+  const fAng = ankleAng * d2r;
+  const toeX = ankleX + footL * Math.cos(fAng);
+  const toeY = ankleY + footL * 0.15;
+  const heelX = ankleX - footL * 0.3;
+  const heelY = ankleY + footL * 0.1;
+  return { knee:{x:kneeX,y:kneeY}, ankle:{x:ankleX,y:ankleY}, toe:{x:toeX,y:toeY}, heel:{x:heelX,y:heelY} };
+}
+
+function getGaitEvent(p) {
+  p *= 100;
+  if (p < 2)  return 'Heel Strike';
+  if (p < 12) return 'Loading';
+  if (p < 31) return 'Mid-Stance';
+  if (p < 50) return 'Terminal Stance';
+  if (p < 62) return 'Pre-Swing';
+  if (p < 75) return 'Initial Swing';
+  if (p < 87) return 'Mid-Swing';
+  return 'Terminal Swing';
+}
+
+// ─── 9. RUN SIMULATION FOR ACTIVE CAP ──────────────────────────
+function runSimForCap(capIdx) {
+  if (!state.caps.length) return;
+  const cap = state.caps[Math.min(capIdx, state.caps.length-1)];
+  const level = cap.levels[Math.floor(cap.levels.length/2)]; // middle level
+
+  state.tissueMap = buildTissueMap(level);
+  state.N = state.tissueMap.N; state.domain = state.tissueMap.domain; state.res = state.tissueMap.res;
+  state._arrays = buildArrays(level, state.nElements, state.acFreq, state.beatFreq);
+  state.acField = computeField(state._arrays.acoustic, state.tissueMap);
+  state.elField = computeField(state._arrays.electric, state.tissueMap);
+  state._acMax = 0; state._elMax = 0;
+  for (let i=0; i<state.N*state.N; i++) {
+    if(state.acField[i]>state._acMax) state._acMax=state.acField[i];
+    if(state.elField[i]>state._elMax) state._elMax=state.elField[i];
+  }
+  state.beatField = computeBeat(state.acField, state.elField, state.N);
+  state._focal = analyzeFocal(state.beatField, state.N, state.domain, state.res, level);
+  state._simLevel = level;
+}
+
+// ─── 10. DETERMINE ACTIVE CAP FROM GAIT PHASE ──────────────────
+function getActiveCapIdx(phase) {
+  for (let i = 0; i < state.caps.length; i++) {
+    for (const fp of state.caps[i].firingPhases) {
+      if (phase >= fp.start && phase < fp.end) return i;
+    }
+  }
+  return 0;
+}
+
+// ─── 11. CROSS-SECTION RENDERER ─────────────────────────────────
+const crossCanvas = document.getElementById('crossCanvas');
+const crossCtx = crossCanvas.getContext('2d');
+
+function renderCrossSection() {
+  if (!state.tissueMap) return;
+  const {N, domain, res, tid} = state.tissueMap;
+  const W = crossCanvas.width, H = crossCanvas.height;
+  crossCtx.clearRect(0,0,W,H);
+  const imgData = crossCtx.createImageData(W,H);
+  const d = imgData.data;
+
+  for (let py=0;py<H;py++) for(let px=0;px<W;px++) {
+    const si = Math.floor((px/W)*N), sj = Math.floor((py/H)*N);
+    const idx = sj*N+si, pIdx = (py*W+px)*4;
+    const tKey = TISSUE_KEYS[tid[idx]]||'muscle';
+    const t = TISSUE[tKey];
+    let r=t.rgb[0], g=t.rgb[1], b=t.rgb[2];
+
+    const a = state.overlayAlpha;
+    if (a > 0 && state.view !== 'tissue') {
+      let fv = 0;
+      if (state.view === 'acoustic' && state.acField) fv = state.acField[idx]/(state._acMax||1);
+      else if (state.view === 'beat' && state.beatField) fv = state.beatField[idx];
+      else if (state.view === 'neural' && state.beatField) fv = state.beatField[idx];
+      fv = Math.min(1, fv);
+      let fr,fg,fb;
+      if (state.view === 'acoustic') {
+        fr = fv<0.5 ? 0 : (fv-0.5)/0.5*90;
+        fg = fv<0.5 ? fv/0.5*80 : 80+(fv-0.5)/0.5*170;
+        fb = fv<0.5 ? fv/0.5*200 : 200+(fv-0.5)/0.5*55;
+      } else {
+        if(fv<0.25){fr=fv/0.25*170;fg=0;fb=0;}
+        else if(fv<0.5){const t2=(fv-0.25)/0.25;fr=170+t2*85;fg=t2*138;fb=0;}
+        else if(fv<0.75){const t2=(fv-0.5)/0.25;fr=255;fg=138+t2*117;fb=t2*90;}
+        else{const t2=(fv-0.75)/0.25;fr=255;fg=255;fb=90+t2*165;}
+      }
+      // Neural view: extra green tint in gray matter
+      if (state.view === 'neural' && (tKey === 'gray_matter')) {
+        fg = Math.min(255, fg + 60);
+      }
+      r=r*(1-a)+fr*a; g=g*(1-a)+fg*a; b=b*(1-a)+fb*a;
+    }
+    d[pIdx]=Math.min(255,r); d[pIdx+1]=Math.min(255,g); d[pIdx+2]=Math.min(255,b); d[pIdx+3]=255;
+  }
+  crossCtx.putImageData(imgData,0,0);
+
+  const half = domain/2;
+  function mm2px(mx,my) { return [(mx+half)/domain*W, (my+half)/domain*H]; }
+
+  // Grid
+  if (state.showGrid) {
+    crossCtx.strokeStyle = 'rgba(255,255,255,0.05)'; crossCtx.lineWidth = 0.5;
+    for (let mm=-Math.floor(half/5)*5; mm<=half; mm+=5) {
+      const [px]=mm2px(mm,0),[,py]=mm2px(0,mm);
+      crossCtx.beginPath();crossCtx.moveTo(px,0);crossCtx.lineTo(px,H);crossCtx.stroke();
+      crossCtx.beginPath();crossCtx.moveTo(0,py);crossCtx.lineTo(W,py);crossCtx.stroke();
+    }
+  }
+
+  // Cord boundary
+  const v = VERT_DATA[state._simLevel || state.injuryLevel];
+  if (v && v.cord_ap > 0) {
+    crossCtx.strokeStyle='rgba(255,255,255,0.25)'; crossCtx.lineWidth=1; crossCtx.setLineDash([3,3]);
+    crossCtx.beginPath();
+    for(let a=0;a<=2*Math.PI;a+=0.05){
+      const [px,py]=mm2px((v.cord_lr/2)*Math.cos(a),(v.cord_ap/2)*Math.sin(a));
+      a===0?crossCtx.moveTo(px,py):crossCtx.lineTo(px,py);
+    }
+    crossCtx.closePath(); crossCtx.stroke(); crossCtx.setLineDash([]);
+  }
+
+  // Motor neurons (green dots in anterior horn)
+  if (state.showNeurons && v && v.cord_ap > 0) {
+    const cAP=v.cord_ap/2, cLR=v.cord_lr/2;
+    const gW=cLR*0.55, gH=cAP*0.7;
+    // Alpha motor neuron positions — deterministic (no Math.random jitter)
+    const motorPositions = [];
+    for (const s of [-1,1]) {
+      const cx = s * gW * 0.35, cy = gH * 0.3;
+      const ahW = gW*0.85*0.6, ahH = gH*0.45;
+      for (let k = 0; k < 6; k++) {
+        const ang = (k/6)*2*Math.PI + s*0.3;
+        // Deterministic pseudo-random based on k and side
+        const seed = (k * 7 + (s > 0 ? 13 : 37)) % 100;
+        const mr = 0.4 + (seed / 100) * 0.35;
+        const mx = cx + Math.cos(ang)*ahW*mr*0.7;
+        const my = cy + Math.sin(ang)*ahH*mr*0.7;
+        const rSeed = (k * 11 + (s > 0 ? 23 : 47)) % 100;
+        if (mx*mx/(cLR**2)+my*my/(cAP**2) < 0.85) motorPositions.push({x:mx,y:my,r:0.5+(rSeed/100)*0.3});
+      }
+    }
+    // Determine if neurons are being stimulated
+    const capFiring = state.caps[state.activeCapIdx];
+    const capIsActive = capFiring && capFiring.firingPhases.some(fp =>
+      state.gaitPhase >= fp.start && state.gaitPhase < fp.end);
+
+    motorPositions.forEach(mp => {
+      const [px,py] = mm2px(mp.x, mp.y);
+      const stimulated = capIsActive && state._focal && state._focal.inMotor;
+      crossCtx.fillStyle = stimulated ? '#4ade80' : 'rgba(74,222,128,0.4)';
+      crossCtx.beginPath(); crossCtx.arc(px,py, stimulated ? 4 : 2.5, 0, 2*Math.PI);
+      crossCtx.fill();
+      if (stimulated) {
+        crossCtx.strokeStyle = 'rgba(74,222,128,0.3)'; crossCtx.lineWidth = 1;
+        crossCtx.beginPath(); crossCtx.arc(px,py,7,0,2*Math.PI); crossCtx.stroke();
+      }
+    });
+
+    // Dorsal root afferents (sensory pathways)
+    if (v.cord_lr > 0) {
+      const rootColor = capIsActive && state._focal && state._focal.inSensory ?
+        'rgba(250,204,21,0.7)' : 'rgba(250,204,21,0.2)';
+      crossCtx.strokeStyle = rootColor; crossCtx.lineWidth = 1.5;
+      for (const s of [-1,1]) {
+        const startX = v.cord_lr/2+0.5, endX = v.csf_r-0.5;
+        const [sx,sy] = mm2px(s*startX, -cAP*0.3);
+        const [ex,ey] = mm2px(s*endX, -cAP*0.5);
+        crossCtx.beginPath(); crossCtx.moveTo(sx,sy); crossCtx.lineTo(ex,ey); crossCtx.stroke();
+        // Small sensory node
+        crossCtx.fillStyle = rootColor;
+        crossCtx.beginPath(); crossCtx.arc(sx,sy,2,0,2*Math.PI); crossCtx.fill();
+      }
+    }
+
+    // Spindle afferent label
+    if (state.showLabels && capIsActive) {
+      crossCtx.font = '10px -apple-system, sans-serif';
+      crossCtx.fillStyle = 'rgba(74,222,128,0.7)';
+      const [lx,ly] = mm2px(0, gH*0.3+2);
+      crossCtx.fillText('motor neurons', lx-28, ly+12);
+      crossCtx.fillStyle = 'rgba(250,204,21,0.6)';
+      const [lx2,ly2] = mm2px(0, -gH*0.5);
+      crossCtx.fillText('spindle afferents ↗', lx2-35, ly2-8);
+    }
+  }
+
+  // Transducer elements
+  if (state.showElements && state._arrays) {
+    const els = state._arrays.acoustic;
+    crossCtx.fillStyle = '#ff8800'; crossCtx.strokeStyle = '#fff'; crossCtx.lineWidth = 1.5;
+    els.forEach(el => {
+      const [px,py]=mm2px(el.x,el.y);
+      crossCtx.beginPath(); crossCtx.rect(px-4,py-4,8,8); crossCtx.fill(); crossCtx.stroke();
+    });
+    crossCtx.font='10px -apple-system, sans-serif'; crossCtx.fillStyle='#ff8800';
+    const [,ly]=mm2px(0,els[0].y-3);
+    crossCtx.fillText('SpineCap array', W/2-35, ly);
+  }
+
+  // Focal marker
+  if (state._focal) {
+    const [fx,fy]=mm2px(state._focal.peakX,state._focal.peakY);
+    crossCtx.strokeStyle='#ffff00'; crossCtx.lineWidth=2;
+    crossCtx.beginPath();crossCtx.moveTo(fx-8,fy);crossCtx.lineTo(fx+8,fy);crossCtx.stroke();
+    crossCtx.beginPath();crossCtx.moveTo(fx,fy-8);crossCtx.lineTo(fx,fy+8);crossCtx.stroke();
+    const fwhmPx = state._focal.fwhm/domain*W;
+    crossCtx.strokeStyle='rgba(255,255,0,0.3)'; crossCtx.lineWidth=1; crossCtx.setLineDash([2,2]);
+    crossCtx.beginPath(); crossCtx.arc(fx,fy,fwhmPx/2,0,2*Math.PI); crossCtx.stroke();
+    crossCtx.setLineDash([]);
+    crossCtx.font='10px "Courier New",monospace'; crossCtx.fillStyle='#ffff00';
+    crossCtx.fillText(`FWHM ${state._focal.fwhm.toFixed(1)}mm`, fx+10, fy-6);
+  }
+
+  // Labels
+  if (state.showLabels) {
+    crossCtx.font='bold 12px -apple-system,sans-serif'; crossCtx.fillStyle='rgba(56,189,248,0.8)';
+    crossCtx.fillText((state._simLevel||state.injuryLevel)+' cross-section', 8, H-10);
+    crossCtx.font='10px -apple-system,sans-serif'; crossCtx.fillStyle='rgba(255,255,255,0.5)';
+    crossCtx.fillText('← Posterior', 8, H-26);
+    crossCtx.fillText('Anterior →', W-72, 16);
+  }
+
+  // Scale bar
+  const scaleL=10, scalePx=scaleL/domain*W;
+  crossCtx.strokeStyle='rgba(255,255,255,0.5)'; crossCtx.lineWidth=2;
+  crossCtx.beginPath(); crossCtx.moveTo(W-14-scalePx,H-14); crossCtx.lineTo(W-14,H-14); crossCtx.stroke();
+  crossCtx.font='9px -apple-system,sans-serif'; crossCtx.fillStyle='rgba(255,255,255,0.5)';
+  crossCtx.fillText('10mm', W-14-scalePx/2-10, H-18);
+}
+
+// ─── 12. SIDE VIEW RENDERER ─────────────────────────────────────
+const sideCanvas = document.getElementById('sideCanvas');
+const sideCtx = sideCanvas.getContext('2d');
+
+// Body proportions (fraction of figure height)
+const BODY = {
+  headR: 0.045, neckL: 0.025, torsoL: 0.3, thighL: 0.23, shinL: 0.22, footL: 0.06,
+  upperArmL: 0.16, forearmL: 0.14,
+  torsoW: 0.09, legW: 0.045, armW: 0.03,
+};
+
+// Spine curve points (fraction of figure height from top of head)
+const SPINE_CURVE = [
+  {y:0.10, xOff: 0.00, level:'C1'}, {y:0.13, xOff: 0.005, level:'C4'},
+  {y:0.16, xOff: 0.01, level:'C7'}, {y:0.19, xOff: 0.015, level:'T1'},
+  {y:0.25, xOff: 0.025, level:'T4'}, {y:0.32, xOff: 0.03, level:'T7'},
+  {y:0.38, xOff: 0.025, level:'T10'},{y:0.42, xOff: 0.015, level:'T12'},
+  {y:0.46, xOff: 0.005, level:'L2'}, {y:0.49, xOff:-0.005, level:'L4'},
+  {y:0.51, xOff: 0.005, level:'S1'}, {y:0.53, xOff: 0.01, level:'S5'},
+];
+
+function renderSideView() {
+  const W = sideCanvas.width, H = sideCanvas.height;
+  sideCtx.clearRect(0,0,W,H);
+
+  // Figure dimensions
+  const figH = H * 0.82;
+  const groundY = H * 0.92;
+  const centerX = W * 0.45;
+
+  const phase = state.gaitPhase;
+  const phaseOpp = (phase + 0.5) % 1;
+
+  // Joint angles for both legs
+  const rHip = getHipAngle(phase), rKnee = getKneeAngle(phase), rAnkle = getAnkleAngle(phase);
+  const lHip = getHipAngle(phaseOpp), lKnee = getKneeAngle(phaseOpp), lAnkle = getAnkleAngle(phaseOpp);
+
+  // Key positions
+  const headY = groundY - figH;
+  const shoulderY = headY + (BODY.headR*2 + BODY.neckL) * figH;
+  const hipY = shoulderY + BODY.torsoL * figH;
+  const hipX = centerX;
+
+  // Hip vertical oscillation
+  const hipBob = Math.sin(phase * 2 * Math.PI) * figH * 0.008;
+
+  // Compute limb positions
+  const rLeg = getLimbPos(hipX, hipY+hipBob, rHip, rKnee, rAnkle,
+    BODY.thighL*figH, BODY.shinL*figH, BODY.footL*figH);
+  const lLeg = getLimbPos(hipX, hipY+hipBob, lHip, lKnee, lAnkle,
+    BODY.thighL*figH, BODY.shinL*figH, BODY.footL*figH);
+
+  // Arm swing (opposite to legs)
+  const rArmAng = -rHip * 0.4;
+  const lArmAng = -lHip * 0.4;
+
+  // Draw order: far leg → torso → spine → spinecaps → near leg
+
+  // Ground line
+  sideCtx.strokeStyle = 'rgba(255,255,255,0.1)'; sideCtx.lineWidth = 1;
+  sideCtx.beginPath(); sideCtx.moveTo(0,groundY); sideCtx.lineTo(W,groundY); sideCtx.stroke();
+
+  // Helper: draw limb segment with muscle glow
+  function drawLimb(x1,y1,x2,y2, width, muscleIntensities, muscleColor) {
+    // Base limb
+    sideCtx.strokeStyle = 'rgba(180,140,110,0.6)'; sideCtx.lineWidth = width; sideCtx.lineCap = 'round';
+    sideCtx.beginPath(); sideCtx.moveTo(x1,y1); sideCtx.lineTo(x2,y2); sideCtx.stroke();
+
+    // Muscle activation glow
+    if (muscleIntensities && muscleIntensities.length > 0) {
+      let maxI = 0;
+      muscleIntensities.forEach(mi => { if(mi > maxI) maxI = mi; });
+      if (maxI > 0.1) {
+        const gradient = sideCtx.createLinearGradient(x1,y1,x2,y2);
+        const r = parseInt(muscleColor.slice(1,3),16);
+        const g = parseInt(muscleColor.slice(3,5),16);
+        const b = parseInt(muscleColor.slice(5,7),16);
+        gradient.addColorStop(0, `rgba(${r},${g},${b},${maxI*0.6})`);
+        gradient.addColorStop(0.5, `rgba(${r},${g},${b},${maxI*0.8})`);
+        gradient.addColorStop(1, `rgba(${r},${g},${b},${maxI*0.4})`);
+        sideCtx.strokeStyle = gradient; sideCtx.lineWidth = width * 1.8;
+        sideCtx.beginPath(); sideCtx.moveTo(x1,y1); sideCtx.lineTo(x2,y2); sideCtx.stroke();
+      }
+    }
+  }
+
+  // Get muscle activations
+  const muscleAct = {};
+  Object.keys(MUSCLE_GAIT).forEach(m => { muscleAct[m] = MUSCLE_GAIT[m](phase); });
+
+  const legW = BODY.legW * figH;
+  const armW = BODY.armW * figH;
+
+  // Far leg (lighter/dimmer — behind body)
+  sideCtx.globalAlpha = 0.4;
+  drawLimb(hipX, hipY+hipBob, lLeg.knee.x, lLeg.knee.y, legW,
+    [muscleAct.quadriceps, muscleAct.hamstrings], '#ef4444');
+  drawLimb(lLeg.knee.x, lLeg.knee.y, lLeg.ankle.x, lLeg.ankle.y, legW*0.85,
+    [muscleAct.gastrocnemius, muscleAct.tibialis_anterior], '#f59e0b');
+  // Foot
+  sideCtx.strokeStyle = 'rgba(180,140,110,0.5)'; sideCtx.lineWidth = legW*0.5;
+  sideCtx.beginPath(); sideCtx.moveTo(lLeg.heel.x,lLeg.heel.y);
+  sideCtx.lineTo(lLeg.ankle.x,lLeg.ankle.y); sideCtx.lineTo(lLeg.toe.x,lLeg.toe.y); sideCtx.stroke();
+  sideCtx.globalAlpha = 1.0;
+
+  // Far arm
+  sideCtx.globalAlpha = 0.35;
+  const lElbowX = hipX + Math.sin(lArmAng*Math.PI/180)*BODY.upperArmL*figH*0.7;
+  const lElbowY = shoulderY + BODY.upperArmL*figH*0.85;
+  const lWristX = lElbowX + Math.sin(lArmAng*0.5*Math.PI/180)*BODY.forearmL*figH*0.7;
+  const lWristY = lElbowY + BODY.forearmL*figH*0.85;
+  drawLimb(hipX-2, shoulderY, lElbowX, lElbowY, armW, [], '#888');
+  drawLimb(lElbowX, lElbowY, lWristX, lWristY, armW*0.8, [], '#888');
+  sideCtx.globalAlpha = 1.0;
+
+  // Torso
+  const torsoW = BODY.torsoW * figH;
+  sideCtx.fillStyle = 'rgba(180,140,110,0.45)';
+  sideCtx.beginPath();
+  sideCtx.moveTo(hipX - torsoW*0.4, shoulderY);
+  sideCtx.lineTo(hipX + torsoW*0.6, shoulderY);
+  sideCtx.quadraticCurveTo(hipX + torsoW*0.7, (shoulderY+hipY)/2, hipX + torsoW*0.3, hipY+hipBob);
+  sideCtx.lineTo(hipX - torsoW*0.2, hipY+hipBob);
+  sideCtx.quadraticCurveTo(hipX - torsoW*0.5, (shoulderY+hipY)/2, hipX - torsoW*0.4, shoulderY);
+  sideCtx.fill();
+
+  // Neck
+  sideCtx.fillStyle = 'rgba(180,140,110,0.5)';
+  sideCtx.fillRect(hipX - torsoW*0.15, headY + BODY.headR*2*figH*0.8, torsoW*0.35, BODY.neckL*figH*1.2);
+
+  // Head
+  sideCtx.fillStyle = 'rgba(180,140,110,0.55)';
+  sideCtx.beginPath(); sideCtx.arc(hipX + torsoW*0.05, headY + BODY.headR*figH, BODY.headR*figH, 0, 2*Math.PI);
+  sideCtx.fill();
+
+  // ─── SPINE (visible through body) ───
+  sideCtx.save();
+  const spineBaseX = hipX - torsoW * 0.25;
+  // Draw vertebral bodies along spine curve
+  SPINE_CURVE.forEach((sp, i) => {
+    const sx = spineBaseX + sp.xOff * figH;
+    const sy = headY + sp.y * figH;
+    const isInjury = sp.level === state.injuryLevel;
+
+    // Vertebral body dot
+    sideCtx.fillStyle = isInjury ? '#ef4444' : 'rgba(255,255,255,0.3)';
+    sideCtx.beginPath(); sideCtx.arc(sx, sy, isInjury ? 3.5 : 2, 0, 2*Math.PI); sideCtx.fill();
+
+    // Connect to next
+    if (i < SPINE_CURVE.length - 1) {
+      const nsp = SPINE_CURVE[i+1];
+      sideCtx.strokeStyle = 'rgba(255,255,255,0.15)'; sideCtx.lineWidth = 1;
+      sideCtx.beginPath(); sideCtx.moveTo(sx,sy);
+      sideCtx.lineTo(spineBaseX + nsp.xOff*figH, headY + nsp.y*figH); sideCtx.stroke();
+    }
+
+    // Level label (only for a few key ones)
+    if (['C1','C4','C7','T1','T6','T12','L2','L5','S1'].includes(sp.level) || isInjury) {
+      sideCtx.font = '8px "Courier New",monospace';
+      sideCtx.fillStyle = isInjury ? '#ef4444' : 'rgba(255,255,255,0.3)';
+      sideCtx.fillText(sp.level, sx - 22, sy + 3);
+    }
+  });
+
+  // ─── SPINECAPS ON BACK ───
+  state.caps.forEach((cap, ci) => {
+    // Find spine positions for this cap's levels
+    const capSpinePoints = [];
+    cap.levels.forEach(lv => {
+      // Find closest spine curve point
+      const sp = SPINE_CURVE.find(s => s.level === lv);
+      if (sp) capSpinePoints.push({ x: spineBaseX + sp.xOff*figH, y: headY + sp.y*figH });
+    });
+    if (capSpinePoints.length === 0) {
+      // Interpolate position from level index
+      const lvIdx = ALL_LEVELS.indexOf(cap.levels[0]);
+      const frac = lvIdx / (ALL_LEVELS.length - 1);
+      const sy = headY + (0.1 + frac * 0.43) * figH;
+      capSpinePoints.push({ x: spineBaseX, y: sy });
+    }
+
+    const minY = Math.min(...capSpinePoints.map(p=>p.y));
+    const maxY = Math.max(...capSpinePoints.map(p=>p.y));
+    const midX = capSpinePoints.reduce((s,p)=>s+p.x,0)/capSpinePoints.length;
+
+    const capW = 14, capH = Math.max(16, maxY - minY + 10);
+    const capX = midX + 6; // slightly behind spine
+    const capY = (minY + maxY) / 2 - capH/2;
+
+    const isActive = ci === state.activeCapIdx;
+    const isFiring = isActive && cap.firingPhases.some(fp =>
+      state.gaitPhase >= fp.start && state.gaitPhase < fp.end);
+
+    // Cap body
+    sideCtx.fillStyle = isFiring ? cap.color : cap.color + '60';
+    sideCtx.strokeStyle = isFiring ? cap.color : 'rgba(255,255,255,0.2)';
+    sideCtx.lineWidth = isFiring ? 2 : 1;
+
+    // Rounded rect
+    const cr = 3;
+    sideCtx.beginPath();
+    sideCtx.moveTo(capX+cr, capY);
+    sideCtx.lineTo(capX+capW-cr, capY);
+    sideCtx.quadraticCurveTo(capX+capW, capY, capX+capW, capY+cr);
+    sideCtx.lineTo(capX+capW, capY+capH-cr);
+    sideCtx.quadraticCurveTo(capX+capW, capY+capH, capX+capW-cr, capY+capH);
+    sideCtx.lineTo(capX+cr, capY+capH);
+    sideCtx.quadraticCurveTo(capX, capY+capH, capX, capY+capH-cr);
+    sideCtx.lineTo(capX, capY+cr);
+    sideCtx.quadraticCurveTo(capX, capY, capX+cr, capY);
+    sideCtx.closePath();
+    sideCtx.fill(); sideCtx.stroke();
+
+    // Firing glow
+    if (isFiring) {
+      sideCtx.shadowColor = cap.color; sideCtx.shadowBlur = 12;
+      sideCtx.fill();
+      sideCtx.shadowBlur = 0;
+
+      // Beam lines from cap to spine
+      sideCtx.strokeStyle = cap.color + '40'; sideCtx.lineWidth = 1;
+      capSpinePoints.forEach(p => {
+        sideCtx.beginPath(); sideCtx.moveTo(capX, p.y); sideCtx.lineTo(p.x, p.y); sideCtx.stroke();
+      });
+    }
+
+    // LED indicator
+    sideCtx.fillStyle = isFiring ? '#4ade80' : 'rgba(100,100,100,0.5)';
+    sideCtx.beginPath(); sideCtx.arc(capX+capW-4, capY+4, 2, 0, 2*Math.PI); sideCtx.fill();
+
+    // Haptic mount dots
+    sideCtx.fillStyle = 'rgba(255,255,255,0.3)';
+    [capY+5, capY+capH-5].forEach(dy => {
+      sideCtx.beginPath(); sideCtx.arc(capX+3, dy, 1.5, 0, 2*Math.PI); sideCtx.fill();
+    });
+
+    // Cap label
+    sideCtx.font = '8px -apple-system,sans-serif';
+    sideCtx.fillStyle = isFiring ? '#fff' : 'rgba(255,255,255,0.4)';
+    sideCtx.fillText(cap.label, capX + capW + 4, capY + capH/2 + 3);
+  });
+
+  sideCtx.restore();
+
+  // Near leg (in front of body)
+  drawLimb(hipX, hipY+hipBob, rLeg.knee.x, rLeg.knee.y, legW,
+    [muscleAct.quadriceps, muscleAct.hamstrings], '#ef4444');
+  drawLimb(rLeg.knee.x, rLeg.knee.y, rLeg.ankle.x, rLeg.ankle.y, legW*0.85,
+    [muscleAct.gastrocnemius, muscleAct.tibialis_anterior], '#f59e0b');
+  // Near foot
+  sideCtx.strokeStyle = 'rgba(180,140,110,0.7)'; sideCtx.lineWidth = legW*0.5; sideCtx.lineCap = 'round';
+  sideCtx.beginPath(); sideCtx.moveTo(rLeg.heel.x,rLeg.heel.y);
+  sideCtx.lineTo(rLeg.ankle.x,rLeg.ankle.y); sideCtx.lineTo(rLeg.toe.x,rLeg.toe.y); sideCtx.stroke();
+
+  // Near arm
+  const rElbowX = hipX + Math.sin(rArmAng*Math.PI/180)*BODY.upperArmL*figH*0.7;
+  const rElbowY = shoulderY + BODY.upperArmL*figH*0.85;
+  const rWristX = rElbowX + Math.sin(rArmAng*0.5*Math.PI/180)*BODY.forearmL*figH*0.7;
+  const rWristY = rElbowY + BODY.forearmL*figH*0.85;
+  drawLimb(hipX-2, shoulderY, rElbowX, rElbowY, armW, [], '#888');
+  drawLimb(rElbowX, rElbowY, rWristX, rWristY, armW*0.8, [], '#888');
+
+  // Phase info
+  sideCtx.font = 'bold 11px -apple-system,sans-serif';
+  sideCtx.fillStyle = 'rgba(56,189,248,0.8)';
+  sideCtx.fillText(getGaitEvent(phase), 8, H-8);
+
+  // Muscle activation legend (right side)
+  const actMuscles = Object.entries(muscleAct)
+    .filter(([,v]) => v > 0.15)
+    .sort((a,b) => b[1]-a[1])
+    .slice(0, 5);
+  sideCtx.font = '9px "Courier New",monospace';
+  actMuscles.forEach(([name, val], i) => {
+    const barW = val * 40;
+    const y = 14 + i * 14;
+    sideCtx.fillStyle = `rgba(239,68,68,${val*0.8})`;
+    sideCtx.fillRect(W-50-barW, y, barW, 8);
+    sideCtx.fillStyle = 'rgba(255,255,255,0.5)';
+    sideCtx.fillText(name.replace(/_/g,' ').slice(0,12), W-48, y+8);
+  });
+}
+
+// ─── 13. TIMELINE RENDERER ──────────────────────────────────────
+const tlCanvas = document.getElementById('timelineCanvas');
+const tlCtx = tlCanvas.getContext('2d');
+
+function renderTimeline() {
+  const W = tlCanvas.width, H = tlCanvas.height;
+  tlCtx.clearRect(0,0,W,H);
+
+  // Background
+  tlCtx.fillStyle = '#0f1520';
+  tlCtx.fillRect(0,0,W,H);
+
+  const pad = 40, trackW = W - pad*2;
+  const phase = state.gaitPhase;
+
+  // Gait phase labels
+  tlCtx.font = '8px "Courier New",monospace';
+  tlCtx.fillStyle = 'rgba(255,255,255,0.3)';
+  ['0%','25%','50%','75%','100%'].forEach((lbl,i) => {
+    const x = pad + (i/4)*trackW;
+    tlCtx.fillText(lbl, x-6, H-2);
+  });
+
+  // Phase markers
+  const events = [{p:0,l:'HS'},{p:0.12,l:'LR'},{p:0.31,l:'MS'},{p:0.5,l:'TS'},{p:0.62,l:'PS'},{p:0.75,l:'ISw'},{p:1,l:'HS'}];
+  events.forEach(e => {
+    const x = pad + e.p * trackW;
+    tlCtx.strokeStyle = 'rgba(255,255,255,0.1)'; tlCtx.lineWidth = 0.5;
+    tlCtx.beginPath(); tlCtx.moveTo(x,4); tlCtx.lineTo(x,H-12); tlCtx.stroke();
+    tlCtx.fillStyle = 'rgba(255,255,255,0.25)';
+    tlCtx.fillText(e.l, x-4, 10);
+  });
+
+  // Stance/swing background
+  tlCtx.fillStyle = 'rgba(56,189,248,0.05)';
+  tlCtx.fillRect(pad, 14, trackW*0.6, H-28);
+  tlCtx.fillStyle = 'rgba(167,139,250,0.05)';
+  tlCtx.fillRect(pad+trackW*0.6, 14, trackW*0.4, H-28);
+
+  // SpineCap firing bands
+  const bandH = Math.max(4, (H-30) / Math.max(1, state.caps.length) - 2);
+  state.caps.forEach((cap, ci) => {
+    const y = 14 + ci * (bandH + 2);
+    cap.firingPhases.forEach(fp => {
+      const x1 = pad + fp.start * trackW;
+      const x2 = pad + fp.end * trackW;
+      const isFiring = phase >= fp.start && phase < fp.end;
+      tlCtx.fillStyle = isFiring ? cap.color : cap.color + '30';
+      tlCtx.fillRect(x1, y, x2-x1, bandH);
+    });
+    // Cap label
+    tlCtx.font = '7px -apple-system,sans-serif';
+    tlCtx.fillStyle = cap.color + '80';
+    tlCtx.fillText(cap.id, 4, y + bandH - 1);
+  });
+
+  // Current phase indicator
+  const phX = pad + phase * trackW;
+  tlCtx.strokeStyle = '#ffff00'; tlCtx.lineWidth = 2;
+  tlCtx.beginPath(); tlCtx.moveTo(phX, 4); tlCtx.lineTo(phX, H-12); tlCtx.stroke();
+  // Triangle marker
+  tlCtx.fillStyle = '#ffff00';
+  tlCtx.beginPath(); tlCtx.moveTo(phX-4,2); tlCtx.lineTo(phX+4,2); tlCtx.lineTo(phX,8); tlCtx.closePath(); tlCtx.fill();
+}
+
+// ─── 14. UI BUILDERS ────────────────────────────────────────────
+function buildLevelSelect() {
+  const selectors = [document.getElementById('levelSelect'), document.getElementById('levelSelectD')];
+  selectors.forEach(sel => {
+    if (!sel) return;
+    sel.innerHTML = '';
+    let lastReg = '';
+    const common = ['C1','C2','C3','C4','C5','C6','C7','T1','T4','T6','T10','T12','L1','L2','L4','L5','S1'];
+    common.forEach(name => {
+      const v = VERT_DATA[name];
+      if (v.region !== lastReg) {
+        const g = document.createElement('optgroup');
+        g.label = v.region[0].toUpperCase()+v.region.slice(1);
+        sel.appendChild(g);
+        lastReg = v.region;
+      }
+      const opt = document.createElement('option');
+      opt.value = name; opt.textContent = name + ' — ' + v.region;
+      if (name === state.injuryLevel) opt.selected = true;
+      sel.lastElementChild.appendChild(opt);
+    });
+    sel.addEventListener('change', () => setInjuryLevel(sel.value));
+  });
+}
+
+function buildCapCards() {
+  const row = document.getElementById('capRow');
+  row.innerHTML = '';
+  state.caps.forEach((cap, ci) => {
+    const card = document.createElement('div');
+    card.className = 'cap-card' + (ci === state.activeCapIdx ? ' active' : '');
+    card.style.borderLeftColor = cap.color;
+    card.style.borderLeftWidth = '3px';
+    const battery = state.capBatteries[ci] || 100;
+    const batColor = battery > 50 ? '#4ade80' : battery > 20 ? '#facc15' : '#f87171';
+    card.innerHTML = `
+      <div class="cap-name" style="color:${cap.color}">${cap.label}</div>
+      <div class="cap-levels">${cap.levels.join(' ')}</div>
+      <div class="cap-battery">
+        <div class="cap-battery-bar"><div class="cap-battery-fill" style="width:${battery}%;background:${batColor}"></div></div>
+        <span class="cap-battery-pct">${battery}%</span>
+      </div>`;
+    card.addEventListener('click', () => {
+      state.activeCapIdx = ci;
+      runSimForCap(ci);
+      _crossCacheDirty = true;
+      buildCapCards();
+      renderAll();
+    });
+    row.appendChild(card);
+  });
+}
+
+// Lightweight battery bar update (no DOM rebuild)
+function updateBatteryBars() {
+  const cards = document.querySelectorAll('.cap-card');
+  cards.forEach((card, ci) => {
+    const battery = state.capBatteries[ci] || 100;
+    const batColor = battery > 50 ? '#4ade80' : battery > 20 ? '#facc15' : '#f87171';
+    const fill = card.querySelector('.cap-battery-fill');
+    const pct = card.querySelector('.cap-battery-pct');
+    if (fill) { fill.style.width = Math.round(battery) + '%'; fill.style.background = batColor; }
+    if (pct) pct.textContent = Math.round(battery) + '%';
+  });
+}
+
+function buildChargerDock() {
+  const dock = document.getElementById('dockSlots');
+  const setSel = document.getElementById('setSel');
+  dock.innerHTML = ''; setSel.innerHTML = '';
+
+  // Dock slots for each cap
+  state.caps.forEach((cap, ci) => {
+    const slot = document.createElement('div');
+    slot.className = 'dock-slot';
+    slot.style.borderColor = cap.color + '60';
+    slot.title = cap.label;
+    dock.appendChild(slot);
+  });
+
+  // Set buttons
+  for (let i = 0; i < state.numSets; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'set-btn' + (i === state.currentSet ? ' active' : '');
+    btn.textContent = `Set ${i+1}`;
+    btn.addEventListener('click', () => {
+      state.currentSet = i;
+      // Reset batteries for this set
+      state.capBatteries = state.caps.map(() => Math.max(20, 100 - i*15 + Math.random()*10));
+      buildChargerDock();
+      buildCapCards();
+    });
+    setSel.appendChild(btn);
+  }
+}
+
+function buildLegend() {
+  const el = document.getElementById('legend');
+  el.innerHTML = '';
+  LEGEND_DATA.forEach(([name, color]) => {
+    const item = document.createElement('div');
+    item.className = 'legend-item';
+    item.innerHTML = `<div class="legend-sw" style="background:${color}"></div>${name}`;
+    el.appendChild(item);
+  });
+}
+
+// ─── 15. UPDATE RESULTS ─────────────────────────────────────────
+function updateResults() {
+  const v = VERT_DATA[state.injuryLevel];
+  document.getElementById('levelTitle').textContent = state.injuryLevel + ' — ' + v.region[0].toUpperCase()+v.region.slice(1) + ' SCI';
+  document.getElementById('rRegion').textContent = v.region;
+  document.getElementById('rCordSize').textContent = v.cord_ap.toFixed(1)+'×'+v.cord_lr.toFixed(1)+' mm';
+  document.getElementById('rDepth').textContent = v.depth.toFixed(1)+' mm';
+  document.getElementById('rCapCount').textContent = state.caps.length + ' caps';
+
+  if (state.caps.length > 0) {
+    const cap = state.caps[state.activeCapIdx];
+    document.getElementById('rActiveCap').textContent = cap.label;
+    document.getElementById('rActiveCap').style.color = cap.color;
+    document.getElementById('rTargetLevel').textContent = state._simLevel || '—';
+  }
+
+  if (state._focal) {
+    const f = state._focal;
+    const fEl = document.getElementById('rFWHM');
+    fEl.textContent = f.fwhm.toFixed(2)+' mm';
+    fEl.className = 'val ' + (f.fwhm<3?'good':f.fwhm<6?'warn':'bad');
+    const cEl = document.getElementById('rInCord');
+    cEl.textContent = f.inCord ? 'YES' : 'NO';
+    cEl.className = 'val ' + (f.inCord?'good':'warn');
+    document.getElementById('rMotor').textContent = f.inMotor ? 'TARGETED' : '—';
+    document.getElementById('rMotor').className = 'val ' + (f.inMotor?'good':'');
+    document.getElementById('rSensory').textContent = f.inSensory ? 'Active' : '—';
+    document.getElementById('rSensory').className = 'val ' + (f.inSensory?'warn':'');
+  }
+
+  // Gait info
+  document.getElementById('rPhase').textContent = Math.round(state.gaitPhase*100)+'%';
+  document.getElementById('rGaitEvent').textContent = getGaitEvent(state.gaitPhase);
+  const activeMuscles = Object.entries(MUSCLE_GAIT)
+    .filter(([,fn]) => fn(state.gaitPhase) > 0.3)
+    .map(([m]) => m.replace(/_/g,' '))
+    .slice(0,3);
+  document.getElementById('rMuscles').textContent = activeMuscles.join(', ') || '—';
+  document.getElementById('rPeriod').textContent = state.playing ?
+    (1/state.gaitSpeed).toFixed(1)+'s/cycle' : 'Paused';
+}
+
+// ─── 16. RESIZE CANVASES ────────────────────────────────────────
+function resizeCanvases() {
+  // Cross-section canvas (square, as large as container allows)
+  const crossArea = document.getElementById('crossArea');
+  const cs = Math.min(crossArea.clientWidth, crossArea.clientHeight) - 4;
+  crossCanvas.width = cs; crossCanvas.height = cs;
+  crossCanvas.style.width = cs+'px'; crossCanvas.style.height = cs+'px';
+
+  // Side view canvas
+  const sideArea = document.getElementById('sideArea');
+  sideCanvas.width = sideArea.clientWidth;
+  sideCanvas.height = sideArea.clientHeight;
+  sideCanvas.style.width = sideArea.clientWidth+'px';
+  sideCanvas.style.height = sideArea.clientHeight+'px';
+
+  // Timeline
+  const tlStrip = document.querySelector('.timeline-strip');
+  tlCanvas.width = tlStrip.clientWidth;
+  tlCanvas.height = tlStrip.clientHeight;
+}
+
+// ─── 17. RENDER ALL ─────────────────────────────────────────────
+// Cross-section cache — only rebuild when sim changes
+let _crossCacheCanvas = null;
+let _crossCacheDirty = true;
+
+function renderCrossCached() {
+  if (!state.tissueMap) return;
+  if (!_crossCacheCanvas) {
+    _crossCacheCanvas = document.createElement('canvas');
+  }
+  const W = crossCanvas.width, H = crossCanvas.height;
+  if (_crossCacheCanvas.width !== W || _crossCacheCanvas.height !== H) {
+    _crossCacheCanvas.width = W;
+    _crossCacheCanvas.height = H;
+    _crossCacheDirty = true;
+  }
+  if (_crossCacheDirty) {
+    renderCrossSection();
+    // Copy the fully rendered cross-section to cache
+    const cacheCtx = _crossCacheCanvas.getContext('2d');
+    cacheCtx.clearRect(0, 0, W, H);
+    cacheCtx.drawImage(crossCanvas, 0, 0);
+    _crossCacheDirty = false;
+  } else {
+    // Blit from cache — much faster than full re-render
+    crossCtx.clearRect(0, 0, W, H);
+    crossCtx.drawImage(_crossCacheCanvas, 0, 0);
+  }
+}
+
+// ─── 17b. ZOOM VIEW RENDERER ────────────────────────────────────
+function renderZoomView() {
+  if (!state.tissueMap || !state._arrays) { renderCrossCached(); return; }
+  const {N, domain, res, tid, speed: speedMap, alpha: alphaMap} = state.tissueMap;
+  const v = VERT_DATA[state._simLevel || state.injuryLevel];
+  if (!v || v.cord_ap <= 0) { renderCrossCached(); return; }
+
+  const W = crossCanvas.width, H = crossCanvas.height;
+  crossCtx.clearRect(0, 0, W, H);
+
+  // Zoom region: centered on cord, padded
+  const zoomR = Math.max(v.cord_lr, v.cord_ap) * 1.4;
+  const half = domain / 2;
+
+  // Grid bounds for zoom region
+  const ziMin = Math.max(0, Math.floor((-zoomR + half) / res));
+  const ziMax = Math.min(N - 1, Math.ceil((zoomR + half) / res));
+  const zjMin = Math.max(0, Math.floor((-zoomR + half) / res));
+  const zjMax = Math.min(N - 1, Math.ceil((zoomR + half) / res));
+  const zW = ziMax - ziMin + 1;
+  const zH = zjMax - zjMin + 1;
+
+  // Precompute time-varying wave field at grid resolution (zoom region only)
+  const acInst = new Float32Array(zW * zH);
+  const elInst = new Float32Array(zW * zH);
+  const acEnv  = new Float32Array(zW * zH);  // static amplitude envelope
+  const elEnv  = new Float32Array(zW * zH);
+  const visOmegaA = 2 * Math.PI * 6 * state.waveSpeed;
+  const visOmegaE = 2 * Math.PI * 7 * state.waveSpeed;
+  const wt = state.waveTime;
+  const elFreqHz = state.acFreq + state.beatFreq;
+  let acMax = 0.001, elMax = 0.001;
+  let acEnvMax = 0.001, elEnvMax = 0.001;
+
+  for (let lj = 0; lj < zH; lj++) {
+    const j = zjMin + lj;
+    const y = -half + j * res;
+    for (let li = 0; li < zW; li++) {
+      const i = ziMin + li;
+      const x = -half + i * res;
+      const gIdx = j * N + i;
+      const cLocal = speedMap[gIdx];
+      const aLocal = alphaMap[gIdx];
+      const lIdx = lj * zW + li;
+
+      let aR = 0, aEnv = 0;
+      for (const el of state._arrays.acoustic) {
+        const dx = x - el.x, dy = y - el.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) + 0.001;
+        const k = 2 * Math.PI * state.acFreq / cLocal;
+        const alphaNpm = aLocal * (state.acFreq / 1e6) * 100 * 0.1151;
+        const amp = el.amp * Math.exp(-alphaNpm * dist * 0.001) / (dist + 0.5);
+        aR += amp * Math.cos(k * dist - visOmegaA * wt + el.phase);
+        aEnv += amp;  // distance-based amplitude (always positive)
+      }
+      acInst[lIdx] = aR;
+      acEnv[lIdx] = aEnv;
+      if (Math.abs(aR) > acMax) acMax = Math.abs(aR);
+      if (aEnv > acEnvMax) acEnvMax = aEnv;
+
+      let eR = 0, eEnv = 0;
+      for (const el of state._arrays.electric) {
+        const dx = x - el.x, dy = y - el.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) + 0.001;
+        const k = 2 * Math.PI * elFreqHz / cLocal;
+        const alphaNpm = aLocal * (elFreqHz / 1e6) * 100 * 0.1151;
+        const amp = el.amp * Math.exp(-alphaNpm * dist * 0.001) / (dist + 0.5);
+        eR += amp * Math.cos(k * dist - visOmegaE * wt + el.phase);
+        eEnv += amp;
+      }
+      elInst[lIdx] = eR;
+      elEnv[lIdx] = eEnv;
+      if (Math.abs(eR) > elMax) elMax = Math.abs(eR);
+      if (eEnv > elEnvMax) elEnvMax = eEnv;
+    }
+  }
+
+  // Render tissue + wave overlay in single ImageData pass
+  const imgData = crossCtx.createImageData(W, H);
+  const d = imgData.data;
+  const oa = Math.max(state.overlayAlpha, 0.85); // zoom needs strong overlay
+
+  for (let py = 0; py < H; py++) {
+    for (let px = 0; px < W; px++) {
+      const li = Math.floor((px / W) * zW);
+      const lj = Math.floor((py / H) * zH);
+      const zi = ziMin + li;
+      const zj = zjMin + lj;
+      const pIdx = (py * W + px) * 4;
+
+      if (zi < 0 || zi >= N || zj < 0 || zj >= N) {
+        d[pIdx] = 8; d[pIdx + 1] = 12; d[pIdx + 2] = 20; d[pIdx + 3] = 255;
+        continue;
+      }
+
+      const idx = zj * N + zi;
+      const tKey = TISSUE_KEYS[tid[idx]] || 'muscle';
+      const t = TISSUE[tKey];
+      let r = t.rgb[0] * 0.18, g = t.rgb[1] * 0.18, b = t.rgb[2] * 0.18;
+
+      // Wave overlay: two layers
+      // 1) Static envelope glow — always visible, shows where field is strong
+      // 2) Dynamic ripple — time-varying constructive/destructive interference
+      const lIdx = lj * zW + li;
+      const aN = acInst[lIdx] / acMax;   // -1..1
+      const eN = elInst[lIdx] / elMax;   // -1..1
+      const aEnvN = acEnv[lIdx] / acEnvMax;  // 0..1 static strength
+      const eEnvN = elEnv[lIdx] / elEnvMax;  // 0..1 static strength
+      const envStrength = Math.max(aEnvN, eEnvN);  // combined field intensity
+
+      // Layer 1: Static envelope — warm base glow where field is strong
+      const envAlpha = envStrength * envStrength * 0.45; // quadratic falloff
+      r = r * (1 - envAlpha) + (30 + 80 * aEnvN) * envAlpha;
+      g = g * (1 - envAlpha) + (40 + 60 * eEnvN) * envAlpha;
+      b = b * (1 - envAlpha) + (60 + 120 * aEnvN) * envAlpha;
+
+      // Layer 2: Dynamic ripple overlay
+      const beat = aN * eN;              // constructive>0, destructive<0
+      const acAbs = Math.abs(aN);
+      const elAbs = Math.abs(eN);
+      const beatAbs = Math.abs(beat);
+
+      // Acoustic = cyan wavefronts, Electric = amber wavefronts
+      // Constructive interference = bright cyan-white, destructive = magenta
+      let fr, fg, fb;
+      if (beat > 0.01) {
+        // Constructive: vivid cyan → hot white
+        fr = 80 + 175 * beatAbs;
+        fg = 230 + 25 * beatAbs;
+        fb = 255;
+      } else if (beat < -0.01) {
+        // Destructive: deep purple/magenta
+        fr = 120 * beatAbs;
+        fg = 20 * beatAbs;
+        fb = 180 * beatAbs;
+      } else {
+        // Weak: show individual wave channels
+        fr = elAbs * 255;   // amber
+        fg = acAbs * 180 + elAbs * 100;
+        fb = acAbs * 255;   // cyan
+      }
+
+      const intensity = Math.max(acAbs, elAbs) * 0.95;
+      const a = intensity * oa;
+      r = r * (1 - a) + fr * a;
+      g = g * (1 - a) + fg * a;
+      b = b * (1 - a) + fb * a;
+
+      d[pIdx] = Math.min(255, r);
+      d[pIdx + 1] = Math.min(255, g);
+      d[pIdx + 2] = Math.min(255, b);
+      d[pIdx + 3] = 255;
+    }
+  }
+  crossCtx.putImageData(imgData, 0, 0);
+
+  // ── Overlay: cord boundary, motor neurons, labels ──
+  function zm2px(mx, my) {
+    return [
+      (mx + zoomR) / (2 * zoomR) * W,
+      (my + zoomR) / (2 * zoomR) * H
+    ];
+  }
+
+  // Cord boundary (dashed ellipse)
+  crossCtx.strokeStyle = 'rgba(255,255,255,0.6)';
+  crossCtx.lineWidth = 2;
+  crossCtx.setLineDash([4, 3]);
+  crossCtx.beginPath();
+  for (let a = 0; a <= 2 * Math.PI; a += 0.04) {
+    const [px2, py2] = zm2px((v.cord_lr / 2) * Math.cos(a), (v.cord_ap / 2) * Math.sin(a));
+    a === 0 ? crossCtx.moveTo(px2, py2) : crossCtx.lineTo(px2, py2);
+  }
+  crossCtx.closePath();
+  crossCtx.stroke();
+  crossCtx.setLineDash([]);
+
+  // CSF boundary
+  if (v.csf_r > 0) {
+    crossCtx.strokeStyle = 'rgba(56,189,248,0.35)';
+    crossCtx.lineWidth = 1;
+    crossCtx.beginPath();
+    crossCtx.arc(...zm2px(0, 0), (v.csf_r / (2 * zoomR)) * W, 0, 2 * Math.PI);
+    crossCtx.stroke();
+  }
+
+  // Gray matter butterfly outline
+  const cAP = v.cord_ap / 2, cLR = v.cord_lr / 2;
+  const gW = cLR * 0.55, gH = cAP * 0.7;
+  crossCtx.fillStyle = 'rgba(167,139,250,0.08)';
+  crossCtx.beginPath();
+  for (let a = 0; a <= 2 * Math.PI; a += 0.05) {
+    const bx = gW * Math.cos(a) * (0.8 + 0.3 * Math.abs(Math.sin(2 * a)));
+    const by = gH * Math.sin(a);
+    const [px2, py2] = zm2px(bx, by);
+    a === 0 ? crossCtx.moveTo(px2, py2) : crossCtx.lineTo(px2, py2);
+  }
+  crossCtx.closePath();
+  crossCtx.fill();
+
+  // Motor neurons (larger in zoom)
+  if (state.showNeurons) {
+    const capFiring = state.caps[state.activeCapIdx];
+    const capIsActive = capFiring && capFiring.firingPhases.some(fp =>
+      state.gaitPhase >= fp.start && state.gaitPhase < fp.end);
+    const hasFocal = state._focal && state._focal.inMotor;
+
+    // Beat pulse intensity for neuron glow
+    const beatPhase = Math.cos(2 * Math.PI * 1 * state.waveSpeed * wt);
+    const beatGlow = (beatPhase + 1) / 2; // 0..1 pulsing
+
+    for (const s of [-1, 1]) {
+      const cx = s * gW * 0.35, cy = gH * 0.3;
+      const ahW = gW * 0.85 * 0.6, ahH = gH * 0.45;
+      for (let k = 0; k < 6; k++) {
+        const ang = (k / 6) * 2 * Math.PI + s * 0.3;
+        const seed = (k * 7 + (s > 0 ? 13 : 37)) % 100;
+        const mr = 0.4 + (seed / 100) * 0.35;
+        const mx = cx + Math.cos(ang) * ahW * mr * 0.7;
+        const my = cy + Math.sin(ang) * ahH * mr * 0.7;
+        if (mx * mx / (cLR ** 2) + my * my / (cAP ** 2) >= 0.85) continue;
+
+        const [npx, npy] = zm2px(mx, my);
+        const stimulated = capIsActive && hasFocal;
+
+        if (stimulated) {
+          // Pulsing glow ring
+          const glowR = 10 + 6 * beatGlow;
+          const grad = crossCtx.createRadialGradient(npx, npy, 0, npx, npy, glowR);
+          grad.addColorStop(0, `rgba(74,222,128,${0.5 * beatGlow})`);
+          grad.addColorStop(0.5, `rgba(74,222,128,${0.2 * beatGlow})`);
+          grad.addColorStop(1, 'rgba(74,222,128,0)');
+          crossCtx.fillStyle = grad;
+          crossCtx.beginPath();
+          crossCtx.arc(npx, npy, glowR, 0, 2 * Math.PI);
+          crossCtx.fill();
+        }
+
+        // Neuron body
+        const nR = stimulated ? 5 + 2 * beatGlow : 3.5;
+        crossCtx.fillStyle = stimulated
+          ? `rgba(74,222,128,${0.6 + 0.4 * beatGlow})`
+          : 'rgba(74,222,128,0.35)';
+        crossCtx.beginPath();
+        crossCtx.arc(npx, npy, nR, 0, 2 * Math.PI);
+        crossCtx.fill();
+
+        // Dendrite lines (visible in zoom)
+        if (stimulated) {
+          crossCtx.strokeStyle = `rgba(74,222,128,${0.15 + 0.25 * beatGlow})`;
+          crossCtx.lineWidth = 0.8;
+          for (let d2 = 0; d2 < 4; d2++) {
+            const da = ang + d2 * Math.PI / 2 + 0.4;
+            const dl = 4 + 3 * beatGlow;
+            crossCtx.beginPath();
+            crossCtx.moveTo(npx, npy);
+            crossCtx.lineTo(npx + Math.cos(da) * dl, npy + Math.sin(da) * dl);
+            crossCtx.stroke();
+          }
+        }
+      }
+    }
+
+    // Dorsal root afferents
+    const rootColor = capIsActive && hasFocal ? 'rgba(250,204,21,0.6)' : 'rgba(250,204,21,0.15)';
+    crossCtx.strokeStyle = rootColor;
+    crossCtx.lineWidth = 1.5;
+    for (const s of [-1, 1]) {
+      const [sx, sy] = zm2px(s * (cLR * 0.7), -cAP * 0.3);
+      const [ex, ey] = zm2px(s * (v.csf_r * 0.8), -cAP * 0.55);
+      crossCtx.beginPath();
+      crossCtx.moveTo(sx, sy);
+      crossCtx.lineTo(ex, ey);
+      crossCtx.stroke();
+      crossCtx.fillStyle = rootColor;
+      crossCtx.beginPath();
+      crossCtx.arc(sx, sy, 2.5, 0, 2 * Math.PI);
+      crossCtx.fill();
+    }
+  }
+
+  // Focal marker
+  if (state._focal) {
+    const [fx, fy] = zm2px(state._focal.peakX, state._focal.peakY);
+    crossCtx.strokeStyle = 'rgba(255,255,0,0.6)';
+    crossCtx.lineWidth = 1.5;
+    crossCtx.beginPath(); crossCtx.moveTo(fx - 6, fy); crossCtx.lineTo(fx + 6, fy); crossCtx.stroke();
+    crossCtx.beginPath(); crossCtx.moveTo(fx, fy - 6); crossCtx.lineTo(fx, fy + 6); crossCtx.stroke();
+    const fwhmPx = state._focal.fwhm / (2 * zoomR) * W;
+    crossCtx.strokeStyle = 'rgba(255,255,0,0.2)';
+    crossCtx.setLineDash([2, 2]);
+    crossCtx.beginPath();
+    crossCtx.arc(fx, fy, fwhmPx / 2, 0, 2 * Math.PI);
+    crossCtx.stroke();
+    crossCtx.setLineDash([]);
+  }
+
+  // Labels
+  crossCtx.font = 'bold 11px -apple-system,sans-serif';
+  crossCtx.fillStyle = 'rgba(56,189,248,0.8)';
+  crossCtx.fillText('ZOOM — ' + (state._simLevel || state.injuryLevel) + ' spinal cord', 8, H - 10);
+  crossCtx.font = '10px -apple-system,sans-serif';
+  crossCtx.fillStyle = 'rgba(255,255,255,0.4)';
+  crossCtx.fillText('← Posterior', 8, H - 26);
+  crossCtx.fillText('Anterior →', W - 72, 16);
+
+  // Beat frequency indicator
+  const beatHz = (visOmegaE - visOmegaA) / (2 * Math.PI);
+  crossCtx.font = '9px "Courier New",monospace';
+  crossCtx.fillStyle = 'rgba(74,222,128,0.7)';
+  crossCtx.fillText(`beat: ${beatHz.toFixed(2)} Hz (vis)`, 8, 16);
+  crossCtx.fillStyle = 'rgba(56,189,248,0.5)';
+  crossCtx.fillText(`wave speed: ${state.waveSpeed.toFixed(2)}×`, 8, 28);
+
+  // Scale bar
+  const scaleL = 5; // 5mm
+  const scalePx = scaleL / (2 * zoomR) * W;
+  crossCtx.strokeStyle = 'rgba(255,255,255,0.5)';
+  crossCtx.lineWidth = 2;
+  crossCtx.beginPath();
+  crossCtx.moveTo(W - 14 - scalePx, H - 14);
+  crossCtx.lineTo(W - 14, H - 14);
+  crossCtx.stroke();
+  crossCtx.font = '9px -apple-system,sans-serif';
+  crossCtx.fillStyle = 'rgba(255,255,255,0.5)';
+  crossCtx.fillText('5mm', W - 14 - scalePx / 2 - 8, H - 18);
+
+  // Wave legend (bottom-left area)
+  const lx = 8, ly = H - 50;
+  crossCtx.globalAlpha = 0.7;
+  crossCtx.fillStyle = '#38bdf8';
+  crossCtx.fillRect(lx, ly, 8, 8);
+  crossCtx.fillStyle = 'rgba(255,255,255,0.5)';
+  crossCtx.font = '8px -apple-system,sans-serif';
+  crossCtx.fillText('acoustic', lx + 12, ly + 7);
+  crossCtx.fillStyle = '#fb923c';
+  crossCtx.fillRect(lx, ly + 12, 8, 8);
+  crossCtx.fillStyle = 'rgba(255,255,255,0.5)';
+  crossCtx.fillText('electric', lx + 12, ly + 19);
+  crossCtx.fillStyle = '#e0f0ff';
+  crossCtx.fillRect(lx, ly + 24, 8, 8);
+  crossCtx.fillStyle = 'rgba(255,255,255,0.5)';
+  crossCtx.fillText('constructive', lx + 12, ly + 31);
+  crossCtx.globalAlpha = 1;
+}
+
+function renderAll() {
+  if (state.zoomMode) {
+    renderZoomView();
+  } else {
+    renderCrossCached();
+  }
+  renderSideView();
+  renderTimeline();
+  updateResults();
+}
+
+// ─── 18. ANIMATION LOOP ─────────────────────────────────────────
+let lastTime = 0;
+let _needsSimUpdate = false;
+
+function animate(timestamp) {
+  if (!lastTime) lastTime = timestamp;
+  const dt = (timestamp - lastTime) / 1000;
+  lastTime = timestamp;
+
+  // Always advance wave time when zoomed (even when paused — wave animation is independent)
+  if (state.zoomMode) {
+    state.waveTime += dt;
+  }
+
+  if (state.playing) {
+    state.gaitPhase += dt * state.gaitSpeed * 0.5;
+    if (state.gaitPhase >= 1) state.gaitPhase -= 1;
+
+    // Update gait phase slider
+    const phaseSlider = document.getElementById('gaitPhase');
+    if (phaseSlider) phaseSlider.value = Math.round(state.gaitPhase * 100);
+    const phaseVal = document.getElementById('gaitPhaseVal');
+    if (phaseVal) phaseVal.textContent = Math.round(state.gaitPhase * 100) + '%';
+
+    // Check if active cap changed
+    const newActive = getActiveCapIdx(state.gaitPhase);
+    if (newActive !== state.activeCapIdx) {
+      state.activeCapIdx = newActive;
+      _needsSimUpdate = true;
+      _crossCacheDirty = true;
+      buildCapCards();
+    }
+
+    // Drain battery — update DOM only every ~500ms
+    if (state.capBatteries[state.activeCapIdx] !== undefined) {
+      state.capBatteries[state.activeCapIdx] = Math.max(0, state.capBatteries[state.activeCapIdx] - dt * 0.05);
+    }
+    // Throttled battery bar update
+    if (!state._lastBatteryUpdate || timestamp - state._lastBatteryUpdate > 500) {
+      state._lastBatteryUpdate = timestamp;
+      updateBatteryBars();
+    }
+  }
+
+  if (_needsSimUpdate) {
+    runSimForCap(state.activeCapIdx);
+    _crossCacheDirty = true;
+    _needsSimUpdate = false;
+  }
+
+  renderAll();
+  requestAnimationFrame(animate);
+}
+
+// ─── 19. SET INJURY LEVEL ───────────────────────────────────────
+function setInjuryLevel(level) {
+  state.injuryLevel = level;
+  state.caps = getSpineCapPreset(level);
+  state.activeCapIdx = 0;
+  state.capBatteries = state.caps.map(() => 85 + Math.random()*15);
+
+  // Sync selectors
+  [document.getElementById('levelSelect'), document.getElementById('levelSelectD')].forEach(s => {
+    if (s) s.value = level;
+  });
+
+  buildCapCards();
+  buildChargerDock();
+  runSimForCap(0);
+  renderAll();
+}
+
+// ─── 20. CONTROLS ───────────────────────────────────────────────
+function bindControls() {
+  // Play/pause
+  function togglePlay() {
+    state.playing = !state.playing;
+    [document.getElementById('playBtn'), document.getElementById('playBtnD')].forEach(b => {
+      if (b) b.textContent = state.playing ? '⏸ Pause' : '▶ Play';
+    });
+  }
+  document.getElementById('playBtn')?.addEventListener('click', togglePlay);
+  document.getElementById('playBtnD')?.addEventListener('click', togglePlay);
+
+  // Step button
+  document.getElementById('stepBtn')?.addEventListener('click', () => {
+    state.gaitPhase = (state.gaitPhase + 0.02) % 1;
+    const newActive = getActiveCapIdx(state.gaitPhase);
+    if (newActive !== state.activeCapIdx) {
+      state.activeCapIdx = newActive;
+      buildCapCards();
+    }
+    _needsSimUpdate = true;
+  });
+
+  // Speed
+  const syncSpeed = (val) => {
+    state.gaitSpeed = parseFloat(val);
+    document.getElementById('gaitSpeedVal').textContent = parseFloat(val).toFixed(1)+'×';
+    [document.getElementById('gaitSpeed'), document.getElementById('gaitSpeedM')].forEach(s => {
+      if (s) s.value = val;
+    });
+  };
+  document.getElementById('gaitSpeed')?.addEventListener('input', e => syncSpeed(e.target.value));
+  document.getElementById('gaitSpeedM')?.addEventListener('input', e => syncSpeed(e.target.value));
+
+  // Phase slider
+  document.getElementById('gaitPhase')?.addEventListener('input', e => {
+    state.gaitPhase = parseInt(e.target.value) / 100;
+    document.getElementById('gaitPhaseVal').textContent = e.target.value+'%';
+    const newActive = getActiveCapIdx(state.gaitPhase);
+    if (newActive !== state.activeCapIdx) {
+      state.activeCapIdx = newActive;
+      buildCapCards();
+    }
+    _needsSimUpdate = true;
+  });
+
+  // Transducer params
+  [['nElements','nElementsVal',v=>{state.nElements=parseInt(v);return v;}],
+   ['acFreq','acFreqVal',v=>{state.acFreq=parseFloat(v)*1e6;return parseFloat(v).toFixed(2);}],
+   ['beatFreq','beatFreqVal',v=>{state.beatFreq=parseInt(v);return v;}],
+   ['overlayAlpha','overlayAlphaVal',v=>{state.overlayAlpha=parseFloat(v);return Math.round(parseFloat(v)*100)+'%';}]
+  ].forEach(([id,valId,fn]) => {
+    const el = document.getElementById(id), valEl = document.getElementById(valId);
+    if (!el || !valEl) return;
+    el.addEventListener('input', () => {
+      valEl.textContent = fn(el.value);
+      if (id === 'overlayAlpha') { _crossCacheDirty = true; return; }
+      _needsSimUpdate = true;
+    });
+  });
+
+  // View tabs
+  document.querySelectorAll('.view-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll(`.view-tab[data-view="${tab.dataset.view}"]`).forEach(t => t.classList.add('active'));
+      state.view = tab.dataset.view;
+      _crossCacheDirty = true;
+    });
+  });
+
+  // Checkboxes
+  ['showGrid','showLabels','showElements','showNeurons'].forEach(id => {
+    document.getElementById(id)?.addEventListener('change', e => { state[id] = e.target.checked; _crossCacheDirty = true; });
+  });
+
+  // Advanced toggle (mobile)
+  const advT = document.getElementById('advToggle'), advB = document.getElementById('advBody');
+  if (advT && advB) {
+    advT.addEventListener('click', () => { advT.classList.toggle('open'); advB.classList.toggle('open'); });
+  }
+
+  // Zoom toggle
+  const zoomBtn = document.getElementById('zoomBtn');
+  const waveCtrl = document.getElementById('waveCtrl');
+  const crossLabel = document.getElementById('crossLabel');
+  if (zoomBtn) {
+    zoomBtn.addEventListener('click', () => {
+      state.zoomMode = !state.zoomMode;
+      zoomBtn.classList.toggle('active', state.zoomMode);
+      if (waveCtrl) waveCtrl.classList.toggle('visible', state.zoomMode);
+      if (crossLabel) crossLabel.textContent = state.zoomMode ? 'Zoom — Spinal Cord' : 'Cross-Section';
+      state.waveTime = 0;
+      _crossCacheDirty = true;
+    });
+  }
+
+  // Wave speed slider
+  document.getElementById('waveSpeed')?.addEventListener('input', e => {
+    state.waveSpeed = parseFloat(e.target.value);
+    document.getElementById('waveSpeedVal').textContent = parseFloat(e.target.value).toFixed(2) + '×';
+  });
+
+  // Reset
+  document.getElementById('resetBtn')?.addEventListener('click', () => {
+    document.getElementById('nElements').value = 5;
+    document.getElementById('acFreq').value = 1.0;
+    document.getElementById('beatFreq').value = 200;
+    document.getElementById('overlayAlpha').value = 0.65;
+    state.nElements=5; state.acFreq=1e6; state.beatFreq=200; state.overlayAlpha=0.65;
+    document.getElementById('nElementsVal').textContent='5';
+    document.getElementById('acFreqVal').textContent='1.00';
+    document.getElementById('beatFreqVal').textContent='200';
+    document.getElementById('overlayAlphaVal').textContent='65%';
+    state.zoomMode = false; state.waveTime = 0; state.waveSpeed = 0.25;
+    document.getElementById('zoomBtn')?.classList.remove('active');
+    document.getElementById('waveCtrl')?.classList.remove('visible');
+    const cl = document.getElementById('crossLabel');
+    if (cl) cl.textContent = 'Cross-Section';
+    const ws = document.getElementById('waveSpeed');
+    if (ws) ws.value = 0.25;
+    const wsv = document.getElementById('waveSpeedVal');
+    if (wsv) wsv.textContent = '0.25×';
+    _needsSimUpdate = true;
+  });
+
+  // Resize
+  window.addEventListener('resize', () => {
+    resizeCanvases();
+    _needsSimUpdate = true;
+    _crossCacheDirty = true;
+  });
+
+  // Cross-section pointer tracking
+  crossCanvas.addEventListener('mousemove', e => {
+    if (!state.tissueMap) return;
+    const rect = crossCanvas.getBoundingClientRect();
+    const px = e.clientX-rect.left, py = e.clientY-rect.top;
+    const half = state.domain/2;
+    let mmXf, mmYf;
+    if (state.zoomMode) {
+      const v = VERT_DATA[state._simLevel || state.injuryLevel];
+      if (!v || v.cord_ap <= 0) return;
+      const zoomR = Math.max(v.cord_lr, v.cord_ap) * 1.4;
+      mmXf = -zoomR + (px/crossCanvas.width) * 2 * zoomR;
+      mmYf = -zoomR + (py/crossCanvas.height) * 2 * zoomR;
+    } else {
+      mmXf = px/crossCanvas.width*state.domain-half;
+      mmYf = py/crossCanvas.height*state.domain-half;
+    }
+    const mmX = mmXf.toFixed(1);
+    const mmY = mmYf.toFixed(1);
+    const si = Math.floor((mmXf+half)/state.res);
+    const sj = Math.floor((mmYf+half)/state.res);
+    const idx = Math.max(0,Math.min(state.N*state.N-1, sj*state.N+si));
+    const tName = (si>=0&&si<state.N&&sj>=0&&sj<state.N) ? (TISSUE_KEYS[state.tissueMap.tid[idx]]||'?') : 'outside';
+    document.getElementById('crossOverlay').innerHTML =
+      `<span style="color:var(--accent)">${mmX}, ${mmY} mm</span> · ${tName.replace(/_/g,' ')}`;
+  });
+}
+
+// ─── 21. INIT ────────────────────────────────────────────────────
+function init() {
+  resizeCanvases();
+  buildLevelSelect();
+  buildLegend();
+  setInjuryLevel(state.injuryLevel);
+  bindControls();
+  requestAnimationFrame(animate);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "type": "module",
+  "scripts": {
+    "papers": "node papers/md2pdf.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "marked": "^17.0.3",
+    "puppeteer": "^24.37.5",
+    "puppeteer-core": "^24.37.5"
+  }
+}

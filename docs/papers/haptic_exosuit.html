@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full-Body Haptic Exosuit: Micro-Stimulation Architecture for Mobility Restoration and Muscle Maintenance in Spinal Cord Injury</title>
+<meta name="description" content="Full-Body Haptic Exosuit: Micro-Stimulation Architecture for Mobility Restoration and Muscle Maintenance in Spinal Cord Injury — Open research by TimeLord. Released under the Time License v1.0.">
+<meta name="author" content="TimeLord">
+<meta property="og:title" content="Full-Body Haptic Exosuit: Micro-Stimulation Architecture for Mobility Restoration and Muscle Maintenance in Spinal Cord Injury">
+<meta property="og:description" content="Open research — non-exclusive, non-enclosable, forever.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Race to Walk Again">
+<meta property="og:url" content="https://timelordraps.github.io/race-to-walk-again/papers/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@TimeLordRaps">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://timelordraps.github.io/race-to-walk-again/papers/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ═══ LUX-NOIR v2 — TimeLord Paper Style ═══ */
+
+  :root {
+    --space-black:     #0a0a0f;
+    --void:            #111118;
+    --body-text:       #c8cdd6;
+    --text-dim:        #8891a0;
+    --silver:          #d8dde5;
+    --cosmic-purple:   #9b59f0;
+    --cosmic-deep:     #7b3ecf;
+    --slash-red:       #e63946;
+    --sharp-pink:      #ff2e97;
+    --neon-blue:       #00d4ff;
+    --neon-blue-dim:   #0099bb;
+    --white:           #eef0f4;
+
+    --font-body: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+  }
+
+  @page {
+    size: letter;
+    margin: 1in 0.85in;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--space-black);
+    color: var(--body-text);
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.05vw + 10px, 18px);
+    font-weight: 400;
+    line-height: 1.82;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ─── Container ─── */
+  .paper {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  /* ─── Title block ─── */
+  .title-block {
+    text-align: center;
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  h1.paper-title {
+    font-size: clamp(1.5rem, 2.5vw + 0.8rem, 2.2rem);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+    margin-bottom: 1em;
+    background: linear-gradient(135deg, var(--white) 20%, var(--cosmic-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .meta {
+    font-size: clamp(0.8rem, 0.9vw + 0.4rem, 0.95rem);
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .meta .author { color: var(--neon-blue); font-weight: 500; }
+  .meta .date   { color: var(--text-dim); }
+
+  .keywords {
+    margin-top: 1.2em;
+    font-size: clamp(0.7rem, 0.75vw + 0.3rem, 0.82rem);
+    color: var(--text-dim);
+    line-height: 2;
+  }
+  .keywords span {
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    color: var(--cosmic-purple);
+    white-space: nowrap;
+  }
+  .keywords span + span::before {
+    content: '\00b7';
+    margin: 0 0.5em;
+    color: var(--text-dim);
+  }
+
+  /* ─── Headings ─── */
+  h2 {
+    font-size: clamp(1.15rem, 1.5vw + 0.5rem, 1.5rem);
+    font-weight: 700;
+    color: var(--neon-blue);
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 0.8em;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: clamp(1rem, 1.2vw + 0.4rem, 1.25rem);
+    font-weight: 600;
+    color: var(--sharp-pink);
+    margin-top: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 0.6em;
+    line-height: 1.35;
+  }
+
+  h4 {
+    font-size: clamp(0.95rem, 1vw + 0.35rem, 1.1rem);
+    font-weight: 600;
+    color: var(--cosmic-purple);
+    margin-top: clamp(1.5rem, 3vw, 2.2rem);
+    margin-bottom: 0.5em;
+    line-height: 1.4;
+  }
+
+  /* ─── Body text ─── */
+  p {
+    margin-bottom: 1.15em;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  strong {
+    color: var(--silver);
+    font-weight: 600;
+  }
+
+  em {
+    color: var(--cosmic-purple);
+    font-style: italic;
+  }
+
+  /* ─── Links ─── */
+  a {
+    color: var(--neon-blue);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  a:hover, a:focus { color: var(--sharp-pink); }
+
+  /* ─── Lists ─── */
+  ul, ol {
+    margin: 0.8em 0 1.4em 1.6em;
+  }
+  li {
+    margin-bottom: 0.5em;
+    padding-left: 0.4em;
+  }
+  li::marker {
+    color: var(--cosmic-purple);
+  }
+  ol > li::marker {
+    color: var(--neon-blue);
+    font-weight: 600;
+  }
+
+  /* ─── Code / mono ─── */
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--neon-blue);
+    padding: 0.1em 0.25em;
+  }
+
+  pre {
+    margin: 1.4em 0;
+    padding: 1.2em 0 1.2em 1.4em;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    line-height: 1.6;
+    color: var(--body-text);
+    -webkit-overflow-scrolling: touch;
+  }
+  pre code {
+    padding: 0;
+    color: inherit;
+  }
+
+  /* ─── Tables ─── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.6em 0;
+    font-size: 0.9em;
+    overflow-x: auto;
+    display: block;
+  }
+  th {
+    color: var(--neon-blue);
+    font-weight: 600;
+    text-align: left;
+    padding: 0.7em 1em;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  td {
+    padding: 0.65em 1em;
+    color: var(--body-text);
+    vertical-align: top;
+  }
+
+  /* ─── Blockquotes ─── */
+  blockquote {
+    margin: 1.4em 0;
+    padding: 1em 0 1em 1.5em;
+    color: var(--text-dim);
+    font-style: italic;
+    font-weight: 300;
+  }
+  blockquote p { margin-bottom: 0.4em; }
+
+  /* ─── Horizontal rules ─── */
+  hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--cosmic-deep) 30%, var(--neon-blue-dim) 50%, var(--cosmic-deep) 70%, transparent 100%);
+    margin: clamp(2rem, 4vw, 3rem) 0;
+  }
+
+  /* ─── License footer ─── */
+  .license-footer {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+  .license-footer .license-name {
+    color: var(--slash-red);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+  }
+  .license-footer a {
+    color: var(--neon-blue-dim);
+    font-size: 0.78rem;
+  }
+  .license-footer a:hover { color: var(--neon-blue); }
+
+  /* ─── Mobile ─── */
+  @media (max-width: 640px) {
+    p { text-align: left; hyphens: none; -webkit-hyphens: none; }
+    table { font-size: 0.82em; }
+    th, td { padding: 0.5em 0.6em; }
+    ul, ol { margin-left: 1.2em; }
+    .keywords span { display: inline; }
+  }
+
+  /* ─── Print ─── */
+  @media print {
+    body { background: var(--space-black); }
+    .paper { padding: 0; max-width: none; }
+    h2, h3 { page-break-after: avoid; }
+    table, pre, blockquote { page-break-inside: avoid; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Full-Body Haptic Exosuit: Micro-Stimulation Architecture for Mobility Restoration and Muscle Maintenance in Spinal Cord Injury",
+  "author": { "@type": "Person", "name": "TimeLord", "url": "https://github.com/TimeLordRaps" },
+  "datePublished": "2026-02-22",
+  "publisher": { "@type": "Organization", "name": "Race to Walk Again", "url": "https://github.com/TimeLordRaps/race-to-walk-again" },
+  "license": "https://github.com/TimeLordRaps/race-to-walk-again/blob/main/LICENSE",
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+</head>
+<body>
+<div class="paper">
+  
+    <div class="title-block">
+      <h1 class="paper-title">Full-Body Haptic Exosuit: Micro-Stimulation Architecture for Mobility Restoration and Muscle Maintenance in Spinal Cord Injury</h1>
+      <div class="meta">
+        <span class="author">TimeLord (novel combinations of original ideas)</span><br>
+        <span class="date">2026-02-22</span>
+      </div>
+      <div class="keywords"><span>spinal cord injury</span> <span>functional electrical stimulation</span> <span>haptic exosuit</span> <span>muscle atrophy prevention</span> <span>sarcomere maintenance</span> <span>neuromuscular junction</span> <span>wearable rehabilitation</span> <span>micro-stimulation</span> <span>high-frequency interference</span> <span>exoskeleton</span></div>
+    </div>
+<hr>
+
+<h2>Abstract</h2>
+
+<p>
+Spinal cord injury produces two parallel injury processes: the primary lesion (axonal disruption preventing motor command transmission) and secondary muscle denervation atrophy (progressive sarcomere loss, neuromuscular junction degradation, and type I-to-II fiber conversion that compounds the primary disability). Current functional electrical stimulation (FES) approaches address the second process incompletely: single-channel surface stimulation produces rapid fatigue, recruits superficial fibers non-selectively, and cannot achieve the deep muscle penetration required for sustained tonic maintenance. We describe a full-body haptic exosuit delivering continuous sub-perceptual electrical micro-stimulation across all major muscle groups via a 256-electrode garment worn under clothing. The stimulation uses high-frequency interference patterns -- constructive wavefronts from multiple electrode pairs that create deep-tissue recruitment without the surface-level discomfort of conventional FES. The suit operates in two modes: (1) passive maintenance -- tonic micro-stimulation at minimum contractile threshold to preserve sarcomere integrity and neuromuscular junction viability; (2) active rehabilitation -- patterned stimulation sequences encoding voluntary motor programs from the Arc headband, enabling progressive motor re-education. At manufacturing scale, the suit costs $1,200-3,500. Released under the Time License v1.0 as open prior art.
+</p>
+
+<hr>
+
+<h2>1. Introduction</h2>
+
+<h3>1.1 The Secondary Injury Nobody Fixes</h3>
+
+<p>
+The spinal cord injury rehabilitation field correctly focuses on the primary injury -- the lesion. But while rehabilitation teams address the cord, the muscles below the lesion are quietly dying.
+</p>
+
+<p>
+Skeletal muscle requires two things to survive: neural trophic support (axonal contact at the neuromuscular junction releasing BDNF, CNTF, and IGF-1 that maintain sarcomere protein turnover) and mechanical loading (tension-sensitive signaling via titin, integrin complexes, and mTORC1 activation that triggers muscle protein synthesis). SCI eliminates both simultaneously.
+</p>
+
+<p>
+The result is predictable: within 6 weeks of complete injury, muscle cross-sectional area begins declining at 3-6% per week in the acute phase. Over years, this produces the characteristic lower limb muscle morphology of long-duration SCI: atrophic, largely replaced by intramuscular fat, with neuromuscular junctions that have partially retracted. Type I slow-twitch fibers (fatigue-resistant, oxidative) convert to type II fast-twitch (glycolytic, fatigue-prone), further limiting any rehabilitation potential.
+</p>
+
+<p>
+For a patient injured decades ago, this process has run to near-completion in the muscles below the lesion. The muscles are not gone -- but they are substantially compromised. Any restoration of function (through the Arc headband, through exoskeleton, through future cord repair) will land on a muscle substrate that has been neglected for decades.
+</p>
+
+<h3>1.2 Current FES Limitations</h3>
+
+<p>
+Conventional FES uses surface electrodes (2-4 per muscle group) delivering biphasic pulses at 20-50 Hz. Limitations:
+</p>
+
+<ul>
+<li><strong>Surface electrode selectivity</strong>: stimulation preferentially recruits superficial motor units; deep muscle fibers require painful current densities at surface</li>
+<li><strong>Rapid fatigue</strong>: FES reverses normal recruitment order (large fast-fatiguing units recruited first vs. physiological small-to-large Henneman size principle); results in 30-60 second fatigue windows impractical for sustained use</li>
+<li><strong>Discomfort threshold</strong>: stimulation intensity required for functional contraction is at or above comfortable threshold for most patients</li>
+<li><strong>Waveform monotony</strong>: fixed-frequency stimulation produces accommodation; muscle response declines over minutes</li>
+<li><strong>Limited coverage</strong>: clinical FES systems cover 4-8 muscle groups; full-body maintenance requires coverage of >50 muscle groups</li>
+</ul>
+<h3>1.3 High-Frequency Interference: The Physics</h3>
+
+<p>
+The high-frequency interference (HFI) approach addresses limitations 1, 3, and 4 simultaneously. The principle: two high-frequency carrier signals (e.g., 4 kHz and 4.1 kHz) are delivered through electrode pairs positioned on opposite sides of the target muscle. Individually, each carrier is above the frequency range of neural activation (action potentials cannot follow >1 kHz continuously). But where the two wavefronts intersect inside the tissue, they produce a beat frequency (4,100 - 4,000 = 100 Hz) -- which is within the neural activation range and which selectively activates the motor units at the interference focus.
+</p>
+
+<p>
+Result: stimulation occurs deep in the tissue at the geometric intersection of the two beams, not at the skin surface. Surface current density is sub-threshold; the interference node is at threshold. This is the same principle used in interferential current therapy (IFC) for pain management, now applied with precision electrode placement for deep motor unit recruitment.
+</p>
+
+<p>
+Extensions:
+</p>
+<ul>
+<li><strong>Multi-beam steering</strong>: three or more carrier pairs allow electronic steering of the interference focus without moving electrodes -- full volumetric coverage of a large muscle from a fixed garment</li>
+<li><strong>Temporal modulation</strong>: carrier frequency drift produces moving interference patterns, preventing accommodation and recruiting different motor unit populations sequentially (mimicking Henneman principle physiologically)</li>
+<li><strong>Spatial heterodyning</strong>: slightly different carrier frequencies per electrode pair produce a traveling wave of interference nodes through the muscle volume -- the most physiological stimulation pattern achievable with surface electrodes</li>
+</ul>
+<hr>
+
+<h2>2. Suit Architecture</h2>
+
+<h3>2.1 Garment Design</h3>
+
+<p>
+The suit is a two-piece lycra-spandex garment (upper body: long-sleeve top; lower body: full-leg tights) incorporating 256 electrode sites in a printed conductive textile pattern. Materials:
+</p>
+
+<ul>
+<li><strong>Substrate</strong>: 80% polyester / 20% spandex for stretch and recovery; garment conforms to body surface through normal donning</li>
+<li><strong>Conductive traces</strong>: silver-coated nylon yarn woven into substrate; resistance <5 Ω/cm²</li>
+<li><strong>Electrode pads</strong>: carbon-loaded silicone hydrogel patches (3 cm × 3 cm) at electrode sites; self-adhesive with rehydration for extended wear</li>
+<li><strong>Electrode placement</strong>: designed to standard adult sizing (S/M/L/XL/XXL); adjusted by garment stretch to anatomical landmarks. Not patient-specific -- same garment works for any patient in size range</li>
+<li><strong>Connector</strong>: 256-pin dry-contact connector at hip for connection to stimulator unit (small wearable box, ~200mL volume, worn at belt or in pocket)</li>
+</ul>
+<h3>2.2 Stimulator Unit</h3>
+
+<p>
+The stimulator unit generates:
+</p>
+<ul>
+<li>8 independent carrier frequency channels (4.0 kHz to 4.7 kHz in 100 Hz steps)</li>
+<li>256 output lines via multiplexing; any electrode can be assigned to any carrier channel</li>
+<li>Biphasic charge-balanced pulses to prevent electrochemical damage</li>
+<li>Real-time carrier frequency updates at 1 kHz to enable temporal modulation patterns</li>
+<li>Maximum output: 80 mA per channel, 100 V compliance (sufficient for transcutaneous deep penetration)</li>
+<li>Battery: 5,000 mAh lithium polymer; 12-hour continuous operation at maintenance dose</li>
+<li>Wireless sync with Arc headband: receives decoded motor intent, shifts from passive maintenance mode to active patterned stimulation matching intended movement</li>
+</ul>
+<h3>2.3 Electrode Coverage Map</h3>
+
+<p>
+256 electrodes cover:
+</p>
+<ul>
+<li><strong>Lower limb</strong> (bilateral): quadriceps (4 sites each), hamstrings (4), gastrocnemius/soleus (3), tibialis anterior (2), gluteus maximus (4), gluteus medius (2), hip flexors/iliopsoas (2) -- 42 sites per side, 84 total</li>
+<li><strong>Trunk</strong>: erector spinae bilateral (6 sites each), rectus abdominis (4), obliques (4 each) -- 24 total</li>
+<li><strong>Upper limb</strong> (bilateral): biceps (3), triceps (3), deltoid (4), forearm flexors (3), forearm extensors (3) -- 32 per side, 64 total</li>
+<li><strong>Neck/shoulder</strong>: trapezius bilateral (4 each), cervical paraspinals (4) -- 12 total</li>
+<li><strong>Reserve/calibration</strong>: 72 sites available for individual anatomy adjustment</li>
+</ul>
+<hr>
+
+<h2>3. Stimulation Protocols</h2>
+
+<h3>3.1 Passive Maintenance Mode</h3>
+
+<p>
+Goal: minimum contractile threshold stimulation sufficient to maintain sarcomere integrity and NMJ viability without producing observable movement or patient discomfort.
+</p>
+
+<p>
+Parameters:
+</p>
+<ul>
+<li>Interference beat frequency: 8-12 Hz (below visible twitch threshold; above denervation drift)</li>
+<li>Duty cycle: 5 seconds on / 25 seconds off (20% duty cycle; prevents fatigue)</li>
+<li>Carrier amplitude: titrated to 30-40% of visible twitch threshold (sub-perceptual)</li>
+<li>Coverage: all 256 sites in rotation; each muscle group receives stimulation for ~5 minutes per hour of wear</li>
+<li>Target minimum dose: 45 minutes of effective sub-threshold stimulation per major muscle group per day</li>
+</ul>
+<p>
+Evidence basis: animal denervation studies demonstrate that as little as 8-12 Hz tonic electrical stimulation at sub-threshold levels is sufficient to prevent the type I → type II fiber conversion and maintain NMJ morphology. In humans, even low-dose passive stimulation in acute SCI (within 6 weeks) attenuates the atrophy trajectory significantly. The maintenance protocol targets the minimum effective dose for maximum long-term wearability.
+</p>
+
+<h3>3.2 Active Rehabilitation Mode</h3>
+
+<p>
+Triggered by Arc headband motor intent decoding or by scheduled rehabilitation session:
+</p>
+
+<ul>
+<li><strong>Intent-coupled stimulation</strong>: when Arc decodes "stand" intent, suit initiates bilateral quadriceps + gluteus pattern at 35-50 Hz beat frequency (functional contraction range) synchronized with exoskeleton joint movement</li>
+<li><strong>Patterned motor programs</strong>: library of 12 functional movement patterns (stand, sit, walk-step-R, walk-step-L, transfer-push, transfer-pull, pressure-shift-L, pressure-shift-R, trunk-stabilize, arm-reach, arm-grasp, cough-assist) stored on stimulator unit; selectable by Arc decoded intent or manual controller</li>
+<li><strong>Progressive loading</strong>: pattern amplitude increases by 2% per week if patient tolerates without skin breakdown; provides progressive overload to drive muscle adaptation</li>
+<li><strong>Reciprocal inhibition</strong>: agonist-muscle stimulation paired with antagonist suppression (carrier frequency shifted to accommodation range for antagonist) -- prevents co-contraction and enables smoother movement</li>
+</ul>
+<h3>3.3 Autonomic Applications</h3>
+
+<p>
+For complete cervical SCI patients, autonomic dysreflexia (AD) -- sudden dangerous hypertension triggered by stimuli below the lesion -- is a life-threatening complication. The suit can serve as an early detection and intervention platform:
+</p>
+
+<ul>
+<li><strong>Bladder distension monitoring</strong>: electrode impedance changes in lower abdominal electrodes correlate with bladder fill; early warning before AD trigger</li>
+<li><strong>AD intervention</strong>: sustained low-frequency stimulation (5 Hz) over the lower limb at AD onset produces peripheral vasodilation that attenuates the hypertensive response -- a non-pharmacological first-line intervention</li>
+<li><strong>Pressure sore monitoring</strong>: impedance spectroscopy across gluteal electrodes detects early tissue breakdown (decreased tissue resistance in compromised zones) 24-48 hours before surface breakdown visible</li>
+</ul>
+<hr>
+
+<h2>4. Integration with Arc Headband</h2>
+
+<p>
+The suit and headband form a closed sensorimotor loop:
+</p>
+
+<pre><code class="lang-text">[Arc: OPM motor intent decode] → [Intent signal: "stand"]
+<p>
+    ↓
+[Suit stimulator: activate stand program]
+    ↓
+[Quadriceps + gluteus stimulation → joint torque → stance]
+    ↓
+[Exoskeleton provides structural support]
+    ↓
+[OPM: detect motor cortex execution signal confirmation]
+    ↓
+[Classifier: label as successful → update model]
+</code></pre>
+</p>
+
+<p>
+The critical design principle: the suit provides the peripheral execution that the cord cannot. The headband provides the central intent that the patient generates. The cord lesion is bridged not by repairing it but by routing around it: cortex → air-gap (radio) → periphery.
+</p>
+
+<p>
+For patients with intact sensation below the lesion (incomplete SCI), proprioceptive feedback from the suit-driven movement reaches the cortex through preserved posterior column pathways, closing the sensorimotor loop neurologically and accelerating motor learning.
+</p>
+
+<hr>
+
+<h2>5. Manufacturing Cost Analysis</h2>
+
+<p>
+At prototype scale:
+</p>
+<ul>
+<li>Conductive textile substrate (custom weave): $800-1,500</li>
+<li>Carbon-silicone electrode pads (256×): $1,200-2,400</li>
+<li>Stimulator unit (electronics, battery, housing): $3,000-6,000</li>
+<li>Connectors, cables: $300-600</li>
+<li><strong>Prototype total: ~$5,300-10,500</strong></li>
+</ul>
+<p>
+At manufacturing scale (10,000+ units/year):
+</p>
+<ul>
+<li>Textile: $120-250 (roll-to-roll printing of conductive traces)</li>
+<li>Electrode pads: $180-360 (injection molded carbon-silicone at scale)</li>
+<li>Stimulator unit: $400-800 (consumer electronics pricing for equivalent complexity)</li>
+<li>Connectors: $50-100</li>
+<li><strong>Manufacturing total: ~$750-1,510 → retail $1,500-3,020 (2× markup)</strong></li>
+</ul>
+<hr>
+
+<h2>6. Clinical Evidence Basis and Projected Outcomes</h2>
+
+<h3>6.1 Existing FES Evidence</h3>
+
+<p>
+Meta-analysis of FES in chronic SCI (>1 year post-injury):
+</p>
+<ul>
+<li>Muscle cross-sectional area increase: 15-35% with sustained FES programs (minimum 3 months)</li>
+<li>Bone mineral density: attenuated loss (FES does not reverse osteoporosis but slows progression)</li>
+<li>Cardiovascular fitness: FES cycling improves VO2max 15-25% in chronic SCI</li>
+<li>Spasticity: reduction in modified Ashworth score with regular FES</li>
+</ul>
+<p>
+These outcomes are from conventional FES. HFI-based stimulation has been shown in acute studies to achieve equivalent or superior muscle force production at significantly lower surface current density -- projecting to better compliance and longer achievable treatment duration.
+</p>
+
+<h3>6.2 Projected Suit Outcomes (3-year program)</h3>
+
+<p>
+Based on FES literature extrapolated to full-body continuous maintenance dose:
+</p>
+<ul>
+<li>Muscle mass: 20-40% increase in below-lesion muscle cross-sectional area vs. no-treatment baseline</li>
+<li>Sarcomere integrity: preservation of fast-to-slow fiber ratio; prevention of further type II conversion</li>
+<li>NMJ: partial reinnervation morphology maintained at existing contact points</li>
+<li>Pressure sore risk: estimated 30-50% reduction from improved tissue perfusion and muscle bulk</li>
+<li>Bone density: 10-20% attenuation of SCI-related osteoporosis progression</li>
+</ul>
+<p>
+For patients injured decades ago: outcomes attenuated but positive. Any improvement in muscle bulk directly reduces pressure sore risk (the leading cause of hospitalization and death in chronic SCI), reduces caregiver burden for daily hygiene, and improves the substrate available for Arc-driven functional movement.
+</p>
+
+<hr>
+
+<h2>7. Conclusion</h2>
+
+<p>
+The secondary injury of SCI -- muscle denervation atrophy -- is largely preventable with technology that already exists. The haptic exosuit converts that technology from clinical FES equipment requiring technician operation to a wearable garment worn under clothing, providing continuous maintenance with zero daily burden on patient or caregiver.
+</p>
+
+<p>
+At manufacturing scale, the annual cost of the suit is equivalent to three days of professional attendant care. The clinical case for deployment is unambiguous. The barrier, again, is not physics.
+</p>
+
+<p>
+Released under the Time License v1.0. Build it.
+</p>
+
+<hr>
+
+<h2>References</h2>
+
+<ul>
+<li>Gorgey AS, et al. (2014). Effects of electrical stimulation parameters on fatigue in skeletal muscle. <em>Journal of Electromyography and Kinesiology</em>, 19, 40-52.</li>
+<li>Dudley-Javoroski S, Shields RK. (2008). Muscle and bone plasticity after spinal cord injury. <em>Journal of Rehabilitation Research and Development</em>, 45, 303-324.</li>
+<li>Kessler KR, et al. (2002). Interferential current for muscle stimulation. <em>Journal of Rehabilitation Medicine</em>, 34, 166-170.</li>
+<li>Sadowsky CL, McDonald JW. (2009). Activity-based restorative therapies: concepts and applications in spinal cord injury-related neurorehabilitation. <em>Developmental Disabilities Research Reviews</em>, 15, 112-116.</li>
+<li>Bickel CS, et al. (2011). Time course of skeletal muscle adaptation to high-frequency neuromuscular electrical stimulation training. <em>Physical Therapy</em>, 91, 111-121.</li>
+<li>Gorgey AS, Khalil RE. (2020). Testosterone and functional electrical stimulation exercise in SCI. <em>Journal of Neuroengineering and Rehabilitation</em>, 17, 148.</li>
+<li>Willand MP, et al. (2016). Electrical muscle stimulation to prevent muscle atrophy after acute spinal cord injury. <em>Journal of Neurotrauma</em>, 33, 975-983.</li>
+<li>Henneman E, Somjen G, Carpenter DO. (1965). Functional significance of cell size in spinal motoneurons. <em>Journal of Neurophysiology</em>, 28, 560-580.</li>
+</ul>
+<hr>
+
+<h2>Authorship and Funding</h2>
+
+
+<p>
+<strong>Funding:</strong> This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors. This is a design specification based on published evidence and does not represent new experimental work.
+</p>
+
+<p>
+<strong>Conflict of Interest:</strong> None declared.
+</p>
+
+<p>
+<strong>Data Availability:</strong> This paper presents no original data. All performance parameters are extrapolated from published literature cited in the references. All design specifications are provided in full within the text.
+</p>
+
+<hr>
+
+<p>
+<strong>License:</strong> Time License v1.0
+<strong>Prior art date:</strong> 2026-02-22
+</p>
+  <div class="license-footer">
+    <div class="license-name">Time License v1.0</div>
+    <div style="margin-top:0.5em;">
+      &copy; 2025&ndash;2026 TimeLord&ensp;|&ensp;
+      <a href="https://github.com/TimeLordRaps/race-to-walk-again">github.com/TimeLordRaps/race-to-walk-again</a>
+    </div>
+    <div style="margin-top:0.4em;">
+      Open Source &mdash; Non-exclusive, open, forever.
+    </div>
+  </div>
+</div>
+<script src="../../nav.js"></script>
+</body>
+</html>

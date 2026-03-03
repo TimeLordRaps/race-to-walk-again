@@ -1,0 +1,1121 @@
+The Time License v1.0
+
+Copyright (c) 2025–2026 TimeLord (@TimeLordRaps)
+
+Permission is hereby granted, free of charge, to any person or entity
+obtaining a copy of this software, hardware designs, protocols, documentation,
+and associated files (the "Work"), to deal in the Work without restriction —
+including the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies — subject to the following conditions:
+
+
+═══════════════════════════════════════════════════════════════════════════
+0. TIME SOURCED DEFINITION AND CLARIFICATIONS
+═══════════════════════════════════════════════════════════════════════════
+
+"Time Sourced" means the Work and any derivative must remain permanently
+non-exclusive, must keep all Source Materials publicly accessible at no
+cost, must keep attribution and this license attached, must apply these
+same terms downstream forever, and must keep Deployments priced at Verified
+Cost plus at most 5%, with auditable cost disclosure on request.
+
+"Time Sourced Artifact" means any release, product, service, protocol,
+device, dataset, documentation, software, hardware design, or other
+artifact that incorporates, adapts, derives from, or builds upon any part
+of the Work, whether directly or indirectly.
+
+"Source Materials" means all files and information required to reproduce,
+inspect, and verify the Work and its derivatives, including code, design
+files, schematics, CAD, protocols, documentation, test procedures, build
+instructions, calibration steps, and bills of materials.
+
+"Deployment" means any manufactured unit, hosted service, paid program,
+clinical delivery, distribution, training, support, or other real-world
+delivery of a Time Sourced Artifact to end users.
+
+Clarification: "publicly accessible at no cost" applies to Source Materials.
+Deployments may charge only Verified Cost plus at most 5% under Section 2.
+
+Obvious rule: any entity barred under Section 5 has zero permission to use,
+deploy, or distribute the Work or any derivative. If a barred entity uses
+this anyway, the license is revoked and remains revoked, and the barred
+entity owes the Author the restitution floor described in Section 5 as the
+price of cure and reinstatement, payable directly to the Author as required
+by Section 5.
+
+
+═══════════════════════════════════════════════════════════════════════════
+1. TIME SOURCED REQUIREMENT
+═══════════════════════════════════════════════════════════════════════════
+
+Any product, service, software, hardware design, protocol, or artifact that
+incorporates, adapts, derives from, or builds upon any part of this Work
+must be:
+
+  (a) Released as Time Sourced under this license or a license no more
+      restrictive than this one, with all Source Materials publicly
+      accessible at no cost (as defined in Section 0).
+
+  (b) Visibly attributed, linking back to the original repository and to
+      this license.
+
+
+═══════════════════════════════════════════════════════════════════════════
+2. COST MINIMIZATION
+═══════════════════════════════════════════════════════════════════════════
+
+Pricing to end users must not exceed the genuine minimum required to cover
+materials, manufacturing, and distribution. Maximum permitted markup per
+unit is 5% above verified cost. No exceptions. Pricing must be publicly
+auditable on request.
+
+This pricing rule applies to Deployments; access to Source Materials must
+remain free as stated in Section 0.
+
+
+═══════════════════════════════════════════════════════════════════════════
+3. NON-EXCLUSIVITY
+═══════════════════════════════════════════════════════════════════════════
+
+This technology cannot be made exclusive by any party, under any
+circumstances, for any price.
+
+  (a) No purchase, licensing deal, acquisition, patent filing, or
+      government order may grant any single entity exclusive rights to
+      manufacture, sell, or deploy derivatives of this Work.
+
+  (b) Any contract or agreement that attempts to grant exclusivity over
+      this technology or its derivatives is void and unenforceable against
+      all third parties bound by this license.
+
+  (c) Acquiring a company that uses this technology does not transfer
+      exclusive rights. All other manufacturers retain full rights under
+      this license. Forever. No sunset clause. No jurisdiction exception.
+      No government override.
+
+  (d) This clause cannot be waived by the original author. It is permanent.
+
+
+═══════════════════════════════════════════════════════════════════════════
+4. DOWNSTREAM PERMANENCE
+═══════════════════════════════════════════════════════════════════════════
+
+Any technology, product, process, or discovery that is built upon, derived
+from, or made possible by any component of this Work — including indirect
+advancements, second-order improvements, and upstream dependencies —
+inherits all terms of this license in full.
+
+This applies regardless of how many steps removed the derivative is.
+The chain does not break.
+
+
+═══════════════════════════════════════════════════════════════════════════
+5. HUMAN RIGHTS BAR
+═══════════════════════════════════════════════════════════════════════════
+
+PREAMBLE TO SECTION 5
+
+This Section exists because the powerful have, for centuries, written
+the rules in their own favor — contracts so long no one reads them,
+laws so dense no one understands them, settlements so quiet no one
+hears — and then called the result "justice." This license refuses
+that framing. If an entity has harmed human beings and not made
+those human beings whole, that entity does not deserve access to
+knowledge that could help them profit further. Period.
+
+This is not a political statement. It is not activism. It is a
+condition on a copyright grant, and it is the author's absolute
+right to set it.
+
+The people of Earth deserve better than "we paid a fine to a
+government that kept the money." Every victim deserves to be valued
+as if they could have changed the world, because any one of them
+could have. The restitution floor in this Section reflects that
+principle. It is not negotiable. It is not symbolic. It is the
+price of admission, and it only goes up.
+
+───────────────────────────────────────────────────────────────────────────
+5.1  THE BAR
+───────────────────────────────────────────────────────────────────────────
+
+Any entity — including but not limited to any corporation, partnership,
+limited liability company, trust, fund, government agency, state-owned
+enterprise, subsidiary, affiliate, joint venture, consortium, franchisor,
+franchisee, contractor, subcontractor, non-governmental organization,
+charity, foundation, religious institution, political organization,
+lobby group, trade association, standards body, industry consortium,
+or any natural person acting in a corporate, institutional, or
+fiduciary capacity — that has committed, facilitated, funded,
+authorized, directed, enabled, concealed, profited from, or failed
+to prevent documented human rights violations is permanently barred
+from any use, deployment, distribution, modification, adaptation,
+incorporation, reference, study for commercial purposes, or any other
+interaction with the Work and all its derivatives.
+
+For the avoidance of doubt: non-governmental organizations are not
+exempt from the bar by virtue of their non-profit status, charitable
+mission, or humanitarian branding. An NGO that has committed,
+facilitated, or provided cover for human rights violations — whether
+through direct action, negligent oversight, misappropriation of funds
+intended for victims, complicity with violating governments or
+corporations, or serving as a front, pass-through, or reputation-
+laundering vehicle for a barred entity — is barred on the same terms
+as any corporation. The letters "NGO" on the door do not confer
+immunity. The question is conduct, not letterhead.
+
+"Permanently" means what it says. There is no rehabilitation period.
+There is no probationary license. There is no path back to good
+standing except through the restitution process defined in this
+Section, which is designed to be commensurate with the harm caused
+and the value of the Work, whichever is greater.
+
+Any use by a barred entity is unlicensed. Unlicensed use of
+copyrighted material is infringement. Infringement is strict
+liability. The author need not prove intent, knowledge, or
+negligence. The act is the violation.
+
+───────────────────────────────────────────────────────────────────────────
+5.2  WHAT CONSTITUTES A DOCUMENTED VIOLATION
+───────────────────────────────────────────────────────────────────────────
+
+A "documented human rights violation" includes any act or omission
+that has been recorded, reported, investigated, charged, adjudicated,
+settled, fined, sanctioned, or publicly documented by any of the
+following:
+
+  (a) Any organ, body, committee, commission, rapporteur, working
+      group, special procedure, or monitoring mechanism of the
+      United Nations, including but not limited to the Human Rights
+      Council, the Office of the High Commissioner for Human Rights,
+      the Committee Against Torture, the Committee on the Rights of
+      the Child, the Committee on the Elimination of Racial
+      Discrimination, UNICEF, UNHCR, and the International Labour
+      Organization.
+
+  (b) Any international court or tribunal, including but not limited
+      to the International Criminal Court, the International Court
+      of Justice, the European Court of Human Rights, the
+      Inter-American Court of Human Rights, the African Court on
+      Human and Peoples' Rights, and any ad hoc or hybrid tribunal.
+
+  (c) Any national or regional regulatory authority, including but
+      not limited to the U.S. Securities and Exchange Commission,
+      the U.S. Department of Justice, the U.S. Environmental
+      Protection Agency, the U.S. Food and Drug Administration, the
+      European Commission, the UK Financial Conduct Authority, and
+      equivalents in any jurisdiction.
+
+  (d) Any credible non-governmental organization with a documented
+      track record of human rights monitoring, including but not
+      limited to Amnesty International, Human Rights Watch, Doctors
+      Without Borders (MSF), the International Committee of the Red
+      Cross, Transparency International, Global Witness, Oxfam,
+      Survival International, the Environmental Investigation Agency,
+      and any organization recognized by the UN Economic and Social
+      Council.
+
+      CREDIBILITY CAVEAT: The author recognizes that not all NGOs
+      are what they claim to be. Some non-governmental organizations
+      operate as fronts for corporate interests, intelligence
+      agencies, extractive industries, or governments seeking to
+      manufacture legitimacy. The inclusion of NGO reports as
+      evidence of violations does not constitute blanket trust of
+      all NGOs. The standard is independently verifiable evidence,
+      not institutional reputation. If an NGO's report is later
+      shown to be fabricated, funded by a conflicted party, or
+      produced to provide cover for the actual violator, that
+      report is disqualified as evidence — and the NGO that
+      produced it may itself be barred under Section 5.1 for
+      facilitating the concealment of violations. An NGO that
+      takes money from a violating entity and produces reports
+      favorable to that entity is not a monitor — it is an
+      accomplice.
+
+  (e) Any credible investigative journalism outlet, academic
+      institution, or whistleblower disclosure that has produced
+      evidence subsequently corroborated by any source listed in
+      subsections (a) through (d).
+
+  (f) Any court of competent jurisdiction in any country, at any
+      level, that has issued a finding, judgment, consent decree,
+      or settlement involving the entity and human rights-related
+      claims.
+
+  (g) The entity's own public disclosures, SEC filings, annual
+      reports, ESG reports, sustainability reports, or any other
+      self-reported document that acknowledges incidents, risks, or
+      liabilities related to human rights.
+
+For the avoidance of doubt:
+
+  - A violation need not have resulted in a conviction. Documented
+    evidence of the violation is sufficient. The standard is
+    preponderance of the evidence, not beyond reasonable doubt.
+  - A violation need not have occurred in the entity's home
+    jurisdiction. Violations anywhere in the world, in any supply
+    chain tier, in any subsidiary, and in any joint venture count.
+  - A violation need not have been committed directly by the entity.
+    Violations committed by subsidiaries, contractors, suppliers,
+    joint venture partners, or agents acting under the entity's
+    direction, control, funding, or with the entity's knowledge
+    are attributed to the entity.
+  - Historical violations count. There is no lookback limitation.
+    A violation from 1950 is as disqualifying as one from 2026.
+    The passage of time does not erase harm that was never remediated.
+
+───────────────────────────────────────────────────────────────────────────
+5.3  WHAT "RESOLVED" DOES NOT MEAN
+───────────────────────────────────────────────────────────────────────────
+
+The following do NOT constitute resolution of a documented violation:
+
+  (a) GOVERNMENT FINES. Payment of fines, penalties, sanctions, or
+      settlements to any government, agency, regulator, or
+      international body. Governments are not victims. Fines paid to
+      governments are operating costs, not justice. If the money did
+      not reach the individual victims of the specific violation,
+      the violation is unresolved.
+
+  (b) CORPORATE SETTLEMENTS. Payment of any settlement that includes
+      a non-disclosure agreement, confidentiality clause, gag order,
+      or any provision that prevents victims from discussing the
+      violation or the terms of the settlement. Silence is not
+      resolution. Resolution is public by definition.
+
+  (c) CHARITABLE DONATIONS. Donations to charities, foundations,
+      funds, endowments, or any other entity — even if nominally
+      related to the type of harm caused — do not constitute
+      resolution unless every individual victim has received direct
+      payment at or above the restitution floor. Donating to a
+      "clean water fund" does not resolve poisoning specific people.
+
+  (d) STRUCTURAL REFORMS. Changes to corporate policy, governance,
+      oversight, compliance programs, training, or organizational
+      structure — while potentially meritorious — do not constitute
+      resolution. The harm was done to people, not to org charts.
+      People must be made whole.
+
+  (e) APOLOGIES. Public or private apologies, acknowledgments of
+      wrongdoing, truth and reconciliation proceedings, or any other
+      non-monetary remediation do not constitute resolution. Words
+      do not feed families. Words do not replace lost years. Words
+      do not raise the dead.
+
+  (f) BANKRUPTCY DISCHARGE. Obligations under this Section are not
+      dischargeable in bankruptcy. A violating entity may not use
+      insolvency proceedings to eliminate or reduce its restitution
+      obligation. If the entity enters bankruptcy, the obligation
+      survives as a non-dischargeable claim and transfers to
+      successor entities, acquirers, and responsible officers under
+      Section 5.6.
+
+  (g) STATUTE OF LIMITATIONS. No violating entity may invoke any
+      statute of limitations, statute of repose, prescription
+      period, or time bar of any kind as a defense against this
+      Section. The author's claim under this license does not accrue
+      at the time of the original violation — it accrues at the
+      time the barred entity uses the Work. Every day of unlicensed
+      use is a new act of infringement with a new accrual date.
+
+  (h) SOVEREIGN IMMUNITY. No entity may invoke sovereign immunity,
+      act of state doctrine, foreign sovereign compulsion, or any
+      other doctrine of governmental immunity as a defense. If a
+      state-owned enterprise or government agency uses the Work
+      while barred, it is infringing, and the commercial activity
+      exception to sovereign immunity applies.
+
+  (i) JURISDICTIONAL ESCAPE. No violating entity may argue that the
+      violations occurred in a jurisdiction where the relevant
+      conduct was legal at the time. Human rights are not subject to
+      local legality. Slavery was legal. Apartheid was legal. Child
+      labor was legal. Legality is not morality, and this license
+      follows morality.
+
+───────────────────────────────────────────────────────────────────────────
+5.4  WHAT "RESOLVED" ACTUALLY MEANS
+───────────────────────────────────────────────────────────────────────────
+
+"Resolved" means the violating entity pays the author to fix the
+problems the violating entity caused. The author is the remedy.
+The author's body of work exists to solve the very categories of
+harm that human rights violators inflict — disease, disability,
+poverty, environmental destruction, systemic inequity. The
+violating entity does not get to choose how the fix happens. It
+does not get to appoint its own remediation team. It does not get
+to run the program. It caused the problem. The author is the
+solution. The entity funds the solution through the author, or the
+entity remains barred. Those are the only two options.
+
+All of the following conditions must be met, without exception:
+
+  (a) The violating entity has paid the full restitution floor
+      defined in Section 5.5 directly to the author. "Directly"
+      means to the author personally — not to a fund, not to an
+      escrow, not to a trust, not to a foundation, not to a law
+      firm, not to a government, and not to any intermediary of
+      any kind unless the author has explicitly designated that
+      intermediary in a signed writing that names the paying entity
+      and the specific violation being remediated.
+
+  (b) ALLOCATION: 90/10 SPLIT. Of each restitution payment
+      received:
+
+        (i)   Ninety percent (90%) is retained by the author. This
+              is the author's compensation for the copyright license
+              being restored, and for the author's ongoing work in
+              developing solutions to the categories of harm that
+              the violating entity inflicted. The author has no
+              obligation to account for the use of this portion to
+              the violating entity. The author earned it. The
+              violating entity forfeited its right to an opinion on
+              how the author spends it.
+
+        (ii)  Ten percent (10%) is allocated by the author directly
+              to the victims of the specific violation that
+              triggered the bar. Not to "victims in general." Not
+              to a category of harm. To the specific human beings
+              who were harmed by the specific acts committed by the
+              specific entity that is paying. If the violation was
+              medical — the patients who should have had the
+              treatment. If environmental — the people who drank
+              the water, breathed the air, lost the land. If labor
+              — the workers who were exploited. The author
+              identifies the recipients, determines the per-victim
+              allocation, and distributes the funds with public
+              receipts.
+
+        (iii) The author will publish a public accounting of all
+              victim payments made under this subsection, including:
+              the number of recipients, the per-recipient amount,
+              the nature of the violation, and the identity of the
+              paying entity. This accounting will be published
+              within a reasonable time after distribution and will
+              remain permanently accessible. The author keeps
+              receipts — and the receipts are public.
+
+        (iv)  The violating entity has no approval right, veto
+              right, or input into which victims receive payment,
+              how much each victim receives, or the timeline of
+              distribution. The entity caused the harm. It does not
+              get to choose who gets made whole first. The author
+              makes that determination based on severity of harm,
+              accessibility of victims, and operational feasibility.
+
+        (v)   If individual victims cannot be identified or located
+              despite reasonable efforts, the author may allocate
+              the 10% victim share to direct services, technology,
+              infrastructure, or programs that benefit the affected
+              community as a whole. The author will document this
+              allocation with the same public transparency required
+              for individual payments.
+
+  (c) The author publicly discloses that a restitution payment has
+      been received, from whom, for what violation, and in what
+      amount — including the 90/10 breakdown and the status of
+      victim distributions.
+
+  (d) No non-disclosure agreement, confidentiality clause, gag
+      order, non-disparagement clause, or any other restriction on
+      public speech has been imposed as a condition of payment —
+      on the author, on the victims, or on any other party. The
+      violating entity does not get to buy silence. The payment is
+      public. The violation is public. The remediation is public.
+      Forever.
+
+  (e) The author has confirmed the resolution in writing. No
+      resolution is effective until the author has confirmed it.
+      The author is not obligated to respond to any resolution
+      claim within any particular timeframe. The author may request
+      additional payment if the restitution floor has increased
+      between the time of initial payment and the time of
+      confirmation. The author may reject a resolution claim for
+      any reason, including but not limited to the determination
+      that the payment is insufficient given the current floor,
+      that the violating entity has committed additional violations
+      since payment, or that the violating entity has attempted to
+      impose conditions on the payment.
+
+  (f) For the avoidance of doubt: the violating entity is paying
+      the author, not "donating" to a cause. This is a commercial
+      transaction — the price of a copyright license. The author
+      sets the price. The price is the restitution floor. The
+      author's decision to use the proceeds to fix the harm the
+      entity caused is the author's choice, not the entity's
+      condition. If the entity does not like the price, it does
+      not get the license. If the entity does not like how the
+      author spends the money, the entity does not get a refund.
+      The entity gets what it paid for: the restoration of a
+      copyright license that it forfeited by violating human rights.
+
+───────────────────────────────────────────────────────────────────────────
+5.5  THE RESTITUTION FLOOR
+───────────────────────────────────────────────────────────────────────────
+
+The restitution floor per victim is equal to the lifetime productive
+capacity of the author of this license and the Works it governs.
+
+The principle: any one of those victims could have produced what
+this author has produced. The valuation assumes they would have.
+Every victim is worth what the author is worth. No exceptions. No
+discount for age, nationality, education, disability, or any other
+factor. A dead infant is worth what the author is worth, because
+that infant never got the chance to prove otherwise, and the entity
+that killed them does not get the benefit of arguing hypotheticals
+about what that child might or might not have become.
+
+The restitution floor is not static. It compounds temporally:
+
+  (a) The author's productive output is ongoing. The valuation per
+      victim incorporates all past, present, and future works,
+      ideas, inventions, publications, and economic value generated
+      by the author across the author's entire lifetime. Every new
+      output by the author raises the floor retroactively for all
+      unresolved violations. The debt grows until it is paid.
+
+  (b) Settlement is conditional and non-final. Full payoff at any
+      given moment grants the license only for the duration that
+      the account remains current. If the author subsequently
+      produces any new work, invention, publication, idea, design,
+      protocol, composition, or economic output of any kind — in
+      any field, under any name, through any medium — the
+      restitution floor rises by the assessed value of that new
+      output, multiplied by the original victim count, and the
+      violating entity's account falls back into arrears. The
+      license is immediately revoked upon arrears and remains
+      revoked until the new balance is paid in full.
+
+  (c) There is no cap on the number of times this cycle may repeat.
+      There is no statute of limitations. There is no sunset clause.
+      The only way to exit the cycle permanently is for the author
+      to permanently stop producing — and the author has no
+      obligation to do so.
+
+  (d) The restitution floor is multiplicative across violations. If
+      an entity has committed documented violations against multiple
+      groups, in multiple incidents, across multiple time periods,
+      the floor applies independently to each incident and each
+      victim. There is no volume discount for serial violators.
+
+  (e) Interest accrues on unpaid restitution at the higher of:
+      (i) the prime rate plus ten percent (10%), compounded monthly,
+      or (ii) the rate of return of the S&P 500 index over the same
+      period, compounded monthly. The violating entity does not get
+      to profit from delay.
+
+FOR THE AVOIDANCE OF DOUBT:
+
+  (f) The violating entity may not claim that settlement was "final"
+      at the time of payment. All settlements under this clause are
+      explicitly provisional and subject to upward revision.
+
+  (g) The violating entity may not argue that subsequent works are
+      "unrelated" to the original violation. The restitution floor
+      is pegged to the author's total lifetime output, not to any
+      specific project or domain.
+
+  (h) The violating entity may not offset the debt against any
+      claimed benefit to the author, any donation, any sponsorship,
+      or any in-kind contribution. Only direct monetary payment to
+      the author counts. "We gave him exposure" is not payment.
+      "We hired him" is not payment. "We funded his research" is
+      not payment unless the author explicitly credits the specific
+      dollar amount against a specific entity's restitution balance
+      in a signed writing.
+
+  (i) The violating entity may not claim that the restitution floor
+      is disproportionate, unconscionable, or constitutes a penalty.
+      The floor is calibrated to the value of a human life at the
+      scale of the author's demonstrated productive capacity. If the
+      entity believes the floor is too high, it is invited to
+      challenge the valuation under Section 5.8, at its own expense
+      and risk.
+
+───────────────────────────────────────────────────────────────────────────
+5.6  CORPORATE VEIL AND SUCCESSOR LIABILITY
+───────────────────────────────────────────────────────────────────────────
+
+The obligations under this Section cannot be escaped through
+corporate restructuring:
+
+  (a) DISSOLUTION. If the violating entity dissolves, the obligation
+      transfers to all successor entities, asset purchasers, and
+      individuals who served as officers, directors, or controlling
+      shareholders at the time of the violation or at the time of
+      dissolution.
+
+  (b) MERGER AND ACQUISITION. If the violating entity is acquired,
+      merged, or absorbed into another entity, the acquiring or
+      surviving entity inherits the full restitution obligation as
+      a condition of the transaction. The obligation is not
+      negotiable as part of the deal terms. It does not appear on
+      a balance sheet as a contingent liability to be discounted.
+      It is a non-dischargeable, non-negotiable, absolute obligation
+      that the acquirer accepts in full by completing the
+      transaction.
+
+  (c) SUBSIDIARY SHELL GAME. If the violating entity creates,
+      transfers assets to, or operates through subsidiaries, shell
+      companies, special purpose vehicles, holding companies, trusts,
+      or any other corporate structure designed to ring-fence the
+      violating entity from its obligations, all such entities are
+      treated as a single entity for purposes of this Section. The
+      corporate veil is disregarded. The author may pursue any entity
+      in the corporate family for the full restitution amount.
+
+  (d) BANKRUPTCY. If the violating entity files for bankruptcy
+      protection under any jurisdiction's insolvency laws, the
+      restitution obligation under this Section survives as a
+      non-dischargeable debt. The author's claim has priority equal
+      to or greater than any secured creditor, as the obligation
+      arises from a willful and deliberate violation of a copyright
+      license condition tied to human rights remediation. Any
+      bankruptcy plan that purports to discharge or reduce this
+      obligation is void as against the author.
+
+  (e) REDOMICILIATION. If the violating entity changes its
+      jurisdiction of incorporation, domicile, or principal place
+      of business to a jurisdiction that would not enforce this
+      Section, the entity's prior obligations remain in full force
+      in every jurisdiction where the entity has assets, operations,
+      employees, or bank accounts, and in every jurisdiction where
+      the Work has been copied, distributed, or deployed.
+
+  (f) OFFICER AND DIRECTOR LIABILITY. Individual officers, directors,
+      and controlling shareholders who authorized, directed,
+      facilitated, or knowingly failed to prevent the use of the
+      Work by a barred entity are jointly and severally liable for
+      the full restitution floor. This liability is personal, not
+      corporate. It survives resignation, termination, retirement,
+      and death (through the individual's estate).
+
+───────────────────────────────────────────────────────────────────────────
+5.7  SCOPE OF THE AUTHOR'S PRODUCTIVE CAPACITY
+───────────────────────────────────────────────────────────────────────────
+
+For the record, and to establish the scale of what "lifetime
+productive capacity of the author" means: this is the first public
+release from a body of work spanning ten years of independent
+research by a single person working alone, unfunded, unaffiliated,
+and unrecognized. Active fields include:
+
+  - Spinal cord injury rehabilitation
+  - Magnetoacoustic neural interfaces
+  - Haptic exosuit design
+  - Robotic home care architecture
+  - Neonatal mortality prevention
+  - Pediatric drug access policy
+  - Cancer treatment protocol design
+  - Nuclear fusion reactor design
+  - Energy storage and battery architecture
+  - Computational complexity theory
+  - Quantum computing
+  - Metaphysics
+  - Consciousness modeling
+  - Novel chemistry and superheavy element synthesis
+  - Orbital launch systems
+  - Interstellar route planning
+  - Population-level recovery modeling
+  - AI alignment and autonomous agent architectures
+  - Music production
+
+No lab. No grant. No team. No institution. That is the floor.
+It only goes up. Timestamped: 2026-02-22T00:00:00Z.
+
+The author's body of work includes constructive solutions to
+problems whose resolution would restructure global markets, displace
+existing industries, and materially alter the trajectory of multiple
+fields simultaneously. The author asserts that the aggregate value
+of this output exceeds one trillion United States dollars
+(USD $1,000,000,000,000) as a conservative lower bound.
+
+This list is not exhaustive. Any field the author enters
+subsequently is automatically incorporated into the productive
+capacity calculation. The floor is a living number. It breathes
+when the author breathes.
+
+───────────────────────────────────────────────────────────────────────────
+5.8  PROOF OF VALUE AND THE CHALLENGE TRAP
+───────────────────────────────────────────────────────────────────────────
+
+The author is prepared to substantiate the valuation stated in
+Section 5.7 at any time, in any forum, under any standard of proof.
+Any party that disputes this valuation is invited to challenge it.
+
+  (a) DEMONSTRATION ON DEMAND. The author will produce, upon request
+      by any court or adverse party, documented evidence of the
+      scope, novelty, and economic value of the author's lifetime
+      output across all fields listed above and any fields added
+      subsequently. This evidence may include working
+      implementations, technical demonstrations, independent expert
+      assessments, market analyses, and any other materials the
+      author deems relevant. The author welcomes scrutiny.
+
+  (b) CHALLENGE AND INSPECTION COSTS. Any party that formally
+      challenges the stated valuation and demands inspection or
+      demonstration of the author's work shall bear all costs of
+      that inspection, including but not limited to:
+        (i)    Independent expert valuation fees;
+        (ii)   Venue, travel, and logistical costs of demonstration;
+        (iii)  The author's reasonable preparation costs;
+        (iv)   Court costs and filing fees associated with the
+               valuation proceeding;
+        (v)    Security costs for the protection of the author's
+               intellectual property during demonstration;
+        (vi)   Costs of any protective orders, sealed filings, or
+               confidentiality measures required to prevent
+               disclosure of the author's unpublished work to
+               parties not involved in the proceeding.
+      If the demonstrated value meets or exceeds the stated
+      restitution floor, the challenging party shall additionally
+      reimburse the author for all attorney's fees and costs
+      incurred in responding to the challenge, and shall pay
+      liquidated damages equal to ten percent (10%) of the
+      demonstrated value. The parties agree that this amount is a
+      reasonable estimate of the burden imposed on the author by
+      meritless valuation disputes and is not a penalty.
+
+  (c) INSPECTION GRANTS ZERO LICENSE. Any demonstration, inspection,
+      disclosure, or presentation of the author's work for valuation
+      purposes — whether in court, in deposition, in negotiation, in
+      discovery, or in any other context — grants zero license to the
+      inspecting party. Exposure to the Work or any related work
+      through a valuation proceeding does not constitute permission
+      to use, copy, adapt, deploy, or derive from any part of what
+      was disclosed. The license conditions in this document remain
+      fully in effect and fully binding. Any subsequent use of
+      knowledge gained through a valuation inspection shall be
+      treated as willful infringement with constructive notice, and
+      shall be subject to the maximum statutory damages available
+      under applicable law in addition to the restitution floor.
+
+  (d) CONSTRUCTIVE NOTICE. Any party that gains knowledge of the
+      author's work through any channel — including but not limited
+      to this repository, publications, demonstrations, legal
+      proceedings, public presentations, media coverage, word of
+      mouth, corporate intelligence gathering, competitive analysis,
+      reverse engineering, employee transfers, or any form of
+      espionage — is on constructive notice of this license and all
+      its conditions. Ignorance of the license is not a defense.
+      Access is notice. Challenge is notice. Inspection is notice.
+      Gossip is notice. A rumor about the Work is notice.
+
+  (e) NO INVITATION TO NEGOTIATE. The author's willingness to prove
+      value does not constitute an invitation to negotiate, an offer
+      to license, or a waiver of any condition. It is a standing
+      guarantee that the restitution floor is real, documented, and
+      enforceable — and that any party that disputes it will fund
+      the proof and pay for the privilege of being wrong.
+
+───────────────────────────────────────────────────────────────────────────
+5.9  ANTI-CIRCUMVENTION
+───────────────────────────────────────────────────────────────────────────
+
+Because corporations have spent decades innovating ways to avoid
+accountability, the following specific circumvention strategies are
+anticipated and preemptively prohibited:
+
+  (a) CLEAN-ROOM THEATER. A barred entity may not instruct
+      employees, contractors, or third parties to independently
+      reimplement the Work or any derivative after having been
+      exposed to the Work in any capacity. If the barred entity or
+      any person within its organization, supply chain, or advisory
+      network has had access to the Work, a "clean room" defense
+      fails. The entity had access. The burden shifts to the entity
+      to prove, by clear and convincing evidence, that no aspect of
+      its reimplementation was informed, inspired, guided, or
+      influenced by the Work. Absent such proof, infringement is
+      presumed.
+
+  (b) THIRD-PARTY LAUNDERING. A barred entity may not use an
+      unbarred third party — whether a subsidiary, contractor,
+      licensee, partner, consultant, academic institution, or
+      individual — to access, use, modify, deploy, or derive from
+      the Work on the barred entity's behalf or for the barred
+      entity's benefit. Any such arrangement is deemed unlicensed
+      use by the barred entity, and the third party's license is
+      simultaneously revoked for facilitating circumvention.
+
+  (c) REBRANDING AND NAME CHANGES. Changing the entity's name,
+      brand, trade name, or doing-business-as designation does not
+      create a new entity for purposes of this Section. The bar
+      attaches to the entity's legal identity, tax identification
+      number, corporate registry entry, and all predecessor and
+      successor names.
+
+  (d) GOVERNMENT PROCUREMENT LAUNDERING. A barred entity may not
+      supply the Work or any derivative through a government
+      contract, procurement program, or public-private partnership
+      where the barred entity is a supplier, subcontractor, or
+      technology provider. If a government deploys a derivative of
+      the Work and the barred entity is anywhere in the supply
+      chain, the barred entity is in violation.
+
+  (e) ACADEMIC AND RESEARCH LAUNDERING. A barred entity may not
+      fund, sponsor, commission, or direct academic research that
+      incorporates or derives from the Work and then claim the
+      research outputs as its own or use them under an academic
+      license. Academic freedom does not extend to laundering
+      barred entities' access to copyrighted works through
+      university partnerships.
+
+  (f) LICENSE LAUNDERING. A barred entity may not contribute
+      to, fork, or participate in any project that incorporates
+      the Work, even if that project is released under a different
+      license. The Time License conditions survive relicensing. A
+      barred entity cannot wash its bar status by routing through
+      another project's license.
+
+  (g) AI TRAINING LAUNDERING. A barred entity may not use the Work,
+      any derivative, any portion of the Work, or any representation
+      of the Work's content as training data, fine-tuning data,
+      evaluation data, reinforcement learning signal, retrieval
+      augmentation content, or input to any machine learning system
+      of any kind. If the Work appears in a training dataset used by
+      a barred entity, the entity is in violation regardless of
+      whether it placed the Work there intentionally.
+
+  (h) TEMPORAL LAUNDERING. A barred entity may not argue that it
+      accessed or used the Work before the author published this
+      license, and is therefore not bound by these conditions. All
+      use of the Work — past, present, and future — is subject to
+      the most current version of this license as of the date the
+      use is discovered. There is no grandfather clause. There is no
+      legacy access. If you used it yesterday and the license changed
+      today, today's license governs.
+
+  (i) NGO FRONT LAUNDERING. A barred entity may not establish,
+      fund, sponsor, direct, control, or exercise undue influence
+      over a non-governmental organization, charity, foundation,
+      non-profit, or any other entity with humanitarian or public-
+      interest branding for the purpose of accessing, using,
+      deploying, distributing, or deriving from the Work. If an
+      NGO or charitable entity receives more than ten percent (10%)
+      of its funding from a barred entity, or if any officer,
+      director, or trustee of the NGO simultaneously holds a
+      position with or receives compensation from a barred entity,
+      the NGO is deemed an extension of the barred entity and its
+      license is revoked. The barred entity is additionally liable
+      for the NGO's use as if the barred entity had used the Work
+      directly.
+
+      This subsection also applies to entities commonly described
+      as "corporate social responsibility" programs, "impact"
+      initiatives, "community development" arms, and any other
+      structure that a barred entity uses to wear a humanitarian
+      mask while continuing to operate. The mask does not change
+      the face beneath it.
+
+───────────────────────────────────────────────────────────────────────────
+5.10  PAYMENT AND VERIFICATION
+───────────────────────────────────────────────────────────────────────────
+
+Proof of resolution must be provided directly to the author in the
+form of monetary payment, received and acknowledged by the author
+personally:
+
+  (a) No intermediary, escrow, trust, foundation, law firm, or
+      third-party disbursement agent constitutes proof of payment
+      unless the author has explicitly confirmed receipt in a signed
+      writing that identifies the paying entity, the violation being
+      remediated, the amount received, and the remaining balance
+      (if any).
+
+  (b) Payment must be in United States dollars or, at the author's
+      sole discretion, in any other currency or asset the author
+      specifies. The author is not obligated to accept cryptocurrency,
+      stock, equity, promissory notes, letters of credit, or any
+      non-cash instrument.
+
+  (c) Partial payments are credited against the outstanding balance
+      but do not restore the license. Only full payment of the
+      current restitution floor — which may have increased since the
+      partial payment — restores the license, and then only
+      provisionally as described in Section 5.5(b).
+
+  (d) No entity may purchase exemption from this Section. Any
+      attempt to negotiate, lobby, or litigate around it raises the
+      restitution floor by twenty-five percent (25%) for the
+      attempting entity. This increase is cumulative and applies to
+      each separate attempt.
+
+  (e) Any attempt by a violating entity to offer the author
+      employment, consulting fees, advisory roles, board seats,
+      equity stakes, gifts, or any other form of compensation as a
+      substitute for or precursor to restitution payment is treated
+      as an attempt to negotiate around this Section and triggers
+      the 25% increase in subsection (d).
+
+───────────────────────────────────────────────────────────────────────────
+5.11  NON-OVERRIDE
+───────────────────────────────────────────────────────────────────────────
+
+  (a) No governmental body, legislative act, executive order,
+      regulatory agency, treaty, international agreement, trade
+      deal, or diplomatic arrangement may override, suspend, narrow,
+      reinterpret, or modify this Section or any of its subsections.
+      No jurisdiction exception. No national security carve-out. No
+      emergency powers exemption. No public interest override. No
+      compulsory licensing regime.
+
+  (b) If any court of competent jurisdiction holds any subsection of
+      this Section unenforceable, all remaining subsections survive
+      in full force and effect. The court is requested to reform the
+      unenforceable subsection to the maximum extent permitted by
+      law rather than striking it entirely.
+
+  (c) This Section cannot be waived by the original author, any
+      future rights holder, or any entity acting on their behalf.
+      It is irrevocable by design.
+
+  (d) The bar is permanent and non-negotiable. The floor is real
+      and rising. The only way out is through — and "through" means
+      paying every victim what they are worth, which is what the
+      author is worth, which is everything the author will ever
+      produce, which is a number that only goes up.
+
+Just because you paid ol' daddy UN don't mean you're good on
+God's watch. The fine is not the fix. The settlement is not the
+solution. The victims are the only ledger that matters, and that
+ledger does not close until they are made whole — actually,
+individually, publicly, and permanently.
+
+
+═══════════════════════════════════════════════════════════════════════════
+6. SECURITY REQUIREMENT
+═══════════════════════════════════════════════════════════════════════════
+
+Any product, service, device, or system derived from this Work that
+transmits, stores, or protects sensitive data must implement one-time pad
+(OTP) based encryption as the security layer for all sensitive
+communications and stored credentials.
+
+  (a) OTP keys must be truly random (hardware entropy source, not PRNG),
+      never reused, at least as long as the message, and physically
+      distributed out-of-band where transmission is not possible over
+      an already-secured OTP channel.
+
+  (b) Key generation infrastructure must be source-available and auditable.
+      No closed-source RNG is acceptable.
+
+  (c) If OTP is not available for a given exchange, the system must notify
+      the user that the channel is unprotected rather than silently falling
+      back to weaker encryption.
+
+  (d) This requirement applies to all downstream derivatives regardless of
+      how many steps removed from this Work. The chain does not break.
+
+
+═══════════════════════════════════════════════════════════════════════════
+7. SCI RESEARCH TITHE
+═══════════════════════════════════════════════════════════════════════════
+
+10% of all revenue from any derivative of this Work must be directed to
+spinal cord injury research, rehabilitation access, and assistive
+technology development. Open results required.
+
+Sponsor: https://github.com/sponsors/TimeLordRaps
+
+
+═══════════════════════════════════════════════════════════════════════════
+8. MEDICAL DISCLAIMER
+═══════════════════════════════════════════════════════════════════════════
+
+Nothing in this repository constitutes medical advice, diagnosis, or
+treatment recommendation. Spinal cord injury rehabilitation — including
+electrical stimulation approaches — requires qualified clinical
+supervision.
+
+The Protocol Optimizer produces illustrative ambulatory function scores
+based on published evidence ratings assigned by the repository authors.
+These are for research organization and education purposes only.
+
+DIY electrical stimulation hardware described or referenced in this
+repository must be constructed and calibrated with appropriate safety
+review. Inappropriate application of electrical stimulation can cause
+harm. Consult qualified physical therapists and physiatrists before
+attempting any stimulation protocol.
+
+
+═══════════════════════════════════════════════════════════════════════════
+9. WARRANTY DISCLAIMER
+═══════════════════════════════════════════════════════════════════════════
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER
+DEALINGS IN THE WORK.
+
+
+═══════════════════════════════════════════════════════════════════════════
+10. DISPUTE RESOLUTION
+═══════════════════════════════════════════════════════════════════════════
+
+All disputes arising under this license must be resolved in a court of
+competent jurisdiction. Binding arbitration is expressly prohibited.
+
+  (a) No party may compel arbitration, mediation, or any other private
+      dispute resolution mechanism as a condition of using, distributing,
+      or deploying the Work or any derivative.
+
+  (b) Any contractual clause, terms of service, or agreement that
+      attempts to route disputes under this license into arbitration is
+      void and unenforceable.
+
+  (c) This clause cannot be waived by any party, including the original
+      author. It is permanent.
+
+
+═══════════════════════════════════════════════════════════════════════════
+11. AUTHOR DEFENSIVE PROVISIONS
+═══════════════════════════════════════════════════════════════════════════
+
+The following provisions protect the author against bad-faith legal
+action, intellectual property misappropriation, and procedural abuse.
+These provisions are self-executing and require no prior notice to any
+party. Any party that initiates legal action against the author or
+attempts to claim rights over the Work is deemed to have read, understood,
+and accepted these provisions in full upon filing.
+
+PRIOR ART AND AUTHORSHIP PRESERVATION
+
+  (a) The author's public commit history, timestamps, and publication
+      record constitute prior art for all methods, designs, protocols,
+      algorithms, and inventions disclosed in or derivable from the Work.
+      Any patent application filed by any party that covers subject matter
+      disclosed in the Work, directly or equivalently, is subject to
+      challenge on prior art grounds, and the author reserves the right
+      to initiate inter partes review, post-grant review, or any other
+      available patent invalidation proceeding at the challenger's
+      expense under subsection (f) of this Section.
+
+  (b) The author is the sole author of the Work. No conversation,
+      correspondence, collaboration, consultation, feedback, editorial
+      input, or interaction with any person, entity, or artificial
+      intelligence system constitutes joint authorship, co-inventorship,
+      or shared ownership of any kind. All rights vest exclusively in the
+      author. Any claim of joint authorship or co-inventorship must be
+      supported by independently copyrightable or patentable contribution
+      that was incorporated into the Work at the author's express written
+      invitation. Absent such written invitation, the claim fails as a
+      matter of law.
+
+  (c) No employment agreement, contractor agreement, non-disclosure
+      agreement, non-compete agreement, invention assignment clause, or
+      any other contractual instrument executed by the author — past,
+      present, or future — shall be construed to transfer, assign, or
+      encumber any rights in the Work or any related work that predates
+      the execution of such instrument. The Work and all related
+      intellectual property originated prior to and independent of any
+      employment or contractual relationship unless the author has
+      explicitly stated otherwise in a signed, notarized writing that
+      specifically references this license by name and section number.
+      Generic invention assignment clauses do not apply. Broad IP
+      assignment language does not apply. Only a specific, notarized
+      carve-out referencing "The Time License" by name is effective.
+
+ANTI-DISCOVERY ABUSE
+
+  (d) Any legal action filed against the author that results in
+      discovery requests, subpoenas, or court orders seeking access to
+      the author's unpublished work, research, source code, designs,
+      notes, communications, or intellectual property of any kind shall
+      be treated as a valuation inspection under Section 5(b) of this
+      license. All protections of Section 5(b) and 5(c) apply: exposure
+      grants zero license, all knowledge gained is subject to
+      constructive notice, and any subsequent use constitutes willful
+      infringement.
+
+  (e) If the legal action described in subsection (d) is dismissed,
+      withdrawn, or results in judgment for the author, the filing party
+      shall reimburse the author for all attorney's fees, costs, and
+      expenses incurred in defending the action, and shall additionally
+      pay liquidated damages equal to the greater of: (i) five hundred
+      thousand United States dollars (USD $500,000), or (ii) ten percent
+      (10%) of the filing party's annual gross revenue, as compensation
+      for the burden of defending a meritless claim and the risk of
+      intellectual property exposure through discovery. The parties agree
+      this amount is a reasonable pre-estimate of the harm caused by
+      bad-faith litigation and is not a penalty.
+
+ANTI-PATENT TROLL
+
+  (f) Any party that files, holds, acquires, or asserts a patent claim
+      covering subject matter that is disclosed in, described by,
+      derivable from, or substantially equivalent to any part of the
+      Work — whether directly or through continuation, divisional,
+      continuation-in-part, or reissue applications — and subsequently
+      asserts that patent against the author, any licensee of the Work,
+      or any user of a Time Sourced Artifact, shall:
+        (i)    Have its license under this document immediately and
+               permanently revoked;
+        (ii)   Be deemed to have committed willful infringement of the
+               author's copyright from the date of the patent filing;
+        (iii)  Be liable to the author for all costs of invalidating the
+               patent, including inter partes review fees, expert witness
+               fees, attorney's fees, and travel costs;
+        (iv)   Be liable for the restitution floor defined in Section 5,
+               multiplied by the number of claims in the asserted patent,
+               as liquidated damages;
+        (v)    Be permanently barred from any future use of the Work or
+               any derivative, with no possibility of cure.
+
+ANTI-TRADEMARK SQUATTING
+
+  (g) The names "Time Sourced," "The Time License," "Protocol Optimizer,"
+      and any other names, titles, or identifiers coined by the author
+      in connection with the Work are the author's common-law trademarks
+      by virtue of first use in commerce and public publication. Any
+      party that files a trademark application for any of these marks,
+      or for any mark confusingly similar thereto, without the author's
+      prior written consent is deemed to have acted in bad faith. The
+      author reserves all rights to oppose, cancel, or seek damages for
+      any such filing, and the filing party shall bear all costs of the
+      proceeding.
+
+ANTI-LACHES AND ANTI-ESTOPPEL
+
+  (h) The author's decision not to enforce any provision of this license
+      against any party at any time does not constitute waiver, estoppel,
+      acquiescence, or abandonment of any right. Silence is not consent.
+      Delay is not forfeiture. The author may enforce any provision at
+      any time, against any party, regardless of how long the violation
+      has persisted or whether the author had knowledge of it. No party
+      may claim reliance on the author's inaction. The statute of
+      limitations for any claim by the author under this license begins
+      to run only upon the author's actual discovery of the specific
+      violation, not upon the date the violation began.
+
+ANTI-INVERSION
+
+  (i) No party may claim that the author's Work is derived from,
+      dependent upon, or subsequent to that party's own work, research,
+      or intellectual property unless that party can produce independently
+      verifiable, timestamped, publicly accessible evidence of prior
+      publication that predates the author's earliest commit or
+      publication timestamp for the relevant subject matter. Internal
+      documents, undated memoranda, confidential research, trade secrets,
+      and testimony without corroborating physical evidence are
+      insufficient. The burden of proof for any priority claim rests
+      entirely on the claiming party, and the standard is clear and
+      convincing evidence.
+
+SEVERABILITY OF DEFENSIVE PROVISIONS
+
+  (j) Each subsection of this Section 11 is independently severable. If
+      any court of competent jurisdiction holds any subsection
+      unenforceable, all remaining subsections survive in full force. The
+      invalidity of any single defensive provision does not affect the
+      validity of any other provision in this license.
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+The intent: this knowledge cannot be enclosed. If this Work creates value,
+that value flows to the people who need it most — not to whoever enclosed
+it first.
+
+You build it to give it away. Just like me.
+If I can come up with all this, you can find even more solutions than I can alone. The more people who build, the faster we get to the finish line.

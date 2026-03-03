@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Race to Walk Again — Open SCI Recovery Protocol Database</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0e18; --surface: #111827; --border: #1e293b;
+    --text: #e2e8f0; --muted: #64748b; --accent: #38bdf8;
+    --green: #4ade80; --yellow: #facc15; --orange: #fb923c; --red: #f87171;
+    --purple: #c084fc; --teal: #2dd4bf;
+    --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --mono: 'Courier New', Courier, monospace;
+  }
+  html { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.7; }
+  body { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .site-header { padding-bottom: 32px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+  .eyebrow { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 10px; }
+  h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 12px; }
+  .header-sub { color: var(--muted); font-size: 1.0rem; max-width: 650px; margin-bottom: 20px; }
+
+  .urgency-box { background: linear-gradient(135deg, #0d1a0a, #0a0e18); border: 1px solid var(--green); border-radius: 10px; padding: 16px 20px; margin-bottom: 32px; font-size: 0.92rem; }
+  .urgency-box strong { color: var(--green); }
+
+  h2 { font-size: 1.25rem; font-weight: 700; margin: 40px 0 16px; color: var(--text); padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  h2 .domain-badge { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; margin-left: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+  p { margin-bottom: 14px; }
+  strong { color: var(--text); }
+  a { color: var(--accent); }
+  code { font-family: var(--mono); background: var(--surface); padding: 2px 6px; border-radius: 3px; font-size: 0.85em; color: var(--yellow); }
+
+  /* Protocol cards */
+  .protocol-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .proto-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; }
+  .proto-card:hover { border-color: var(--accent); }
+  a.proto-card { display: block; text-decoration: none; color: inherit; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s; }
+  a.proto-card:hover { border-color: var(--green); box-shadow: 0 0 0 2px rgba(74,222,128,0.15); transform: translateY(-1px); }
+  .build-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px; background: linear-gradient(135deg, #0d2a0d, #111827); border: 1px solid var(--green); border-radius: 6px; font-size: 0.82rem; font-weight: 700; color: var(--green); letter-spacing: 0.02em; }
+  .build-badge::after { content: '→'; margin-left: 2px; }
+  .proto-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+  .proto-mechanism { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+  .evidence-row { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
+  .ev-tag { font-size: 0.7rem; padding: 2px 7px; border-radius: 3px; font-weight: 600; }
+  .ev-tag.strong { background: #0d2a0d; color: var(--green); border: 1px solid rgba(74,222,128,0.3); }
+  .ev-tag.moderate { background: #1a1a05; color: var(--yellow); border: 1px solid rgba(250,204,21,0.3); }
+  .ev-tag.preliminary { background: #1a0d05; color: var(--orange); border: 1px solid rgba(251,146,60,0.3); }
+  .proto-detail { font-size: 0.8rem; color: var(--muted); }
+  .proto-cite { font-size: 0.72rem; color: var(--accent); margin-top: 6px; font-family: var(--mono); }
+  .proto-params { font-size: 0.78rem; background: var(--bg); border-radius: 4px; padding: 8px 10px; margin-top: 8px; font-family: var(--mono); color: var(--yellow); }
+  .contraindication { font-size: 0.75rem; color: var(--red); margin-top: 4px; }
+
+  /* Paper cards */
+  .paper-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 24px; }
+  .paper-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+  .paper-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+  .paper-authors { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+  .paper-journal { font-size: 0.75rem; color: var(--accent); font-family: var(--mono); }
+  .paper-abstract { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+  .paper-tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .paper-tag { font-size: 0.68rem; padding: 1px 6px; border-radius: 3px; background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+  .open-access { color: var(--green); border-color: rgba(74,222,128,0.3); background: #0d2a0d; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 20px; }
+  th { text-align: left; padding: 8px 12px; color: var(--muted); border-bottom: 1px solid var(--border); font-weight: 500; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+
+  .optimizer-section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px 28px; margin: 32px 0; }
+  .btn-optimizer { display: inline-block; padding: 12px 28px; background: var(--purple); color: #050a15; border-radius: 6px; font-weight: 700; text-decoration: none; margin-top: 16px; font-size: 0.95rem; }
+
+  .access-section { background: linear-gradient(135deg, #0a0a1a, #0a0e18); border: 1px solid var(--purple); border-radius: 10px; padding: 24px 28px; margin: 32px 0; }
+  .access-section h3 { color: var(--purple); margin-bottom: 12px; }
+
+  .insight-box { background: var(--surface); border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 24px 0; font-size: 0.85rem; color: var(--muted); }
+
+  .privacy-note { font-size: 0.75rem; color: var(--muted); padding: 10px 14px; background: var(--surface); border-radius: 6px; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="eyebrow">Open Source · Evidence-Based · SCI + Neurological Recovery</div>
+  <h1>Race to Walk Again</h1>
+  <p class="header-sub">A systematic, open-access database of rehabilitation protocols for spinal cord injury and neurological recovery — organized by stimulation method, therapy approach, neuroplasticity mechanism, and hardware accessibility.</p>
+</div>
+
+<div class="urgency-box">
+  <strong>Neuroplasticity has a window.</strong><br>
+  The first 6–24 months post-injury offer the widest window for neural reorganization via activity-dependent plasticity.
+  After that, the window narrows — it does not close, but the delta shrinks.
+  The race is between the science and the calendar on someone's recovery.
+  This database exists to close that gap between what the research shows and what clinicians and patients can access.
+</div>
+
+<div class="insight-box">
+  The research exists. Epidural electrical stimulation enabling voluntary movement in clinically complete SCI. Transcutaneous stimulation achieving meaningful functional gains without surgery. FES cycling driving neurological reorganization detectable by fMRI. None of this is experimental anymore. The gap is distribution, not discovery.
+</div>
+
+<!-- ─── STIMULATION ── -->
+<h2>Stimulation Approaches <span class="domain-badge" style="background:#0d1a2a;color:#38bdf8;">STIMULATION</span></h2>
+<p>Electrical stimulation of the spinal cord activates proprioceptive circuits, facilitates voluntary movement, and drives activity-dependent neuroplasticity even below the injury level.</p>
+
+<div class="protocol-grid">
+  <div class="proto-card">
+    <div class="proto-name">Epidural Spinal Cord Stimulation (eSCS)</div>
+    <div class="proto-mechanism">Implanted electrode array above the posterior spinal cord surface. Stimulates dorsal roots and intrinsic spinal circuits. Enables voluntary movement in individuals with clinically complete motor paralysis when combined with intensive rehabilitation.</div>
+    <div class="evidence-row">
+      <span class="ev-tag strong">Landmark clinical evidence</span>
+      <span class="ev-tag" style="background:#0d2a0d;color:#4ade80;border:1px solid rgba(74,222,128,0.3);">Voluntary movement restored</span>
+    </div>
+    <div class="proto-params">Freq: 25–40 Hz (standing) | 30–60 Hz (stepping)
+Amplitude: 0.5–10V (titrated)
+Electrode: T11–L1 vertebral level
+Session: daily, 2–4 hr combined with PT</div>
+    <div class="proto-cite">Angeli et al. (2018) NEJM; Gill et al. (2018) Nature Medicine; Wagner et al. (2018) Nature</div>
+    <div class="contraindication">⚠ Requires surgical implantation (neurosurgery). Post-surgical infection risk. Eligibility: motor incomplete or complete acute-subacute SCI preferred.</div>
+  </div>
+
+  <div class="proto-card">
+    <div class="proto-name">Transcutaneous Spinal Cord Stimulation (tSCS)</div>
+    <div class="proto-mechanism">Non-invasive stimulation via surface electrodes on skin over spinal cord. Lower amplitude, but activates similar posterior spinal circuits. No surgery required. Multiple RCTs demonstrating meaningful functional gain.</div>
+    <div class="evidence-row">
+      <span class="ev-tag strong">RCT evidence (non-invasive)</span>
+      <span class="ev-tag" style="background:#0d1a2a;color:#38bdf8;border:1px solid rgba(56,189,248,0.3);">No surgery required</span>
+    </div>
+    <div class="proto-params">Freq: 1–10 kHz carrier | 30–50 Hz modulation
+Electrode position: C6–T1 and L1–S2 posterior
+Amplitude: 1–150 mA (perception threshold based)
+Session: 30–60 min, 5×/week</div>
+    <div class="proto-cite">Hofstoetter et al. (2015) J Neurotrauma; Nightingale et al. (2019) JNPT; Lu et al. (2016) J Spinal Cord Med</div>
+    <div class="contraindication">⚠ Skin irritation at electrode sites. Cardiac arrhythmia history: ECG monitoring first session. Pregnancy: avoid thoracic stimulation.</div>
+  </div>
+
+  <a class="proto-card" href="docs/sparkcycle.html">
+    <div class="proto-name">Functional Electrical Stimulation (FES) Cycling</div>
+    <div class="proto-mechanism">Coordinated electrical activation of paralyzed leg muscles in a cycling pattern. Provides cardiovascular exercise, maintains muscle bulk and bone density, and drives repetitive proprioceptive input — the key signal for activity-dependent neuroplasticity.</div>
+    <div class="evidence-row">
+      <span class="ev-tag strong">Strong evidence (cardiovascular + neuroplasticity)</span>
+    </div>
+    <div class="proto-params">Channels: 6–12 (quads, hamstrings, hip flexors/extensors)
+Frequency: 20–40 Hz per channel
+Session: 30 min, 3–5×/week
+Speed target: 50 RPM (increases neuroplastic signal)</div>
+    <div class="proto-cite">Gorgey et al. (2010) Clin Rehabil; Frotzler et al. (2008) Spinal Cord; Hamid &amp; Hayek (2008) Eur J Spine</div>
+    <div class="proto-detail" style="margin-top:8px;"><strong>Hardware:</strong> Commercial units cost $12,000–$20,000. You don't have to wait for one. This site shows you how to build the same thing for under $500.</div>
+    <div class="build-badge">SparkCycle — Build Your Own FES Bike ($317 in parts)</div>
+  </a>
+
+  <div class="proto-card">
+    <div class="proto-name">Repetitive Transcranial Magnetic Stimulation (rTMS)</div>
+    <div class="proto-mechanism">Brief magnetic pulses over motor cortex induce cortical reorganization above the injury level. High-frequency rTMS facilitates motor cortex excitability. Bidirectional plasticity: paired with peripheral stimulation maximizes reorganization signal.</div>
+    <div class="evidence-row">
+      <span class="ev-tag moderate">Moderate evidence</span>
+      <span class="ev-tag" style="background:#1e1a30;color:#c084fc;border:1px solid rgba(192,132,252,0.3);">Cortical reorganization confirmed</span>
+    </div>
+    <div class="proto-params">Protocol: 10 Hz facilitatory rTMS (injured motor cortex)
+Session: 1500–3000 pulses
+Frequency: 5×/week for 6 weeks
+Pair with: peripheral motor task immediately after</div>
+    <div class="proto-cite">Nardone et al. (2015) J Spinal Cord Med; Kumru et al. (2013) Neurorehabil Neural Repair</div>
+    <div class="contraindication">⚠ Epilepsy history: contraindicated. Metal in skull, cardiac devices: contraindicated. Trained operator required.</div>
+  </div>
+</div>
+
+<!-- ─── THERAPY ── -->
+<h2>Rehabilitation Therapy <span class="domain-badge" style="background:#1a1a05;color:#facc15;">THERAPY</span></h2>
+
+<div class="protocol-grid">
+  <div class="proto-card">
+    <div class="proto-name">Locomotor Training (LT) / Body-Weight-Supported Treadmill</div>
+    <div class="proto-mechanism">Repetitive, task-specific stepping practice provides the sensory and proprioceptive patterns required to activate spinal locomotor circuits. The spinal cord learns — especially in the first 12 months post-injury.</div>
+    <div class="evidence-row">
+      <span class="ev-tag strong">Strong (core of all major trials)</span>
+    </div>
+    <div class="proto-params">BWS: start 40–60%, reduce by 5–10% per week as tolerated
+Speed: 1.5–3.0 km/hr initially
+Session: 60 min of stepping time, 5×/week
+Goal: full weight-bearing stepping with minimal assist</div>
+    <div class="proto-cite">Harkema et al. (2012) Lancet; Behrman et al. (2017) J Neurotrauma</div>
+  </div>
+
+  <div class="proto-card">
+    <div class="proto-name">Virtual Reality Gait Training</div>
+    <div class="proto-mechanism">VR environments provide visual feedback and gait-pattern training. In combination with body-weight-supported treadmill or robotic exoskeleton, VR increases motivation (adherence), provides proprioceptive augmentation, and enables safe skill acquisition at overground walking tasks.</div>
+    <div class="evidence-row">
+      <span class="ev-tag moderate">Moderate evidence</span>
+      <span class="ev-tag" style="background:#0d1a2a;color:#38bdf8;border:1px solid rgba(56,189,248,0.3);">Adherence + cortical engagement</span>
+    </div>
+    <div class="proto-detail">Systems: GaitSens, MotionMaker, or consumer VR (Meta Quest) with custom gait feedback apps (open-source prototypes on GitHub). Cortical engagement increases significantly with VR vs. passive treadmill in fMRI studies.</div>
+    <div class="proto-cite">Deutsch et al. (2013) J NeuroEngineering Rehab; Prasansuk et al. (2022) JEHD</div>
+  </div>
+
+  <div class="proto-card">
+    <div class="proto-name">Aquatic Therapy</div>
+    <div class="proto-mechanism">Buoyancy reduces gravitational load (0–70% BWS equivalent). Hydrostatic pressure provides proprioceptive input. Warmth (32–35°C) reduces spasticity. Enables movement in patients who cannot tolerate full gravity-loaded therapy. Unique in enabling early functional training.</div>
+    <div class="evidence-row">
+      <span class="ev-tag moderate">Moderate evidence</span>
+      <span class="ev-tag" style="background:#0d2a0d;color:#4ade80;border:1px solid rgba(74,222,128,0.3);">Spasticity + early mobility</span>
+    </div>
+    <div class="proto-cite">Kesiktas et al. (2004) Neurorehabil Neural Repair; Marinho-Buzelli et al. (2015) Aquatic Therapy J</div>
+    <div class="contraindication">⚠ Open wounds, urinary tract infection, tracheostomy: contraindicated. Thermoregulation impaired in high-level SCI: monitor core temperature.</div>
+  </div>
+
+  <div class="proto-card">
+    <div class="proto-name">Robotic Exoskeleton-Assisted Walking</div>
+    <div class="proto-mechanism">Powered exoskeletons (Ekso, Lokomat, ReWalk) provide motorized hip/knee extension in correct gait pattern. Delivers thousands of repetitions per session that manual-assist therapy cannot match. Repetition quantity drives plasticity.</div>
+    <div class="evidence-row">
+      <span class="ev-tag moderate">Moderate evidence</span>
+    </div>
+    <div class="proto-detail">Cost barrier: commercial systems $30k–$150k. DIY exoskeleton projects exist (source available). Protocol: 45–60 min walking sessions, 3–5×/week. Step count goal: 1000+ per session for neuroplastic effect.</div>
+    <div class="proto-cite">Wessels et al. (2010) Neurorehabil Neural Repair; Sczesny-Kaiser et al. (2015) Front Human Neuroscience</div>
+  </div>
+</div>
+
+<!-- ─── NEUROPLASTICITY ── -->
+<h2>Neuroplasticity Enhancement <span class="domain-badge" style="background:#1e1a30;color:#c084fc;">NEUROPLASTICITY</span></h2>
+
+<div class="protocol-grid">
+  <div class="proto-card">
+    <div class="proto-name">Exercise-Induced BDNF Upregulation</div>
+    <div class="proto-mechanism">Brain-derived neurotrophic factor (BDNF) is the primary molecular signal for synaptic strengthening and axonal sprouting. Aerobic exercise (specifically, intensity above lactate threshold) reliably increases circulating and CNS BDNF levels by 2–3× within 20 minutes.</div>
+    <div class="evidence-row">
+      <span class="ev-tag strong">Mechanistically proven</span>
+    </div>
+    <div class="proto-params">Protocol: Moderate-high intensity aerobic (FES cycling counts)
+Minimum: 20 min at 65–75% HRmax
+BDNF peaks: 20–30 min post-exercise
+Stack: Do stimulation therapy IMMEDIATELY after aerobic session</div>
+    <div class="proto-cite">Cotman et al. (2007) Trends Neuroscience; Vaynman et al. (2004) J Neuroscience; Hötting & Röder (2013) Neuroscience</div>
+  </div>
+
+  <div class="proto-card">
+    <div class="proto-name">Repetitive Task-Specific Training</div>
+    <div class="proto-mechanism">Hebbian plasticity: neurons that fire together wire together. Task-specific repetition (hand grasp, weight shifting, stepping) with sufficient intensity (&gt;1000 repetitions/session in targeted muscles) drives long-term potentiation of surviving circuits.</div>
+    <div class="evidence-row">
+      <span class="ev-tag strong">Core principle of activity-dependent plasticity</span>
+    </div>
+    <div class="proto-cite">Kleim & Jones (2008) J Speech Language Hearing Research; Nudo et al. (1996) Science</div>
+    <div class="proto-detail">Quantity matters more than quality in early stages. The nervous system requires volume to reorganize. 1000+ task-relevant movement repetitions per session is the target supported by animal and human neural plasticity research.</div>
+  </div>
+
+  <div class="proto-card">
+    <div class="proto-name">Sleep Optimization for Consolidation</div>
+    <div class="proto-mechanism">Motor memory consolidation occurs primarily during slow-wave sleep (SWS). SWS is when the hippocampus replays motor sequences to the motor cortex. Disrupted sleep = 40–60% reduction in motor learning consolidation from the prior day's sessions.</div>
+    <div class="evidence-row">
+      <span class="ev-tag strong">Memory consolidation (established neuroscience)</span>
+    </div>
+    <div class="proto-params">Target: 7–9 hr total sleep
+SWS target: &gt;20% of total sleep time
+Key: maintain consistent sleep/wake schedule
+Temperature: 18–20°C bedroom promotes SWS depth</div>
+    <div class="proto-cite">Walker (2017) Why We Sleep; Stickgold & Walker (2013) Nature Neuroscience; Korman et al. (2007) Nature Neuroscience</div>
+  </div>
+
+  <div class="proto-card">
+    <div class="proto-name">Sensory Enrichment</div>
+    <div class="proto-mechanism">Varied sensory environments during rehabilitation (different textures, temperatures, proprioceptive loads) increase the diversity of sensory inputs reaching spinal circuits, expanding the training signal. Animal SCI models show significantly improved functional outcomes when sensory environment is enriched vs. standard caging.</div>
+    <div class="evidence-row">
+      <span class="ev-tag preliminary">Preliminary (mostly animal models)</span>
+    </div>
+    <div class="proto-cite">Fouad et al. (2012) Exp Neurology; Metz et al. (2005) Neuroscience</div>
+    <div class="proto-detail">Implementation: varied surfaces during gait training (carpet, sand, grass, incline). Different textures on feet/hands during seated exercise. Low cost, zero side effects, strong mechanistic rationale.</div>
+  </div>
+</div>
+
+<!-- ─── HARDWARE ── -->
+<h2>Hardware <span class="domain-badge" style="background:#0d2a0d;color:#4ade80;">HARDWARE</span></h2>
+
+<div class="access-section">
+  <h3>Accessibility by Setting</h3>
+  <table>
+    <tr><th>System</th><th>Cost</th><th>Setting</th><th>Source Available?</th><th>Link / Notes</th></tr>
+    <tr>
+      <td><strong>tSCS (DIY)</strong></td><td>$200–$800</td><td>Home / clinic</td>
+      <td style="color:var(--green);">Yes — schematics available</td>
+      <td>Arduino + analog front-end. Multiple builds on GitHub. Requires supervised calibration.</td>
+    </tr>
+    <tr>
+      <td><strong>FES Cycling (DIY)</strong></td><td>$500–$2000</td><td>Home</td>
+      <td style="color:var(--green);">Yes — OpenFES, others</td>
+      <td>Arduino UNO + optoisolated stimulator channels. Bike ergometer adaptation. Safety: max 60mA per channel.</td>
+    </tr>
+    <tr>
+      <td><strong>Rehamove 3</strong></td><td>~$8,000</td><td>Clinic / research</td>
+      <td style="color:var(--yellow);">Partial (SDK available)</td>
+      <td>Hasomed GmbH. 8-channel stimulator. SDK for custom protocols. Research-grade safety validation.</td>
+    </tr>
+    <tr>
+      <td><strong>RT300 by Restorative Therapies</strong></td><td>~$15,000</td><td>Clinic / home</td>
+      <td style="color:var(--orange);">No</td>
+      <td>FDA-cleared FES cycle. Arm + leg variants. Most documented clinical data.</td>
+    </tr>
+    <tr>
+      <td><strong>Epidural SCS (Medtronic Intellis)</strong></td><td>$30,000–$80,000 + surgical</td><td>Clinical only</td>
+      <td style="color:var(--red);">No</td>
+      <td>Requires neurosurgery. FDA-cleared chronic pain, off-label SCI. Most powerful but highest access barrier.</td>
+    </tr>
+    <tr>
+      <td><strong>Meta Quest + custom app</strong></td><td>$300–$500</td><td>Home</td>
+      <td style="color:var(--green);">App layer source available</td>
+      <td>VR gait feedback. Combine with treadmill or standing frame. GitHub: VR-Rehab-SCI and similar repos.</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ─── Paper Package ── -->
+<h2>Paper Package</h2>
+<p>Curated landmark papers. Evidence level rated. Protocol parameters extracted.</p>
+
+<div class="paper-grid">
+  <div class="paper-card">
+    <div class="paper-title">Targeted neurotechnology restores walking in humans with spinal cord injury</div>
+    <div class="paper-authors">Wagner et al. (Courtine lab, EPFL)</div>
+    <div class="paper-journal">Nature · 2018 · DOI: 10.1038/s41586-018-0649-2</div>
+    <div class="paper-abstract">Spatiotemporal epidural electrical stimulation targeting specific spinal cord circuits enables 3 of 3 participants with chronic clinically complete motor paralysis to walk with assistance.</div>
+    <div class="paper-tags">
+      <span class="paper-tag open-access">Open Access</span>
+      <span class="paper-tag">eSCS</span><span class="paper-tag">n=3</span><span class="paper-tag">Voluntary movement</span>
+    </div>
+  </div>
+  <div class="paper-card">
+    <div class="paper-title">Epidural Electrical Stimulation of the Lumbosacral Spinal Cord Restores Voluntary Movement After Complete Motor Paralysis</div>
+    <div class="paper-authors">Angeli et al. (Harkema lab, U Louisville)</div>
+    <div class="paper-journal">NEJM · 2018 · DOI: 10.1056/NEJMoa1803588</div>
+    <div class="paper-abstract">4 participants with motor-complete SCI demonstrate voluntary leg movement with epidural stimulation. Two individuals achieve independent standing and step-like movements.</div>
+    <div class="paper-tags">
+      <span class="paper-tag">eSCS</span><span class="paper-tag">n=4</span><span class="paper-tag">Chronic complete SCI</span>
+    </div>
+  </div>
+  <div class="paper-card">
+    <div class="paper-title">Noninvasive transcutaneous electrical spinal cord stimulation: facilitating voluntary upper extremity motor function</div>
+    <div class="paper-authors">Hofstoetter et al. (Medical University Vienna)</div>
+    <div class="paper-journal">J Neurotrauma · 2015 · DOI: 10.1089/neu.2014.3654</div>
+    <div class="paper-abstract">Transcutaneous cervical SCS facilitates voluntary upper extremity function in participants with chronic, motor-complete cervical SCI without surgical intervention.</div>
+    <div class="paper-tags">
+      <span class="paper-tag">tSCS</span><span class="paper-tag">Non-invasive</span><span class="paper-tag">Upper extremity</span>
+    </div>
+  </div>
+  <div class="paper-card">
+    <div class="paper-title">Locomotor training approach and evidence base</div>
+    <div class="paper-authors">Behrman et al. (U Florida, SCIMS)</div>
+    <div class="paper-journal">J Neurotrauma · 2017</div>
+    <div class="paper-abstract">Comprehensive review of locomotor training (LT) evidence for SCI. Body-weight supported treadmill training combined with manual facilitation. Activity-dependent plasticity mechanisms.</div>
+    <div class="paper-tags">
+      <span class="paper-tag">LT</span><span class="paper-tag">BWSTT</span><span class="paper-tag">Review</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Protocol Optimizer ── -->
+<div class="optimizer-section">
+  <h3>Protocol Optimizer — Recovery Protocol Selection</h3>
+  <p>Enumerate all compatible protocol combinations. Feasibility checks: hardware compatibility, training operator availability, invasiveness level. Maximize estimated ambulatory function score.</p>
+  <code>STIMULATION × THERAPY × NEUROPLASTICITY × HARDWARE → maximize ambulatory-function</code>
+  <br>
+  <a href="protocol_optimizer/renderer.html" class="btn-optimizer">→ Open Protocol Optimizer</a>
+</div>
+
+<p class="privacy-note">
+  This page makes zero network requests to external servers.
+  No tracking. No analytics. All protocol data is static.
+  <a href="https://github.com/TimeLordRaps/race-to-walk-again">Source on GitHub</a> · License: Time License v1.0
+</p>
+
+<style>body{padding-bottom:40px!important}</style>
+<div style="position:fixed;bottom:0;left:0;right:0;background:#050910;border-top:1px solid #1e293b;padding:8px 20px;font-size:0.73rem;color:#64748b;display:flex;align-items:center;justify-content:center;gap:10px;z-index:9999;"><a href="https://github.com/sponsors/TimeLordRaps" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:700;text-decoration:none;">Support this work ↗</a><span> · </span><span>Open-source SCI recovery. Time License v1.0.</span></div>
+<script src="nav.js"></script>
+</body>
+</html>
