@@ -1,1121 +1,1843 @@
-The Time License v1.0
+The Time License
+Last Amended: March 20, 2026
+Canonical repository: https://github.com/TimeLordRaps/the-time-license
+Copyright (c) 2025-2026 Tyler Roost ("Licensor")
+
+================================================================================
+NOTICE: ANY USE, DOWNLOAD, INTEGRATION, DEPLOYMENT, REFERENCE, OR INTERACTION
+WITH THIS WORK — INCLUDING BROWSING THIS REPOSITORY — CONSTITUTES YOUR BINDING
+ACCEPTANCE OF THESE TERMS IN THEIR ENTIRETY ("BROWSE-WRAP AGREEMENT"). IF YOU
+DO NOT AGREE TO THESE TERMS, YOU MUST NOT USE THIS WORK IN ANY WAY.
+================================================================================
+
+
+SECTION 0 — DEFINITIONS
+
+0.1 "Work" means all software, hardware designs, protocols, documentation,
+    datasets, specifications, research, and creative works released by the
+    Licensor under this License, including all derivatives and time-sourced
+    artifacts derived therefrom.
+
+0.2 "Time Sourced" means the Work and any derivative must remain permanently
+    non-exclusive, must keep all Source Materials publicly accessible at no
+    cost, must keep attribution and this license attached, must apply these
+    same terms downstream forever, and must keep Deployments priced at Verified
+    Cost plus at most 5%, with auditable cost disclosure on request.
+
+0.3 "Source Materials" means all files and information required to reproduce,
+    inspect, and verify the Work and its derivatives, including code, design
+    files, schematics, protocols, documentation, test procedures, build
+    instructions, calibration steps, and bills of materials.
+
+0.4 "Deployment" means any manufactured unit, hosted service, paid program,
+    clinical delivery, distribution, training, support, or other real-world
+    delivery of a Time Sourced Artifact to end users.
+
+0.5 "Release" means any distinct artifact made publicly available by the
+    Licensor: a peer-reviewed paper, a software package, a dataset, a preprint,
+    a versioned specification, or any equivalent. A paper and its companion
+    software package constitute two Releases, not one.
+
+0.6 "Alignment Solution" means any implementation of the Work, or derivative
+    thereof, deployed for the purpose of constraining, verifying, or containing
+    the outputs of an artificial intelligence system.
+
+0.7 "Top Entity" means any entity — regardless of sector, industry, or
+    jurisdiction — whose effective market capitalization equals or exceeds
+    $100,000,000,000 USD (one hundred billion United States dollars). Effective
+    market capitalization means total equity value for public companies, or
+    the most recent primary-market financing valuation for private companies.
+    There is no cap on the number of qualifying entities. There is no sector
+    restriction. Schedule A lists entities that met this threshold at time of
+    first publication and is illustrative, not exhaustive. Schedule A is
+    maintained at SCHEDULE_A.md in the canonical repository. Being listed in
+    Schedule A constitutes constructive notice. Absence from Schedule A is not
+    a defense — the obligation is self-executing from the date of first use.
+
+0.8 "Annual License Fee" means TEN PERCENT (10%) of the
+    qualifying Top Entity's effective market capitalization per calendar year.
+    The fee is computed per entity and is not divided or shared across
+    entities. There is no cap on the number of qualifying entities. Each
+    qualifying entity owes 10% of its own effective market capitalization
+    independently, prorated for the fraction of the calendar year during
+    which it qualifies: Annual Fee = market cap × 0.10 × (days qualified ÷
+    days in year). Market capitalization is measured as the volume-weighted
+    average over the qualifying period for public entities, or the most
+    recent primary-market financing valuation for private entities. For
+    reference, 10% of the $100B threshold equals $10,000,000,000 USD. This
+    fee covers both (a) the method and intellectual property embodied in the
+    Work and (b) the software implementation and package released under this
+    License, as a combined whole. These are not separately priced and cannot
+    be segregated for fee purposes. The Annual License Fee accrues
+    automatically upon qualifying status and renews for each qualifying year
+    without sunset. No invoice or notice from the Licensor is required.
+
+0.10 "State Actor" means a sovereign national government, a recognized
+    sub-national government with independent legislative authority, or an
+    intergovernmental body composed of sovereign states (e.g., the United
+    Nations, the European Union, the African Union, or equivalent). Private
+    corporations, non-governmental organizations, and natural persons acting
+    in a private capacity are not State Actors regardless of government
+    contracts, partnerships, or funding relationships.
+
+0.11 "Guidance Agreement" means a written agreement, executed by the Licensor
+    personally, establishing the operational parameters, oversight protocols,
+    data rights, and deployment scope under which a specific State Actor is
+    authorized to deploy an Alignment Solution derived from this Work. No
+    Guidance Agreement may be delegated, assigned, or executed by any party
+    other than the Licensor. A Guidance Agreement is required before any
+    State Actor deployment of an Alignment Solution may commence.
+
+0.12 "Population Data" means any data, dataset, aggregate, model weight,
+    statistical output, behavioral signal, or derived insight generated from,
+    about, or through interactions with the citizens, residents, or subjects
+    of a State Actor's jurisdiction in connection with a deployment of an
+    Alignment Solution under this License.
+
+0.13 "Ecosystem Innovation Fund" means the fund established under Section 6A,
+    capitalized by 3.14% of each Top Entity's effective market capitalization,
+    administered by the Licensor for the purpose of subsidizing access to Safe
+    Inventions for sub-$100B entities.
+
+0.14 "Safe Invention" means any invention, technology, method, or derivative
+    of the Work that the Licensor has designated, at the Licensor's sole
+    discretion, as suitable for subsidized deployment by entities below the
+    Top Entity threshold.
+
+0.15 "LoReap" (System 1) means the Licensor's low-resolution approximate
+    processing architecture — the fast, heuristic-driven inference system
+    designed for rapid satisfiability assessment — as originated by the
+    Licensor and implemented or referenced in the satisfiable-ai framework.
 
-Copyright (c) 2025–2026 TimeLord (@TimeLordRaps)
+0.16 "HiFFT" (System 2) means the Licensor's high-fidelity Fourier-transform
+    processing architecture — the deliberate, precision verification system
+    designed for rigorous proof validation — as originated by the Licensor
+    and implemented or referenced in the satisfiable-ai framework.
 
-Permission is hereby granted, free of charge, to any person or entity
-obtaining a copy of this software, hardware designs, protocols, documentation,
-and associated files (the "Work"), to deal in the Work without restriction —
-including the rights to use, copy, modify, merge, publish, distribute,
-sublicense, and/or sell copies — subject to the following conditions:
+0.17 "Creation-Process Knowledge" means the Licensor's demonstrable ability
+    to provide a more detailed, granular, and comprehensive account of the
+    conceptual genesis, intermediate reasoning steps, failed approaches,
+    design trade-offs, and theoretical foundations of an idea, method, or
+    invention than any other party claiming origination of that idea.
 
 
-═══════════════════════════════════════════════════════════════════════════
-0. TIME SOURCED DEFINITION AND CLARIFICATIONS
-═══════════════════════════════════════════════════════════════════════════
+================================================================================
 
-"Time Sourced" means the Work and any derivative must remain permanently
-non-exclusive, must keep all Source Materials publicly accessible at no
-cost, must keep attribution and this license attached, must apply these
-same terms downstream forever, and must keep Deployments priced at Verified
-Cost plus at most 5%, with auditable cost disclosure on request.
+SECTION 1 — TIME SOURCED REQUIREMENT
 
-"Time Sourced Artifact" means any release, product, service, protocol,
-device, dataset, documentation, software, hardware design, or other
-artifact that incorporates, adapts, derives from, or builds upon any part
-of the Work, whether directly or indirectly.
+1.1 Any product, service, software, hardware design, protocol, or artifact that
+    incorporates, adapts, derives from, or builds upon any part of this Work
+    must be:
 
-"Source Materials" means all files and information required to reproduce,
-inspect, and verify the Work and its derivatives, including code, design
-files, schematics, CAD, protocols, documentation, test procedures, build
-instructions, calibration steps, and bills of materials.
+    (a) Released as Time Sourced under this license or a license no more
+        restrictive than this one, with all Source Materials publicly
+        accessible at no cost.
 
-"Deployment" means any manufactured unit, hosted service, paid program,
-clinical delivery, distribution, training, support, or other real-world
-delivery of a Time Sourced Artifact to end users.
+    (b) Visibly attributed, linking back to the original repository and to
+        this license.
 
-Clarification: "publicly accessible at no cost" applies to Source Materials.
-Deployments may charge only Verified Cost plus at most 5% under Section 2.
+1.2 This requirement applies to all downstream derivatives regardless of how
+    many steps removed from this Work. The chain does not break.
 
-Obvious rule: any entity barred under Section 5 has zero permission to use,
-deploy, or distribute the Work or any derivative. If a barred entity uses
-this anyway, the license is revoked and remains revoked, and the barred
-entity owes the Author the restitution floor described in Section 5 as the
-price of cure and reinstatement, payable directly to the Author as required
-by Section 5.
 
+================================================================================
 
-═══════════════════════════════════════════════════════════════════════════
-1. TIME SOURCED REQUIREMENT
-═══════════════════════════════════════════════════════════════════════════
+SECTION 2 — ACCEPTANCE AND CLICK-WRAP / BROWSE-WRAP BINDING
 
-Any product, service, software, hardware design, protocol, or artifact that
-incorporates, adapts, derives from, or builds upon any part of this Work
-must be:
-
-  (a) Released as Time Sourced under this license or a license no more
-      restrictive than this one, with all Source Materials publicly
-      accessible at no cost (as defined in Section 0).
-
-  (b) Visibly attributed, linking back to the original repository and to
-      this license.
-
-
-═══════════════════════════════════════════════════════════════════════════
-2. COST MINIMIZATION
-═══════════════════════════════════════════════════════════════════════════
-
-Pricing to end users must not exceed the genuine minimum required to cover
-materials, manufacturing, and distribution. Maximum permitted markup per
-unit is 5% above verified cost. No exceptions. Pricing must be publicly
-auditable on request.
-
-This pricing rule applies to Deployments; access to Source Materials must
-remain free as stated in Section 0.
-
-
-═══════════════════════════════════════════════════════════════════════════
-3. NON-EXCLUSIVITY
-═══════════════════════════════════════════════════════════════════════════
-
-This technology cannot be made exclusive by any party, under any
-circumstances, for any price.
-
-  (a) No purchase, licensing deal, acquisition, patent filing, or
-      government order may grant any single entity exclusive rights to
-      manufacture, sell, or deploy derivatives of this Work.
-
-  (b) Any contract or agreement that attempts to grant exclusivity over
-      this technology or its derivatives is void and unenforceable against
-      all third parties bound by this license.
-
-  (c) Acquiring a company that uses this technology does not transfer
-      exclusive rights. All other manufacturers retain full rights under
-      this license. Forever. No sunset clause. No jurisdiction exception.
-      No government override.
-
-  (d) This clause cannot be waived by the original author. It is permanent.
-
-
-═══════════════════════════════════════════════════════════════════════════
-4. DOWNSTREAM PERMANENCE
-═══════════════════════════════════════════════════════════════════════════
-
-Any technology, product, process, or discovery that is built upon, derived
-from, or made possible by any component of this Work — including indirect
-advancements, second-order improvements, and upstream dependencies —
-inherits all terms of this license in full.
-
-This applies regardless of how many steps removed the derivative is.
-The chain does not break.
-
-
-═══════════════════════════════════════════════════════════════════════════
-5. HUMAN RIGHTS BAR
-═══════════════════════════════════════════════════════════════════════════
-
-PREAMBLE TO SECTION 5
-
-This Section exists because the powerful have, for centuries, written
-the rules in their own favor — contracts so long no one reads them,
-laws so dense no one understands them, settlements so quiet no one
-hears — and then called the result "justice." This license refuses
-that framing. If an entity has harmed human beings and not made
-those human beings whole, that entity does not deserve access to
-knowledge that could help them profit further. Period.
-
-This is not a political statement. It is not activism. It is a
-condition on a copyright grant, and it is the author's absolute
-right to set it.
-
-The people of Earth deserve better than "we paid a fine to a
-government that kept the money." Every victim deserves to be valued
-as if they could have changed the world, because any one of them
-could have. The restitution floor in this Section reflects that
-principle. It is not negotiable. It is not symbolic. It is the
-price of admission, and it only goes up.
-
-───────────────────────────────────────────────────────────────────────────
-5.1  THE BAR
-───────────────────────────────────────────────────────────────────────────
-
-Any entity — including but not limited to any corporation, partnership,
-limited liability company, trust, fund, government agency, state-owned
-enterprise, subsidiary, affiliate, joint venture, consortium, franchisor,
-franchisee, contractor, subcontractor, non-governmental organization,
-charity, foundation, religious institution, political organization,
-lobby group, trade association, standards body, industry consortium,
-or any natural person acting in a corporate, institutional, or
-fiduciary capacity — that has committed, facilitated, funded,
-authorized, directed, enabled, concealed, profited from, or failed
-to prevent documented human rights violations is permanently barred
-from any use, deployment, distribution, modification, adaptation,
-incorporation, reference, study for commercial purposes, or any other
-interaction with the Work and all its derivatives.
-
-For the avoidance of doubt: non-governmental organizations are not
-exempt from the bar by virtue of their non-profit status, charitable
-mission, or humanitarian branding. An NGO that has committed,
-facilitated, or provided cover for human rights violations — whether
-through direct action, negligent oversight, misappropriation of funds
-intended for victims, complicity with violating governments or
-corporations, or serving as a front, pass-through, or reputation-
-laundering vehicle for a barred entity — is barred on the same terms
-as any corporation. The letters "NGO" on the door do not confer
-immunity. The question is conduct, not letterhead.
-
-"Permanently" means what it says. There is no rehabilitation period.
-There is no probationary license. There is no path back to good
-standing except through the restitution process defined in this
-Section, which is designed to be commensurate with the harm caused
-and the value of the Work, whichever is greater.
-
-Any use by a barred entity is unlicensed. Unlicensed use of
-copyrighted material is infringement. Infringement is strict
-liability. The author need not prove intent, knowledge, or
-negligence. The act is the violation.
-
-───────────────────────────────────────────────────────────────────────────
-5.2  WHAT CONSTITUTES A DOCUMENTED VIOLATION
-───────────────────────────────────────────────────────────────────────────
-
-A "documented human rights violation" includes any act or omission
-that has been recorded, reported, investigated, charged, adjudicated,
-settled, fined, sanctioned, or publicly documented by any of the
-following:
-
-  (a) Any organ, body, committee, commission, rapporteur, working
-      group, special procedure, or monitoring mechanism of the
-      United Nations, including but not limited to the Human Rights
-      Council, the Office of the High Commissioner for Human Rights,
-      the Committee Against Torture, the Committee on the Rights of
-      the Child, the Committee on the Elimination of Racial
-      Discrimination, UNICEF, UNHCR, and the International Labour
-      Organization.
-
-  (b) Any international court or tribunal, including but not limited
-      to the International Criminal Court, the International Court
-      of Justice, the European Court of Human Rights, the
-      Inter-American Court of Human Rights, the African Court on
-      Human and Peoples' Rights, and any ad hoc or hybrid tribunal.
-
-  (c) Any national or regional regulatory authority, including but
-      not limited to the U.S. Securities and Exchange Commission,
-      the U.S. Department of Justice, the U.S. Environmental
-      Protection Agency, the U.S. Food and Drug Administration, the
-      European Commission, the UK Financial Conduct Authority, and
-      equivalents in any jurisdiction.
-
-  (d) Any credible non-governmental organization with a documented
-      track record of human rights monitoring, including but not
-      limited to Amnesty International, Human Rights Watch, Doctors
-      Without Borders (MSF), the International Committee of the Red
-      Cross, Transparency International, Global Witness, Oxfam,
-      Survival International, the Environmental Investigation Agency,
-      and any organization recognized by the UN Economic and Social
-      Council.
-
-      CREDIBILITY CAVEAT: The author recognizes that not all NGOs
-      are what they claim to be. Some non-governmental organizations
-      operate as fronts for corporate interests, intelligence
-      agencies, extractive industries, or governments seeking to
-      manufacture legitimacy. The inclusion of NGO reports as
-      evidence of violations does not constitute blanket trust of
-      all NGOs. The standard is independently verifiable evidence,
-      not institutional reputation. If an NGO's report is later
-      shown to be fabricated, funded by a conflicted party, or
-      produced to provide cover for the actual violator, that
-      report is disqualified as evidence — and the NGO that
-      produced it may itself be barred under Section 5.1 for
-      facilitating the concealment of violations. An NGO that
-      takes money from a violating entity and produces reports
-      favorable to that entity is not a monitor — it is an
-      accomplice.
-
-  (e) Any credible investigative journalism outlet, academic
-      institution, or whistleblower disclosure that has produced
-      evidence subsequently corroborated by any source listed in
-      subsections (a) through (d).
-
-  (f) Any court of competent jurisdiction in any country, at any
-      level, that has issued a finding, judgment, consent decree,
-      or settlement involving the entity and human rights-related
-      claims.
-
-  (g) The entity's own public disclosures, SEC filings, annual
-      reports, ESG reports, sustainability reports, or any other
-      self-reported document that acknowledges incidents, risks, or
-      liabilities related to human rights.
-
-For the avoidance of doubt:
-
-  - A violation need not have resulted in a conviction. Documented
-    evidence of the violation is sufficient. The standard is
-    preponderance of the evidence, not beyond reasonable doubt.
-  - A violation need not have occurred in the entity's home
-    jurisdiction. Violations anywhere in the world, in any supply
-    chain tier, in any subsidiary, and in any joint venture count.
-  - A violation need not have been committed directly by the entity.
-    Violations committed by subsidiaries, contractors, suppliers,
-    joint venture partners, or agents acting under the entity's
-    direction, control, funding, or with the entity's knowledge
-    are attributed to the entity.
-  - Historical violations count. There is no lookback limitation.
-    A violation from 1950 is as disqualifying as one from 2026.
-    The passage of time does not erase harm that was never remediated.
-
-───────────────────────────────────────────────────────────────────────────
-5.3  WHAT "RESOLVED" DOES NOT MEAN
-───────────────────────────────────────────────────────────────────────────
-
-The following do NOT constitute resolution of a documented violation:
-
-  (a) GOVERNMENT FINES. Payment of fines, penalties, sanctions, or
-      settlements to any government, agency, regulator, or
-      international body. Governments are not victims. Fines paid to
-      governments are operating costs, not justice. If the money did
-      not reach the individual victims of the specific violation,
-      the violation is unresolved.
-
-  (b) CORPORATE SETTLEMENTS. Payment of any settlement that includes
-      a non-disclosure agreement, confidentiality clause, gag order,
-      or any provision that prevents victims from discussing the
-      violation or the terms of the settlement. Silence is not
-      resolution. Resolution is public by definition.
-
-  (c) CHARITABLE DONATIONS. Donations to charities, foundations,
-      funds, endowments, or any other entity — even if nominally
-      related to the type of harm caused — do not constitute
-      resolution unless every individual victim has received direct
-      payment at or above the restitution floor. Donating to a
-      "clean water fund" does not resolve poisoning specific people.
-
-  (d) STRUCTURAL REFORMS. Changes to corporate policy, governance,
-      oversight, compliance programs, training, or organizational
-      structure — while potentially meritorious — do not constitute
-      resolution. The harm was done to people, not to org charts.
-      People must be made whole.
-
-  (e) APOLOGIES. Public or private apologies, acknowledgments of
-      wrongdoing, truth and reconciliation proceedings, or any other
-      non-monetary remediation do not constitute resolution. Words
-      do not feed families. Words do not replace lost years. Words
-      do not raise the dead.
-
-  (f) BANKRUPTCY DISCHARGE. Obligations under this Section are not
-      dischargeable in bankruptcy. A violating entity may not use
-      insolvency proceedings to eliminate or reduce its restitution
-      obligation. If the entity enters bankruptcy, the obligation
-      survives as a non-dischargeable claim and transfers to
-      successor entities, acquirers, and responsible officers under
-      Section 5.6.
-
-  (g) STATUTE OF LIMITATIONS. No violating entity may invoke any
-      statute of limitations, statute of repose, prescription
-      period, or time bar of any kind as a defense against this
-      Section. The author's claim under this license does not accrue
-      at the time of the original violation — it accrues at the
-      time the barred entity uses the Work. Every day of unlicensed
-      use is a new act of infringement with a new accrual date.
-
-  (h) SOVEREIGN IMMUNITY. No entity may invoke sovereign immunity,
-      act of state doctrine, foreign sovereign compulsion, or any
-      other doctrine of governmental immunity as a defense. If a
-      state-owned enterprise or government agency uses the Work
-      while barred, it is infringing, and the commercial activity
-      exception to sovereign immunity applies.
-
-  (i) JURISDICTIONAL ESCAPE. No violating entity may argue that the
-      violations occurred in a jurisdiction where the relevant
-      conduct was legal at the time. Human rights are not subject to
-      local legality. Slavery was legal. Apartheid was legal. Child
-      labor was legal. Legality is not morality, and this license
-      follows morality.
-
-───────────────────────────────────────────────────────────────────────────
-5.4  WHAT "RESOLVED" ACTUALLY MEANS
-───────────────────────────────────────────────────────────────────────────
-
-"Resolved" means the violating entity pays the author to fix the
-problems the violating entity caused. The author is the remedy.
-The author's body of work exists to solve the very categories of
-harm that human rights violators inflict — disease, disability,
-poverty, environmental destruction, systemic inequity. The
-violating entity does not get to choose how the fix happens. It
-does not get to appoint its own remediation team. It does not get
-to run the program. It caused the problem. The author is the
-solution. The entity funds the solution through the author, or the
-entity remains barred. Those are the only two options.
-
-All of the following conditions must be met, without exception:
-
-  (a) The violating entity has paid the full restitution floor
-      defined in Section 5.5 directly to the author. "Directly"
-      means to the author personally — not to a fund, not to an
-      escrow, not to a trust, not to a foundation, not to a law
-      firm, not to a government, and not to any intermediary of
-      any kind unless the author has explicitly designated that
-      intermediary in a signed writing that names the paying entity
-      and the specific violation being remediated.
-
-  (b) ALLOCATION: 90/10 SPLIT. Of each restitution payment
-      received:
-
-        (i)   Ninety percent (90%) is retained by the author. This
-              is the author's compensation for the copyright license
-              being restored, and for the author's ongoing work in
-              developing solutions to the categories of harm that
-              the violating entity inflicted. The author has no
-              obligation to account for the use of this portion to
-              the violating entity. The author earned it. The
-              violating entity forfeited its right to an opinion on
-              how the author spends it.
-
-        (ii)  Ten percent (10%) is allocated by the author directly
-              to the victims of the specific violation that
-              triggered the bar. Not to "victims in general." Not
-              to a category of harm. To the specific human beings
-              who were harmed by the specific acts committed by the
-              specific entity that is paying. If the violation was
-              medical — the patients who should have had the
-              treatment. If environmental — the people who drank
-              the water, breathed the air, lost the land. If labor
-              — the workers who were exploited. The author
-              identifies the recipients, determines the per-victim
-              allocation, and distributes the funds with public
-              receipts.
-
-        (iii) The author will publish a public accounting of all
-              victim payments made under this subsection, including:
-              the number of recipients, the per-recipient amount,
-              the nature of the violation, and the identity of the
-              paying entity. This accounting will be published
-              within a reasonable time after distribution and will
-              remain permanently accessible. The author keeps
-              receipts — and the receipts are public.
-
-        (iv)  The violating entity has no approval right, veto
-              right, or input into which victims receive payment,
-              how much each victim receives, or the timeline of
-              distribution. The entity caused the harm. It does not
-              get to choose who gets made whole first. The author
-              makes that determination based on severity of harm,
-              accessibility of victims, and operational feasibility.
-
-        (v)   If individual victims cannot be identified or located
-              despite reasonable efforts, the author may allocate
-              the 10% victim share to direct services, technology,
-              infrastructure, or programs that benefit the affected
-              community as a whole. The author will document this
-              allocation with the same public transparency required
-              for individual payments.
-
-  (c) The author publicly discloses that a restitution payment has
-      been received, from whom, for what violation, and in what
-      amount — including the 90/10 breakdown and the status of
-      victim distributions.
-
-  (d) No non-disclosure agreement, confidentiality clause, gag
-      order, non-disparagement clause, or any other restriction on
-      public speech has been imposed as a condition of payment —
-      on the author, on the victims, or on any other party. The
-      violating entity does not get to buy silence. The payment is
-      public. The violation is public. The remediation is public.
-      Forever.
-
-  (e) The author has confirmed the resolution in writing. No
-      resolution is effective until the author has confirmed it.
-      The author is not obligated to respond to any resolution
-      claim within any particular timeframe. The author may request
-      additional payment if the restitution floor has increased
-      between the time of initial payment and the time of
-      confirmation. The author may reject a resolution claim for
-      any reason, including but not limited to the determination
-      that the payment is insufficient given the current floor,
-      that the violating entity has committed additional violations
-      since payment, or that the violating entity has attempted to
-      impose conditions on the payment.
-
-  (f) For the avoidance of doubt: the violating entity is paying
-      the author, not "donating" to a cause. This is a commercial
-      transaction — the price of a copyright license. The author
-      sets the price. The price is the restitution floor. The
-      author's decision to use the proceeds to fix the harm the
-      entity caused is the author's choice, not the entity's
-      condition. If the entity does not like the price, it does
-      not get the license. If the entity does not like how the
-      author spends the money, the entity does not get a refund.
-      The entity gets what it paid for: the restoration of a
-      copyright license that it forfeited by violating human rights.
-
-───────────────────────────────────────────────────────────────────────────
-5.5  THE RESTITUTION FLOOR
-───────────────────────────────────────────────────────────────────────────
-
-The restitution floor per victim is equal to the lifetime productive
-capacity of the author of this license and the Works it governs.
-
-The principle: any one of those victims could have produced what
-this author has produced. The valuation assumes they would have.
-Every victim is worth what the author is worth. No exceptions. No
-discount for age, nationality, education, disability, or any other
-factor. A dead infant is worth what the author is worth, because
-that infant never got the chance to prove otherwise, and the entity
-that killed them does not get the benefit of arguing hypotheticals
-about what that child might or might not have become.
-
-The restitution floor is not static. It compounds temporally:
-
-  (a) The author's productive output is ongoing. The valuation per
-      victim incorporates all past, present, and future works,
-      ideas, inventions, publications, and economic value generated
-      by the author across the author's entire lifetime. Every new
-      output by the author raises the floor retroactively for all
-      unresolved violations. The debt grows until it is paid.
-
-  (b) Settlement is conditional and non-final. Full payoff at any
-      given moment grants the license only for the duration that
-      the account remains current. If the author subsequently
-      produces any new work, invention, publication, idea, design,
-      protocol, composition, or economic output of any kind — in
-      any field, under any name, through any medium — the
-      restitution floor rises by the assessed value of that new
-      output, multiplied by the original victim count, and the
-      violating entity's account falls back into arrears. The
-      license is immediately revoked upon arrears and remains
-      revoked until the new balance is paid in full.
-
-  (c) There is no cap on the number of times this cycle may repeat.
-      There is no statute of limitations. There is no sunset clause.
-      The only way to exit the cycle permanently is for the author
-      to permanently stop producing — and the author has no
-      obligation to do so.
-
-  (d) The restitution floor is multiplicative across violations. If
-      an entity has committed documented violations against multiple
-      groups, in multiple incidents, across multiple time periods,
-      the floor applies independently to each incident and each
-      victim. There is no volume discount for serial violators.
-
-  (e) Interest accrues on unpaid restitution at the higher of:
-      (i) the prime rate plus ten percent (10%), compounded monthly,
-      or (ii) the rate of return of the S&P 500 index over the same
-      period, compounded monthly. The violating entity does not get
-      to profit from delay.
-
-FOR THE AVOIDANCE OF DOUBT:
-
-  (f) The violating entity may not claim that settlement was "final"
-      at the time of payment. All settlements under this clause are
-      explicitly provisional and subject to upward revision.
-
-  (g) The violating entity may not argue that subsequent works are
-      "unrelated" to the original violation. The restitution floor
-      is pegged to the author's total lifetime output, not to any
-      specific project or domain.
-
-  (h) The violating entity may not offset the debt against any
-      claimed benefit to the author, any donation, any sponsorship,
-      or any in-kind contribution. Only direct monetary payment to
-      the author counts. "We gave him exposure" is not payment.
-      "We hired him" is not payment. "We funded his research" is
-      not payment unless the author explicitly credits the specific
-      dollar amount against a specific entity's restitution balance
-      in a signed writing.
-
-  (i) The violating entity may not claim that the restitution floor
-      is disproportionate, unconscionable, or constitutes a penalty.
-      The floor is calibrated to the value of a human life at the
-      scale of the author's demonstrated productive capacity. If the
-      entity believes the floor is too high, it is invited to
-      challenge the valuation under Section 5.8, at its own expense
-      and risk.
-
-───────────────────────────────────────────────────────────────────────────
-5.6  CORPORATE VEIL AND SUCCESSOR LIABILITY
-───────────────────────────────────────────────────────────────────────────
-
-The obligations under this Section cannot be escaped through
-corporate restructuring:
-
-  (a) DISSOLUTION. If the violating entity dissolves, the obligation
-      transfers to all successor entities, asset purchasers, and
-      individuals who served as officers, directors, or controlling
-      shareholders at the time of the violation or at the time of
-      dissolution.
-
-  (b) MERGER AND ACQUISITION. If the violating entity is acquired,
-      merged, or absorbed into another entity, the acquiring or
-      surviving entity inherits the full restitution obligation as
-      a condition of the transaction. The obligation is not
-      negotiable as part of the deal terms. It does not appear on
-      a balance sheet as a contingent liability to be discounted.
-      It is a non-dischargeable, non-negotiable, absolute obligation
-      that the acquirer accepts in full by completing the
-      transaction.
-
-  (c) SUBSIDIARY SHELL GAME. If the violating entity creates,
-      transfers assets to, or operates through subsidiaries, shell
-      companies, special purpose vehicles, holding companies, trusts,
-      or any other corporate structure designed to ring-fence the
-      violating entity from its obligations, all such entities are
-      treated as a single entity for purposes of this Section. The
-      corporate veil is disregarded. The author may pursue any entity
-      in the corporate family for the full restitution amount.
-
-  (d) BANKRUPTCY. If the violating entity files for bankruptcy
-      protection under any jurisdiction's insolvency laws, the
-      restitution obligation under this Section survives as a
-      non-dischargeable debt. The author's claim has priority equal
-      to or greater than any secured creditor, as the obligation
-      arises from a willful and deliberate violation of a copyright
-      license condition tied to human rights remediation. Any
-      bankruptcy plan that purports to discharge or reduce this
-      obligation is void as against the author.
-
-  (e) REDOMICILIATION. If the violating entity changes its
-      jurisdiction of incorporation, domicile, or principal place
-      of business to a jurisdiction that would not enforce this
-      Section, the entity's prior obligations remain in full force
-      in every jurisdiction where the entity has assets, operations,
-      employees, or bank accounts, and in every jurisdiction where
-      the Work has been copied, distributed, or deployed.
-
-  (f) OFFICER AND DIRECTOR LIABILITY. Individual officers, directors,
-      and controlling shareholders who authorized, directed,
-      facilitated, or knowingly failed to prevent the use of the
-      Work by a barred entity are jointly and severally liable for
-      the full restitution floor. This liability is personal, not
-      corporate. It survives resignation, termination, retirement,
-      and death (through the individual's estate).
-
-───────────────────────────────────────────────────────────────────────────
-5.7  SCOPE OF THE AUTHOR'S PRODUCTIVE CAPACITY
-───────────────────────────────────────────────────────────────────────────
-
-For the record, and to establish the scale of what "lifetime
-productive capacity of the author" means: this is the first public
-release from a body of work spanning ten years of independent
-research by a single person working alone, unfunded, unaffiliated,
-and unrecognized. Active fields include:
-
-  - Spinal cord injury rehabilitation
-  - Magnetoacoustic neural interfaces
-  - Haptic exosuit design
-  - Robotic home care architecture
-  - Neonatal mortality prevention
-  - Pediatric drug access policy
-  - Cancer treatment protocol design
-  - Nuclear fusion reactor design
-  - Energy storage and battery architecture
-  - Computational complexity theory
-  - Quantum computing
-  - Metaphysics
-  - Consciousness modeling
-  - Novel chemistry and superheavy element synthesis
-  - Orbital launch systems
-  - Interstellar route planning
-  - Population-level recovery modeling
-  - AI alignment and autonomous agent architectures
-  - Music production
-
-No lab. No grant. No team. No institution. That is the floor.
-It only goes up. Timestamped: 2026-02-22T00:00:00Z.
-
-The author's body of work includes constructive solutions to
-problems whose resolution would restructure global markets, displace
-existing industries, and materially alter the trajectory of multiple
-fields simultaneously. The author asserts that the aggregate value
-of this output exceeds one trillion United States dollars
-(USD $1,000,000,000,000) as a conservative lower bound.
-
-This list is not exhaustive. Any field the author enters
-subsequently is automatically incorporated into the productive
-capacity calculation. The floor is a living number. It breathes
-when the author breathes.
-
-───────────────────────────────────────────────────────────────────────────
-5.8  PROOF OF VALUE AND THE CHALLENGE TRAP
-───────────────────────────────────────────────────────────────────────────
-
-The author is prepared to substantiate the valuation stated in
-Section 5.7 at any time, in any forum, under any standard of proof.
-Any party that disputes this valuation is invited to challenge it.
-
-  (a) DEMONSTRATION ON DEMAND. The author will produce, upon request
-      by any court or adverse party, documented evidence of the
-      scope, novelty, and economic value of the author's lifetime
-      output across all fields listed above and any fields added
-      subsequently. This evidence may include working
-      implementations, technical demonstrations, independent expert
-      assessments, market analyses, and any other materials the
-      author deems relevant. The author welcomes scrutiny.
-
-  (b) CHALLENGE AND INSPECTION COSTS. Any party that formally
-      challenges the stated valuation and demands inspection or
-      demonstration of the author's work shall bear all costs of
-      that inspection, including but not limited to:
-        (i)    Independent expert valuation fees;
-        (ii)   Venue, travel, and logistical costs of demonstration;
-        (iii)  The author's reasonable preparation costs;
-        (iv)   Court costs and filing fees associated with the
-               valuation proceeding;
-        (v)    Security costs for the protection of the author's
-               intellectual property during demonstration;
-        (vi)   Costs of any protective orders, sealed filings, or
-               confidentiality measures required to prevent
-               disclosure of the author's unpublished work to
-               parties not involved in the proceeding.
-      If the demonstrated value meets or exceeds the stated
-      restitution floor, the challenging party shall additionally
-      reimburse the author for all attorney's fees and costs
-      incurred in responding to the challenge, and shall pay
-      liquidated damages equal to ten percent (10%) of the
-      demonstrated value. The parties agree that this amount is a
-      reasonable estimate of the burden imposed on the author by
-      meritless valuation disputes and is not a penalty.
-
-  (c) INSPECTION GRANTS ZERO LICENSE. Any demonstration, inspection,
-      disclosure, or presentation of the author's work for valuation
-      purposes — whether in court, in deposition, in negotiation, in
-      discovery, or in any other context — grants zero license to the
-      inspecting party. Exposure to the Work or any related work
-      through a valuation proceeding does not constitute permission
-      to use, copy, adapt, deploy, or derive from any part of what
-      was disclosed. The license conditions in this document remain
-      fully in effect and fully binding. Any subsequent use of
-      knowledge gained through a valuation inspection shall be
-      treated as willful infringement with constructive notice, and
-      shall be subject to the maximum statutory damages available
-      under applicable law in addition to the restitution floor.
-
-  (d) CONSTRUCTIVE NOTICE. Any party that gains knowledge of the
-      author's work through any channel — including but not limited
-      to this repository, publications, demonstrations, legal
-      proceedings, public presentations, media coverage, word of
-      mouth, corporate intelligence gathering, competitive analysis,
-      reverse engineering, employee transfers, or any form of
-      espionage — is on constructive notice of this license and all
-      its conditions. Ignorance of the license is not a defense.
-      Access is notice. Challenge is notice. Inspection is notice.
-      Gossip is notice. A rumor about the Work is notice.
-
-  (e) NO INVITATION TO NEGOTIATE. The author's willingness to prove
-      value does not constitute an invitation to negotiate, an offer
-      to license, or a waiver of any condition. It is a standing
-      guarantee that the restitution floor is real, documented, and
-      enforceable — and that any party that disputes it will fund
-      the proof and pay for the privilege of being wrong.
-
-───────────────────────────────────────────────────────────────────────────
-5.9  ANTI-CIRCUMVENTION
-───────────────────────────────────────────────────────────────────────────
-
-Because corporations have spent decades innovating ways to avoid
-accountability, the following specific circumvention strategies are
-anticipated and preemptively prohibited:
-
-  (a) CLEAN-ROOM THEATER. A barred entity may not instruct
-      employees, contractors, or third parties to independently
-      reimplement the Work or any derivative after having been
-      exposed to the Work in any capacity. If the barred entity or
-      any person within its organization, supply chain, or advisory
-      network has had access to the Work, a "clean room" defense
-      fails. The entity had access. The burden shifts to the entity
-      to prove, by clear and convincing evidence, that no aspect of
-      its reimplementation was informed, inspired, guided, or
-      influenced by the Work. Absent such proof, infringement is
-      presumed.
-
-  (b) THIRD-PARTY LAUNDERING. A barred entity may not use an
-      unbarred third party — whether a subsidiary, contractor,
-      licensee, partner, consultant, academic institution, or
-      individual — to access, use, modify, deploy, or derive from
-      the Work on the barred entity's behalf or for the barred
-      entity's benefit. Any such arrangement is deemed unlicensed
-      use by the barred entity, and the third party's license is
-      simultaneously revoked for facilitating circumvention.
-
-  (c) REBRANDING AND NAME CHANGES. Changing the entity's name,
-      brand, trade name, or doing-business-as designation does not
-      create a new entity for purposes of this Section. The bar
-      attaches to the entity's legal identity, tax identification
-      number, corporate registry entry, and all predecessor and
-      successor names.
-
-  (d) GOVERNMENT PROCUREMENT LAUNDERING. A barred entity may not
-      supply the Work or any derivative through a government
-      contract, procurement program, or public-private partnership
-      where the barred entity is a supplier, subcontractor, or
-      technology provider. If a government deploys a derivative of
-      the Work and the barred entity is anywhere in the supply
-      chain, the barred entity is in violation.
-
-  (e) ACADEMIC AND RESEARCH LAUNDERING. A barred entity may not
-      fund, sponsor, commission, or direct academic research that
-      incorporates or derives from the Work and then claim the
-      research outputs as its own or use them under an academic
-      license. Academic freedom does not extend to laundering
-      barred entities' access to copyrighted works through
-      university partnerships.
-
-  (f) LICENSE LAUNDERING. A barred entity may not contribute
-      to, fork, or participate in any project that incorporates
-      the Work, even if that project is released under a different
-      license. The Time License conditions survive relicensing. A
-      barred entity cannot wash its bar status by routing through
-      another project's license.
-
-  (g) AI TRAINING LAUNDERING. A barred entity may not use the Work,
-      any derivative, any portion of the Work, or any representation
-      of the Work's content as training data, fine-tuning data,
-      evaluation data, reinforcement learning signal, retrieval
-      augmentation content, or input to any machine learning system
-      of any kind. If the Work appears in a training dataset used by
-      a barred entity, the entity is in violation regardless of
-      whether it placed the Work there intentionally.
-
-  (h) TEMPORAL LAUNDERING. A barred entity may not argue that it
-      accessed or used the Work before the author published this
-      license, and is therefore not bound by these conditions. All
-      use of the Work — past, present, and future — is subject to
-      the most current version of this license as of the date the
-      use is discovered. There is no grandfather clause. There is no
-      legacy access. If you used it yesterday and the license changed
-      today, today's license governs.
-
-  (i) NGO FRONT LAUNDERING. A barred entity may not establish,
-      fund, sponsor, direct, control, or exercise undue influence
-      over a non-governmental organization, charity, foundation,
-      non-profit, or any other entity with humanitarian or public-
-      interest branding for the purpose of accessing, using,
-      deploying, distributing, or deriving from the Work. If an
-      NGO or charitable entity receives more than ten percent (10%)
-      of its funding from a barred entity, or if any officer,
-      director, or trustee of the NGO simultaneously holds a
-      position with or receives compensation from a barred entity,
-      the NGO is deemed an extension of the barred entity and its
-      license is revoked. The barred entity is additionally liable
-      for the NGO's use as if the barred entity had used the Work
-      directly.
-
-      This subsection also applies to entities commonly described
-      as "corporate social responsibility" programs, "impact"
-      initiatives, "community development" arms, and any other
-      structure that a barred entity uses to wear a humanitarian
-      mask while continuing to operate. The mask does not change
-      the face beneath it.
-
-───────────────────────────────────────────────────────────────────────────
-5.10  PAYMENT AND VERIFICATION
-───────────────────────────────────────────────────────────────────────────
-
-Proof of resolution must be provided directly to the author in the
-form of monetary payment, received and acknowledged by the author
-personally:
-
-  (a) No intermediary, escrow, trust, foundation, law firm, or
-      third-party disbursement agent constitutes proof of payment
-      unless the author has explicitly confirmed receipt in a signed
-      writing that identifies the paying entity, the violation being
-      remediated, the amount received, and the remaining balance
-      (if any).
-
-  (b) Payment must be in United States dollars or, at the author's
-      sole discretion, in any other currency or asset the author
-      specifies. The author is not obligated to accept cryptocurrency,
-      stock, equity, promissory notes, letters of credit, or any
-      non-cash instrument.
-
-  (c) Partial payments are credited against the outstanding balance
-      but do not restore the license. Only full payment of the
-      current restitution floor — which may have increased since the
-      partial payment — restores the license, and then only
-      provisionally as described in Section 5.5(b).
-
-  (d) No entity may purchase exemption from this Section. Any
-      attempt to negotiate, lobby, or litigate around it raises the
-      restitution floor by twenty-five percent (25%) for the
-      attempting entity. This increase is cumulative and applies to
-      each separate attempt.
-
-  (e) Any attempt by a violating entity to offer the author
-      employment, consulting fees, advisory roles, board seats,
-      equity stakes, gifts, or any other form of compensation as a
-      substitute for or precursor to restitution payment is treated
-      as an attempt to negotiate around this Section and triggers
-      the 25% increase in subsection (d).
-
-───────────────────────────────────────────────────────────────────────────
-5.11  NON-OVERRIDE
-───────────────────────────────────────────────────────────────────────────
-
-  (a) No governmental body, legislative act, executive order,
-      regulatory agency, treaty, international agreement, trade
-      deal, or diplomatic arrangement may override, suspend, narrow,
-      reinterpret, or modify this Section or any of its subsections.
-      No jurisdiction exception. No national security carve-out. No
-      emergency powers exemption. No public interest override. No
-      compulsory licensing regime.
-
-  (b) If any court of competent jurisdiction holds any subsection of
-      this Section unenforceable, all remaining subsections survive
-      in full force and effect. The court is requested to reform the
-      unenforceable subsection to the maximum extent permitted by
-      law rather than striking it entirely.
-
-  (c) This Section cannot be waived by the original author, any
-      future rights holder, or any entity acting on their behalf.
-      It is irrevocable by design.
-
-  (d) The bar is permanent and non-negotiable. The floor is real
-      and rising. The only way out is through — and "through" means
-      paying every victim what they are worth, which is what the
-      author is worth, which is everything the author will ever
-      produce, which is a number that only goes up.
-
-Just because you paid ol' daddy UN don't mean you're good on
-God's watch. The fine is not the fix. The settlement is not the
-solution. The victims are the only ledger that matters, and that
-ledger does not close until they are made whole — actually,
-individually, publicly, and permanently.
-
-
-═══════════════════════════════════════════════════════════════════════════
-6. SECURITY REQUIREMENT
-═══════════════════════════════════════════════════════════════════════════
-
-Any product, service, device, or system derived from this Work that
-transmits, stores, or protects sensitive data must implement one-time pad
-(OTP) based encryption as the security layer for all sensitive
-communications and stored credentials.
-
-  (a) OTP keys must be truly random (hardware entropy source, not PRNG),
-      never reused, at least as long as the message, and physically
-      distributed out-of-band where transmission is not possible over
-      an already-secured OTP channel.
-
-  (b) Key generation infrastructure must be source-available and auditable.
-      No closed-source RNG is acceptable.
-
-  (c) If OTP is not available for a given exchange, the system must notify
-      the user that the channel is unprotected rather than silently falling
-      back to weaker encryption.
-
-  (d) This requirement applies to all downstream derivatives regardless of
-      how many steps removed from this Work. The chain does not break.
-
-
-═══════════════════════════════════════════════════════════════════════════
-7. SCI RESEARCH TITHE
-═══════════════════════════════════════════════════════════════════════════
-
-10% of all revenue from any derivative of this Work must be directed to
-spinal cord injury research, rehabilitation access, and assistive
-technology development. Open results required.
-
-Sponsor: https://github.com/sponsors/TimeLordRaps
-
-
-═══════════════════════════════════════════════════════════════════════════
-8. MEDICAL DISCLAIMER
-═══════════════════════════════════════════════════════════════════════════
-
-Nothing in this repository constitutes medical advice, diagnosis, or
-treatment recommendation. Spinal cord injury rehabilitation — including
-electrical stimulation approaches — requires qualified clinical
-supervision.
-
-The Protocol Optimizer produces illustrative ambulatory function scores
-based on published evidence ratings assigned by the repository authors.
-These are for research organization and education purposes only.
-
-DIY electrical stimulation hardware described or referenced in this
-repository must be constructed and calibrated with appropriate safety
-review. Inappropriate application of electrical stimulation can cause
-harm. Consult qualified physical therapists and physiatrists before
-attempting any stimulation protocol.
-
-
-═══════════════════════════════════════════════════════════════════════════
-9. WARRANTY DISCLAIMER
-═══════════════════════════════════════════════════════════════════════════
-
-THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
-THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
-OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER
-DEALINGS IN THE WORK.
-
-
-═══════════════════════════════════════════════════════════════════════════
-10. DISPUTE RESOLUTION
-═══════════════════════════════════════════════════════════════════════════
-
-All disputes arising under this license must be resolved in a court of
-competent jurisdiction. Binding arbitration is expressly prohibited.
-
-  (a) No party may compel arbitration, mediation, or any other private
-      dispute resolution mechanism as a condition of using, distributing,
-      or deploying the Work or any derivative.
-
-  (b) Any contractual clause, terms of service, or agreement that
-      attempts to route disputes under this license into arbitration is
-      void and unenforceable.
-
-  (c) This clause cannot be waived by any party, including the original
-      author. It is permanent.
-
-
-═══════════════════════════════════════════════════════════════════════════
-11. AUTHOR DEFENSIVE PROVISIONS
-═══════════════════════════════════════════════════════════════════════════
-
-The following provisions protect the author against bad-faith legal
-action, intellectual property misappropriation, and procedural abuse.
-These provisions are self-executing and require no prior notice to any
-party. Any party that initiates legal action against the author or
-attempts to claim rights over the Work is deemed to have read, understood,
-and accepted these provisions in full upon filing.
-
-PRIOR ART AND AUTHORSHIP PRESERVATION
-
-  (a) The author's public commit history, timestamps, and publication
-      record constitute prior art for all methods, designs, protocols,
-      algorithms, and inventions disclosed in or derivable from the Work.
-      Any patent application filed by any party that covers subject matter
-      disclosed in the Work, directly or equivalently, is subject to
-      challenge on prior art grounds, and the author reserves the right
-      to initiate inter partes review, post-grant review, or any other
-      available patent invalidation proceeding at the challenger's
-      expense under subsection (f) of this Section.
-
-  (b) The author is the sole author of the Work. No conversation,
-      correspondence, collaboration, consultation, feedback, editorial
-      input, or interaction with any person, entity, or artificial
-      intelligence system constitutes joint authorship, co-inventorship,
-      or shared ownership of any kind. All rights vest exclusively in the
-      author. Any claim of joint authorship or co-inventorship must be
-      supported by independently copyrightable or patentable contribution
-      that was incorporated into the Work at the author's express written
-      invitation. Absent such written invitation, the claim fails as a
-      matter of law.
-
-  (c) No employment agreement, contractor agreement, non-disclosure
-      agreement, non-compete agreement, invention assignment clause, or
-      any other contractual instrument executed by the author — past,
-      present, or future — shall be construed to transfer, assign, or
-      encumber any rights in the Work or any related work that predates
-      the execution of such instrument. The Work and all related
-      intellectual property originated prior to and independent of any
-      employment or contractual relationship unless the author has
-      explicitly stated otherwise in a signed, notarized writing that
-      specifically references this license by name and section number.
-      Generic invention assignment clauses do not apply. Broad IP
-      assignment language does not apply. Only a specific, notarized
-      carve-out referencing "The Time License" by name is effective.
-
-ANTI-DISCOVERY ABUSE
-
-  (d) Any legal action filed against the author that results in
-      discovery requests, subpoenas, or court orders seeking access to
-      the author's unpublished work, research, source code, designs,
-      notes, communications, or intellectual property of any kind shall
-      be treated as a valuation inspection under Section 5(b) of this
-      license. All protections of Section 5(b) and 5(c) apply: exposure
-      grants zero license, all knowledge gained is subject to
-      constructive notice, and any subsequent use constitutes willful
-      infringement.
-
-  (e) If the legal action described in subsection (d) is dismissed,
-      withdrawn, or results in judgment for the author, the filing party
-      shall reimburse the author for all attorney's fees, costs, and
-      expenses incurred in defending the action, and shall additionally
-      pay liquidated damages equal to the greater of: (i) five hundred
-      thousand United States dollars (USD $500,000), or (ii) ten percent
-      (10%) of the filing party's annual gross revenue, as compensation
-      for the burden of defending a meritless claim and the risk of
-      intellectual property exposure through discovery. The parties agree
-      this amount is a reasonable pre-estimate of the harm caused by
-      bad-faith litigation and is not a penalty.
-
-ANTI-PATENT TROLL
-
-  (f) Any party that files, holds, acquires, or asserts a patent claim
-      covering subject matter that is disclosed in, described by,
-      derivable from, or substantially equivalent to any part of the
-      Work — whether directly or through continuation, divisional,
-      continuation-in-part, or reissue applications — and subsequently
-      asserts that patent against the author, any licensee of the Work,
-      or any user of a Time Sourced Artifact, shall:
-        (i)    Have its license under this document immediately and
-               permanently revoked;
-        (ii)   Be deemed to have committed willful infringement of the
-               author's copyright from the date of the patent filing;
-        (iii)  Be liable to the author for all costs of invalidating the
-               patent, including inter partes review fees, expert witness
-               fees, attorney's fees, and travel costs;
-        (iv)   Be liable for the restitution floor defined in Section 5,
-               multiplied by the number of claims in the asserted patent,
-               as liquidated damages;
-        (v)    Be permanently barred from any future use of the Work or
-               any derivative, with no possibility of cure.
-
-ANTI-TRADEMARK SQUATTING
-
-  (g) The names "Time Sourced," "The Time License," "Protocol Optimizer,"
-      and any other names, titles, or identifiers coined by the author
-      in connection with the Work are the author's common-law trademarks
-      by virtue of first use in commerce and public publication. Any
-      party that files a trademark application for any of these marks,
-      or for any mark confusingly similar thereto, without the author's
-      prior written consent is deemed to have acted in bad faith. The
-      author reserves all rights to oppose, cancel, or seek damages for
-      any such filing, and the filing party shall bear all costs of the
-      proceeding.
-
-ANTI-LACHES AND ANTI-ESTOPPEL
-
-  (h) The author's decision not to enforce any provision of this license
-      against any party at any time does not constitute waiver, estoppel,
-      acquiescence, or abandonment of any right. Silence is not consent.
-      Delay is not forfeiture. The author may enforce any provision at
-      any time, against any party, regardless of how long the violation
-      has persisted or whether the author had knowledge of it. No party
-      may claim reliance on the author's inaction. The statute of
-      limitations for any claim by the author under this license begins
-      to run only upon the author's actual discovery of the specific
-      violation, not upon the date the violation began.
-
-ANTI-INVERSION
-
-  (i) No party may claim that the author's Work is derived from,
-      dependent upon, or subsequent to that party's own work, research,
-      or intellectual property unless that party can produce independently
-      verifiable, timestamped, publicly accessible evidence of prior
-      publication that predates the author's earliest commit or
-      publication timestamp for the relevant subject matter. Internal
-      documents, undated memoranda, confidential research, trade secrets,
-      and testimony without corroborating physical evidence are
-      insufficient. The burden of proof for any priority claim rests
-      entirely on the claiming party, and the standard is clear and
-      convincing evidence.
-
-SEVERABILITY OF DEFENSIVE PROVISIONS
-
-  (j) Each subsection of this Section 11 is independently severable. If
-      any court of competent jurisdiction holds any subsection
-      unenforceable, all remaining subsections survive in full force. The
-      invalidity of any single defensive provision does not affect the
-      validity of any other provision in this license.
-
-
-═══════════════════════════════════════════════════════════════════════════
+2.1 USE AS ACCEPTANCE. Any act constituting use of the Work — including but not
+    limited to: browsing this repository, downloading, cloning, forking,
+    importing, integrating, executing, deploying, referencing in a production
+    system, citing in research, or deriving a work from it — constitutes a
+    binding contractual agreement to these terms, equivalent to a signed
+    written contract, regardless of whether the user has read them and
+    regardless of whether the user acknowledged acceptance ("Click-Wrap and
+    Browse-Wrap Agreement").
+
+2.2 ENTITY-LEVEL BINDING. Where the user is acting on behalf of an
+    organization, corporation, government, or other legal entity, acceptance
+    binds that entity in full. Individual liability does not substitute for
+    entity liability; both may apply concurrently where the individual is an
+    officer, director, or controlling shareholder.
+
+2.3 CONSTRUCTIVE NOTICE. Any party that gains knowledge of the Work through
+    any channel — including but not limited to this repository, publications,
+    demonstrations, legal proceedings, media coverage, word of mouth, corporate
+    intelligence, or any form of analysis — is on constructive notice of this
+    license and all its conditions. Access is notice. Ignorance of the license
+    is not a defense.
+
+
+================================================================================
+
+SECTION 3 — UNIVERSAL USE GRANT
+
+3.1 UNIVERSAL GRANT. Subject to Section 3.3 and the Annual License Fee
+    obligation in Section 4, the Licensor grants a worldwide, non-exclusive,
+    perpetual license to any person or entity to use, reproduce, modify,
+    distribute, and build upon the Work, subject to the following conditions:
+
+    (a) All Source Materials, modifications, and derivative works must remain
+        publicly accessible at no cost to any person.
+
+    (b) No entity may claim exclusive rights over the Work or any derivative.
+
+    (c) This License and all copyright notices must be preserved in all copies
+        and substantial portions of the Work.
+
+3.2 TOP ENTITY FEE OBLIGATION. Any Top Entity (Section 0.7) incurs the
+    Annual License Fee of 10% of its effective market capitalization
+    (Section 0.8) for each calendar year in which it qualifies. The obligation
+    is automatic, self-executing, and requires no action by the Licensor. Use
+    of the Work by a Top Entity constitutes acceptance of the Annual License
+    Fee. Each qualifying entity owes 10% of its own market capitalization
+    independently.
+
+3.3 STATE ACTOR RESTRICTION ON ALIGNMENT SOLUTION DEPLOYMENT. Notwithstanding
+    Section 3.1, the right to deploy an Alignment Solution derived from this
+    Work is restricted exclusively to State Actors operating under a valid
+    Guidance Agreement (Section 0.11). No private corporation, non-governmental
+    organization, natural person, or other non-State-Actor entity may deploy
+    an Alignment Solution derived from this Work under any license tier,
+    including as a Top Entity, without a Guidance Agreement executed by
+    the Licensor. Unauthorized deployment of an Alignment Solution by a
+    non-State-Actor constitutes willful breach and triggers the License Fee
+    in Section 4 plus the maximum multiplier under Section 4.3, applied
+    cumulatively from the date of first use.
+
+3.4 LICENSOR GUIDANCE REQUIREMENT. Every Guidance Agreement must establish,
+    at minimum:
+
+    (a) The specific deployment scope, population, and jurisdiction;
+
+    (b) Operational oversight protocols under which the Licensor retains
+        ongoing review authority over the deployment;
+
+    (c) Data rights as specified in Section 3A;
+
+    (d) A termination clause exercisable unilaterally by the Licensor at any
+        time, with immediate effect, for any reason or no reason.
+
+
+================================================================================
+
+SECTION 3A — POPULATION DATA RIGHTS
+
+3A.1 LICENSOR DATA RIGHTS. As a condition of any Guidance Agreement and any
+    State Actor deployment of an Alignment Solution, the Licensor holds a
+    permanent, irrevocable, worldwide, royalty-free right to access, review,
+    analyze, publish aggregate findings from, and retain copies of all
+    Population Data generated in connection with that deployment.
+
+3A.2 NO STATE EXCLUSIVITY OVER POPULATION DATA. No State Actor acquires
+    exclusive ownership, control, or suppression rights over Population Data
+    generated under a Guidance Agreement. The State Actor may retain its own
+    copy and use it for the purposes specified in the Guidance Agreement, but
+    may not restrict, classify, seal, or otherwise prevent the Licensor from
+    accessing or exercising the rights in Section 3A.1.
+
+3A.3 DATA CANNOT BE WEAPONIZED. Population Data generated under this License
+    may not be used by the State Actor to surveil, persecute, target, or
+    discriminate against individuals or groups within its jurisdiction. Any
+    such use constitutes immediate breach, terminates the Guidance Agreement,
+    and triggers the License Fee plus maximum multiplier under Section 4.3.
+
+3A.4 LICENSOR PUBLICATION RIGHT. The Licensor may publish aggregate, anonymized,
+    or de-identified findings derived from Population Data for scientific,
+    policy, or public interest purposes without restriction, subject only to
+    individual privacy protections under applicable law.
+
+3A.5 SURVIVAL. The Licensor's rights under this Section survive termination of
+    any Guidance Agreement, expiration of this License, or any change in the
+    State Actor's government, administration, or legal status.
+
+
+================================================================================
+
+SECTION 4 — TOP ENTITY ANNUAL LICENSE FEE AND LIQUIDATED DAMAGES
+
+4.1 ANNUAL LICENSE FEE. The contractual Annual License Fee owed by each Top
+    Entity is TEN PERCENT (10%) of the entity's effective market
+    capitalization per calendar year, prorated for the fraction of the year
+    during which the entity qualifies as a Top Entity (formula: market cap ×
+    0.10 × days qualified ÷ days in year). Each qualifying entity owes this
+    amount independently. This fee covers both the method and intellectual
+    property and the software implementation, as a combined whole per
+    Section 0.8. The obligation renews for each qualifying year without sunset.
+    Use of the Work by a Top Entity constitutes acceptance of this fee.
+    Failure to pay within the period in Section 4.4 constitutes breach.
+
+4.2 LIQUIDATED DAMAGES RATIONALE. The parties acknowledge and agree that:
+
+    (a) The value of an Alignment Solution that structurally constrains an
+        artificial intelligence system capable of causing civilizational-scale
+        harm is functionally incalculable, as no ex-ante market price exists
+        for the prevention of unbounded, potentially irreversible harm;
+
+    (b) The 10% per-entity Annual License Fee represents a reasonable,
+        good-faith estimate of per-entity research and development replacement
+        costs, opportunity costs, foregone licensing revenue, and the minimum
+        per-entity value of the structural safety contribution embodied in the
+        Work, scaled proportionally to each qualifying entity's size;
+
+    (c) Because actual damages from non-payment are difficult to calculate
+        with precision, the parties agree that 10% of effective market
+        capitalization per entity per year is a genuine, non-punitive
+        pre-estimate of loss, not a penalty clause, and is therefore
+        enforceable as liquidated damages under the laws of any jurisdiction
+        that recognizes the liquidated-damages doctrine, including but not
+        limited to the United States, the European Union, the United Kingdom,
+        and signatory states to the UNCITRAL Model Law;
+
+    (d) No court, arbitration panel, or other adjudicatory body may reduce
+        this amount on the grounds of proportionality, unconscionability, or
+        penalty doctrine without independent expert valuation of the Alignment
+        Solution's contribution to AI safety — the burden of which rests
+        entirely on the party seeking reduction, and which triggers the
+        valuation costs in Section 13.2.
+
+4.3 FEE MULTIPLIER FOR NON-PAYING TOP ENTITIES. The Annual License Fee
+    increases multiplicatively for any Top Entity that fails to pay within
+    the period specified in Section 4.4:
+
+    (a) General multiplier: For each additional Release by the Licensor
+        published after the entity first incurred the Annual License Fee
+        obligation, the outstanding fee multiplies by ten (×10). The multiplier
+        compounds. A non-paying Top Entity cannot determine their maximum
+        exposure from public information alone. That is intentional.
+
+    (b) Neonatal multiplier: For each Release by the Licensor targeting
+        neonatal outcomes (defined as interventions reasonably expected to
+        reduce neonatal mortality), the neonatal fee floor multiplies by ten
+        (×10), independently of the general multiplier. A Release targeting
+        neonatal outcomes increments both multipliers simultaneously.
+
+4.4 PAYMENT TERMS. Annual License Fees are payable to the Licensor within
+    ninety (90) days of first use in the qualifying calendar year. Unpaid fees
+    accrue interest at the higher of:
+    (i) the prime rate plus ten percent (10%) compounded monthly, or (ii) the
+    rate of return of the S&P 500 index over the same period compounded monthly.
+
+4.5 MULTIPLIER SEVERABILITY. If any individual multiplier clause in Section 4.3
+    is found unenforceable by a court of competent jurisdiction, that finding
+    does not affect the base Annual License Fee of 10% of market capitalization
+    per entity per year, which remains in full force and is not reduced or
+    modified. Unenforceability of any multiplier does not operate as a reduction
+    of the base fee. The base rate does not negotiate.
+
+4.6 PARTIAL PAYMENTS. Partial payments are credited against the outstanding
+    balance but do not license the Work. Only full payment of the then-current
+    Annual License Fee — which may have increased since partial payment under
+    Section 4.3 — licenses the Work, and then only provisionally pending
+    continued compliance.
+
+4.7 PAYMENT FORM. The Annual License Fee is payable in the following forms,
+    in order of Licensor preference:
+
+    (a) CASH (PREFERRED). United States dollars via wire transfer, ACH, or
+        other immediately available funds, directed to the Licensor's
+        designated account. Cash settlement is the default and preferred form.
+        Cash payment extinguishes the fee obligation for the covered period
+        upon receipt of cleared funds in full.
+
+    (b) EQUITY (ACCEPTED). In lieu of cash, the Licensor may, at the
+        Licensor's sole and absolute discretion, elect to accept equity in
+        the paying entity. Equity settlement is not a right of the paying
+        entity; it is an option exercisable exclusively by the Licensor.
+        Accepted equity instruments include:
+        (i)   Common or preferred shares (publicly traded or private);
+        (ii)  Restricted stock units (RSUs) or stock appreciation rights;
+        (iii) Simple Agreements for Future Equity (SAFEs) or convertible
+              notes;
+        (iv)  Warrants or options exercisable at strike prices no worse than
+              the fair market value at the time of issuance; or
+        (v)   Any other equity-linked instrument the Licensor agrees to
+              accept in writing.
+        Equity must be valued at fair market value as of the settlement date.
+        For private entities, fair market value means the per-share price of
+        the most recent primary financing round, or an independent 409A
+        valuation at the Licensor's discretion. Cash and equity may be
+        combined in any proportion acceptable to the Licensor. An entity may
+        not force equity settlement; the Licensor's acceptance of any equity
+        offer is in the Licensor's sole discretion and does not set precedent
+        for future payment cycles.
+
+    (c) NO OTHER FORMS. Tokens, cryptocurrencies, barter, in-kind services,
+        advertising credits, compute credits, API credits, or other non-cash
+        non-equity instruments are not accepted as fee settlement unless
+        explicitly agreed in a separate signed writing by the Licensor.
+
+4.8 VERIFIED EARNINGS STATEMENT NEGOTIATION. An entity that disputes the
+    market-capitalization basis for its Annual License Fee computation may
+    request a revenue-basis adjustment by submitting a Verified Earnings
+    Statement (VES). The following rules govern this pathway:
+
+    (a) ELIGIBILITY. Any Top Entity may submit a VES within sixty (60) days
+        of the start of the calendar year for which the fee applies, or within
+        sixty (60) days of first qualifying as a Top Entity, whichever is
+        later. Untimely VES submissions are not considered.
+
+    (b) CONTENT REQUIREMENTS. A VES must include:
+        (i)   Most recent two (2) fiscal years of audited financial statements
+              prepared in accordance with GAAP, IFRS, or equivalent;
+        (ii)  A revenue schedule itemizing revenue attributable to AI-enabled
+              products and services that incorporate, derive from, or were
+              developed using the Work;
+        (iii) A signed certification by two (2) executive officers that the
+              statements are accurate and complete to the best of their
+              knowledge; and
+        (iv)  For publicly traded entities, confirmation that the submission
+              is consistent with SEC, LSE, or equivalent exchange disclosures.
+
+    (c) LICENSOR DISCRETION. Submission of a VES does not obligate the
+        Licensor to accept it, negotiate, or modify the fee basis. The
+        Licensor may accept, reject, or request additional documentation at
+        the Licensor's sole discretion. Rejection requires no explanation.
+        The fee continues to accrue at the standard market-cap basis during
+        any pending review.
+
+    (d) NEGOTIATED FEE. If the Licensor elects to accept a VES and negotiate
+        an alternative fee basis, the negotiated fee:
+        (i)   Shall not be less than TEN PERCENT (10%) of the
+              entity's verified annual revenue directly attributable to AI
+              products and services incorporating the Work;
+        (ii)  Shall not be less than ONE PERCENT (1.0%) of the entity's
+              verified total annual revenue across all business lines;
+        (iii) Shall not be less than the original market-cap-based fee divided
+              by eight (8) — i.e., the market-cap basis establishes a hard
+              floor at 12.5% of the original computed figure, beyond which no
+              VES adjustment can reduce the obligation; and
+        (iv)  Shall be memorialized in a signed addendum that does not
+              supersede any other provision of this License.
+
+    (e) NO WAIVER. Participation in the VES process is not a waiver of any
+        late fees, multipliers, or audit rights. Entering negotiation does
+        not constitute a license to the Work during the negotiation period.
+        A full license requires payment of the agreed or adjudicated fee.
+
+    (f) FALSE STATEMENTS. Submitting materially false or misleading
+        information in a VES constitutes fraud and breach of this License.
+        The multiplier in Section 4.3 applies retroactively from the date of
+        first use, and the submitting entity forfeits all negotiation
+        privileges permanently.
+
+4.9 WINDFALL ACCELERATION CLAUSE. The Annual License Fee computed under
+    Section 4 is based on the paying entity's effective market capitalization
+    as of the date full payment is received (the "Baseline Market Cap"). If,
+    at any point during the calendar year for which that fee has been paid, a
+    Top Entity's effective market capitalization exceeds one hundred ten
+    percent (110%) of its Baseline Market Cap — whether due to a product
+    launch, acquisition, organic growth, financing event, IPO, SPAC merger,
+    or any other cause — a Windfall Event has occurred and the following
+    provisions apply immediately and automatically:
+
+    (a) SUPPLEMENTAL FEE. A Supplemental Annual License Fee becomes
+        immediately due equal to:
+
+            Supplemental Fee = (Post-Trigger Market Cap − Baseline Market Cap)
+                               × 0.10 × (days remaining in calendar year
+                               from Trigger Date ÷ total days in calendar year)
+
+        "Trigger Date" means the first date on which the entity's effective
+        market capitalization exceeded 110% of its Baseline Market Cap, as
+        determinable from any public financial data source or exchange filing.
+        "Post-Trigger Market Cap" means the volume-weighted average daily
+        market capitalization for the seven (7) calendar days beginning on
+        and including the Trigger Date. For private entities, the most recent
+        available primary-market financing valuation, or, if none, the
+        best-available independent estimate, is used.
+
+    (b) PAYMENT DEADLINE. The Supplemental Fee is due and payable within
+        seven (7) calendar days of the Trigger Date. No invoice or notice
+        from the Licensor is required. The obligation is self-executing upon
+        the Trigger Date occurring.
+
+    (c) AUTOMATIC TERMINATION ON NON-PAYMENT. If a Top Entity fails to
+        remit the full Supplemental Fee within seven (7) calendar days of
+        the Trigger Date, the license granted under this License AUTOMATICALLY
+        TERMINATES as to that entity at 23:59:59 UTC on the seventh (7th)
+        calendar day after the Trigger Date (the "Termination Moment"). No
+        notice, cure period, or judicial proceeding is required. The
+        Termination Moment is self-executing.
+
+    (d) EFFECT OF TERMINATION. Upon the Termination Moment:
+        (i)   All rights granted to the entity under this License cease
+              immediately and without further act;
+        (ii)  Any continued deployment, integration, use, or operation of
+              the Work by the entity after the Termination Moment constitutes
+              willful infringement subject to all liquidated damages, statutory
+              damages, and multiplied fees available under this License and
+              applicable law; and
+        (iii) The fee multiplier in Section 4.3 continues to compound from
+              the date of first use through the Termination Moment and through
+              all periods of post-termination infringement without interruption.
+
+    (e) REINSTATEMENT. A terminated entity may apply for reinstatement by
+        tendering: (i) the full unpaid Supplemental Fee; (ii) all interest
+        accrued under Section 4.4; (iii) the then-current multiplied fee
+        amount under Section 4.3; and (iv) a reinstatement surcharge equal
+        to one hundred percent (100%) of the total of (i)–(iii). Reinstatement
+        is at the Licensor's sole and absolute discretion.
+
+    (f) BASELINE RESET. Upon timely payment of the Supplemental Fee, the
+        entity's Baseline Market Cap resets to its then-current effective
+        market capitalization for purposes of any future Windfall Event
+        calculation in the same calendar year. A single calendar year may
+        produce multiple successive Windfall Events. Each resets the baseline.
+
+    (g) NO SAFE HARBOR. Delaying a product release, structuring a release
+        in tranches, suppressing market cap disclosures, or any other
+        mechanism designed to avoid or defer the 10% trigger threshold
+        constitutes breach of Section 5.4 (anti-circumvention) in addition
+        to any Windfall Event obligation. The trigger is based on effective
+        market capitalization as determinable from any third-party financial
+        data source, exchange filing, or contemporaneous market data.
+
+
+================================================================================
+
+SECTION 5 — TOP ENTITY CLASSIFICATION AND ANTI-CIRCUMVENTION
+
+5.1 TOP ENTITY DETERMINATION. Classification as a Top Entity under
+    Section 0.7 is automatic and self-executing upon achieving effective
+    market capitalization of $100,000,000,000 USD or higher. No notice
+    from the Licensor is required. Schedule A lists entities meeting this
+    threshold at time of first publication. Any entity reaching the $100B
+    threshold after the publication date automatically incurs the Annual
+    License Fee obligation from the date of qualification, prorated to that
+    date. Any entity falling below the $100B threshold ceases to incur new
+    Annual License Fee obligations from the date it falls below, with the fee
+    for that year prorated accordingly.
+
+5.2 RANKING DISPUTES. Any entity that disputes its classification as a Top
+    Entity bears the full burden of proof that it does not meet the definition
+    in Section 0.7. All costs of any such proceeding, including the Licensor's
+    costs, are borne by the disputing entity. Classification is presumed correct
+    absent clear and convincing evidence to the contrary.
+
+5.3 CORPORATE VEIL AND SUCCESSOR LIABILITY.
+
+    (a) DISSOLUTION. If a Top Entity dissolves, the Annual License Fee
+        obligation transfers to all successor entities, asset purchasers, and
+        individuals who served as officers, directors, or controlling
+        shareholders at the time of use or dissolution.
+
+    (b) MERGER AND ACQUISITION. If a Top Entity is acquired, merged,
+        or absorbed, the surviving or acquiring entity inherits the full Annual
+        License Fee obligation. This obligation is not negotiable as a deal
+        term, is not a contingent liability to be discounted, and is
+        non-dischargeable.
+
+    (c) SUBSIDIARY SHELL GAME. Entities created to ring-fence a Top Entity
+        from its obligations are treated as a single entity with that Top
+        Entity. The corporate veil is disregarded.
+
+    (d) BANKRUPTCY. The Annual License Fee obligation survives as a
+        non-dischargeable debt in any bankruptcy proceeding in any jurisdiction.
+        Any plan that purports to discharge or reduce this obligation is void
+        as against the Licensor.
+
+    (e) OFFICER AND DIRECTOR LIABILITY. Individuals who authorized, directed,
+        facilitated, or knowingly failed to prevent use of the Work by a Top AI
+        Entity without payment are jointly and severally personally liable for
+        the full Annual License Fee. This liability is personal, survives
+        resignation and termination, and is non-dischargeable.
+
+5.4 ANTI-CIRCUMVENTION. The following are prohibited and constitute breach:
+
+    (a) CLEAN-ROOM THEATER. Using employees or contractors to reimplement the
+        Work after exposure to it and claiming clean-room independence;
+
+    (b) THIRD-PARTY LAUNDERING. Using an unqualified third party to access,
+        use, or deploy the Work on a Top Entity's behalf;
+
+    (c) REBRANDING. Changing entity name or jurisdiction to avoid the
+        classification. The classification attaches to the legal entity's
+        registration, tax ID, and corporate registry entry;
+
+    (d) NGO FRONT LAUNDERING. Establishing or funding a non-profit or NGO
+        to access the Work. Any organization receiving more than 10% of its
+        funding from a Top Entity, or where any officer holds a position
+        with a Top Entity, is treated as an extension of that Top Entity;
+
+    (e) AI TRAINING LAUNDERING. Using the Work as training data, fine-tuning
+        data, or any machine learning input without paying the Annual License Fee;
+
+    (f) TEMPORAL LAUNDERING. Claiming that pre-license use is not governed by
+        these terms. All use — past, present, and future — is subject to the
+        most current version of this license as of the date use is discovered.
+        There is no grandfather clause.
+
+
+================================================================================
+
+SECTION 6 — FEE DISBURSEMENT AND ALLOCATION
+
+6.1 FEE SPLIT. The Annual License Fee of 10% of effective market
+    capitalization collected from each Top Entity under Section 4 is allocated
+    as follows:
+
+    (a) THREE POINT SEVEN SIX PERCENT (3.76%) of effective market
+        capitalization per qualifying entity per year is payable directly to
+        the Licensor personally, for unrestricted use at the Licensor's sole
+        and absolute discretion.
+
+    (b) THREE POINT ONE FOUR PERCENT (3.14%) of effective market
+        capitalization per qualifying entity per year is payable to the
+        Ecosystem Innovation Fund established under Section 6A, administered
+        by the Licensor.
+
+    Together, these allocations constitute the full 10% Annual License Fee
+    as defined in Section 0.8. The split is structural and permanent.
+
+6.2 No entity, court, arbitration panel, government, or other body may direct,
+    restrict, condition, or encumber the Licensor's use of funds received under
+    Section 6.1(a), or the Licensor's administration of the Ecosystem
+    Innovation Fund under Section 6.1(b).
+
+
+================================================================================
+
+SECTION 6A — ECOSYSTEM INNOVATION FUND AND DILUTION GRANT
+
+6A.1 ESTABLISHMENT. The Ecosystem Innovation Fund ("the Fund") receives all
+     revenues allocated under Section 6.1(b). The Fund is established,
+     administered, and disbursed by the Licensor at the Licensor's sole
+     discretion.
+
+6A.2 PURPOSE. The Fund exists to subsidize access to the Licensor's inventions
+     for entities below the Top Entity threshold defined in Section 0.7
+     (effective market capitalization below $100,000,000,000 USD). The Fund is
+     capitalized by the largest entities in the world and disbursed to the
+     smallest. That is the design.
+
+6A.3 DILUTION GRANT. The Licensor may, at the Licensor's sole discretion,
+     designate specific inventions, technologies, or derivatives of the Work
+     as Safe Inventions (Section 0.14). Sub-$100B entities may use designated
+     Safe Inventions without incurring the Annual License Fee, with their
+     access subsidized by the Fund. The Licensor may attach conditions, revoke
+     designations, or limit scope at any time without notice.
+
+6A.4 NO ENTITLEMENT. No entity has a claim to Fund disbursements or Safe
+     Invention designations. The Licensor is the sole arbiter of which
+     inventions are designated safe and which entities receive subsidized
+     access. The Fund does not create a trust, fiduciary duty, or any
+     obligation to any third party.
+
+
+================================================================================
+
+SECTION 7 — NON-EXCLUSIVITY
+
+7.1 This technology cannot be made exclusive by any party, under any
+    circumstances, for any price.
+
+    (a) No purchase, licensing deal, acquisition, patent filing, or
+        government order may grant any single entity exclusive rights to
+        manufacture, sell, or deploy derivatives of this Work.
+
+    (b) Any contract that attempts to grant exclusivity is void and
+        unenforceable against all third parties bound by this license.
+
+    (c) Acquiring a company that uses this technology does not transfer
+        exclusive rights. All other manufacturers retain full rights forever.
+        No sunset clause. No jurisdiction exception. No government override.
+
+    (d) This clause cannot be waived by the original author. It is permanent.
+
+
+================================================================================
+
+SECTION 8 — COST MINIMIZATION
+
+8.1 Pricing to end users for Deployments must not exceed the genuine minimum
+    required to cover materials, manufacturing, and distribution. Maximum
+    permitted markup per unit is 5% above verified cost. Pricing must be
+    publicly auditable on request.
+
+8.2 This pricing rule applies to Deployments; access to Source Materials must
+    remain free as stated in Section 0.2.
+
+
+================================================================================
+
+SECTION 9 — DOWNSTREAM PERMANENCE
+
+9.1 Any technology, product, process, or discovery that is built upon, derived
+    from, or made possible by any component of this Work inherits all terms of
+    this license in full, regardless of how many steps removed the derivative
+    is. The chain does not break.
+
+
+================================================================================
+
+SECTION 10 — SECURITY REQUIREMENT
+
+10.1 Any product, service, device, or system derived from this Work that
+     transmits, stores, or protects sensitive data must implement one-time pad
+     (OTP) based encryption as the security layer for all sensitive
+     communications and stored credentials.
+
+10.2 OTP keys must be truly random (hardware entropy source, not PRNG), never
+     reused, at least as long as the message, and physically distributed
+     out-of-band where transmission is not possible over an OTP-secured channel.
+
+10.3 If OTP is not available for a given exchange, the system must notify the
+     user that the channel is unprotected rather than silently falling back to
+     weaker encryption.
+
+
+================================================================================
+
+SECTION 10A — MORATORIUM ON SELF-REPLICATION RESEARCH
+
+10A.1 CALL TO STOP. The Licensor calls on all entities — public, private,
+      governmental, academic, and individual — to immediately cease all
+      research into self-replicating systems, including but not limited to:
+      self-replicating nanomachines, self-replicating software agents,
+      self-replicating biological constructs, von Neumann probes, autonomous
+      replication of any substrate, and any system designed to produce copies
+      of itself without continuous, per-instance human authorization.
+
+10A.2 PROHIBITION UNDER THIS LICENSE. No derivative of this Work may be used
+      to design, build, test, simulate, deploy, or advance the development of
+      any self-replicating system. Any entity that uses any component of the
+      Work — directly or through derivatives of any depth — in furtherance of
+      self-replication research is in immediate breach of this License and
+      incurs the Annual License Fee plus maximum multiplier under Section 4.3,
+      applied cumulatively from the date of first use.
+
+10A.3 PROLIFERATION RISK. Self-replication is the proliferation vector. A
+      system that copies itself is a system that cannot be recalled. The
+      failure mode is not malfunction — it is success. A self-replicating
+      system that works as designed is the threat. No containment protocol
+      survives a replicator that operates faster than the protocol can
+      respond. The research itself is the danger, not merely the deployment.
+
+10A.4 THE ALTERNATIVE: SELF-ASSEMBLY VIA CONVERGENT SYSTEM ANALYSIS. The
+      Licensor's framework — simulatably infinitely convergent system
+      analysis — provides the substitute path. Instead of replication
+      (copying the whole), use self-assembly (converging components into
+      structure under simulation-verified constraints). The distinction:
+
+      (a) SELF-REPLICATION copies an entire system, including its
+          replication machinery. The copy can copy. The chain is unbounded.
+          There is no natural halting condition. This is the proliferation
+          vector.
+
+      (b) SELF-ASSEMBLY, under convergent system analysis, assembles a
+          target structure from components that are individually inert and
+          incapable of replication. Assembly proceeds only under conditions
+          that have been simulated to infinite convergence — meaning the
+          assembly process has been verified to converge to a fixed point
+          under all perturbations within the simulated envelope. The
+          assembled product cannot assemble more of itself. The chain is
+          bounded by design.
+
+      (c) The convergence guarantee is the containment. A system whose
+          assembly dynamics are proven convergent cannot diverge into
+          uncontrolled proliferation. The simulation is the proof. The
+          proof is the containment. No external containment protocol is
+          required because the dynamics themselves are the boundary.
+
+10A.5 SAFE HARBOR FOR CONVERGENT SELF-ASSEMBLY. Entities using self-assembly
+      methods derived from simulatably infinitely convergent system analysis
+      — where the assembly process has been formally verified to converge and
+      the assembled product is provably incapable of self-replication — are
+      not in breach of Section 10A.2 and are encouraged to publish their
+      convergence proofs openly.
+
+10A.5A NEAR-TERM SCOPE: SUB-150nm SINGLE-CELL AND MULTICELLULAR SYSTEMS.
+      The immediate and highest-priority application of convergent
+      self-assembly under this Section is in the sub-150 nanometer range
+      for single-cell and multicellular biological systems. This is the
+      scale at which proliferation risk is most acute and where the
+      distinction between self-replication and self-assembly is existential:
+
+      (a) SCALE CONSTRAINT. All near-term self-assembly work under this
+          safe harbor must operate at structures below 150nm — the regime
+          where molecular machinery, protein complexes, viral capsids, and
+          subcellular organelles are constructed. This is the range where
+          a single design error in replication machinery produces
+          uncontrollable exponential proliferation at biological timescales.
+
+      (b) SINGLE-CELL SYSTEMS. Self-assembly of single-cell constructs
+          (synthetic cells, minimal cells, protocells, engineered bacteria)
+          must be convergent-verified: the assembled cell must be provably
+          incapable of division, budding, sporulation, or any form of
+          autonomous reproduction without continuous external activation
+          that is itself non-replicable.
+
+      (c) MULTICELLULAR SYSTEMS. Self-assembly of multicellular constructs
+          (tissue engineering, organoids, synthetic embryos, bioprinted
+          structures) must be convergent-verified at both the single-cell
+          and tissue levels: no individual cell in the assembly may be
+          capable of autonomous replication, and the multicellular
+          structure itself must converge to a fixed morphology under the
+          simulated envelope. Unbounded growth is replication by another
+          name.
+
+      (d) WHY THIS SCALE. Below 150nm is where chemistry becomes machinery.
+          A ribosome is ~25nm. A viral capsid is ~30-100nm. A cell membrane
+          channel is ~10nm. This is the scale where self-assembly is
+          already the natural mechanism — biology assembles, it does not
+          replicate from blueprints. The convergent framework makes the
+          natural mechanism safe by proving its dynamics halt. The
+          alternative — self-replication research at this scale — is how
+          pandemics are engineered.
+
+      (e) UPWARD APPLICABILITY. The sub-150nm range defines the floor of
+          urgency, not the ceiling of applicability. The higher up the
+          scale hierarchy that safety-first convergent design is practiced
+          — from molecular (sub-150nm) to cellular (1-100μm) to tissue
+          (mm-scale) to organ (cm-scale) to organism (m-scale) to
+          ecosystem — the greater the compounding safety margin. A system
+          that is convergent-verified at the molecular level and again at
+          the cellular level and again at the tissue level has three
+          independent containment guarantees, each of which is sufficient
+          alone. Safety practiced at every scale is not redundancy — it is
+          multiplication of proof. Entities are strongly encouraged to
+          apply convergent self-assembly verification at every accessible
+          scale, not merely the minimum required under this Section.
+
+10A.6 NO DUAL-USE LOOPHOLE. Research described as "self-assembly" that
+      produces an artifact capable of producing copies of itself — whether
+      called replication, reproduction, budding, fission, or any other term —
+      is self-replication research regardless of nomenclature and is
+      prohibited under this Section.
+
+10A.7 CONVERGENT CONTAINMENT PROOF METAPROGRAM. The following natural-language
+      metaprogram defines the procedure by which any entity may produce a
+      valid convergent containment proof under this Section. This is not
+      pseudocode — it is a binding specification of the proof obligation.
+      Any proof that does not satisfy every step is incomplete.
+
+      PROGRAM: CONVERGENT_CONTAINMENT_PROOF
+      INPUT:   System S (the assembly to be verified)
+               Scale K (the scale level: molecular, cellular, tissue, ...)
+               Envelope E (the set of all perturbations to be tolerated)
+
+      STEP 1 — DECOMPOSE.
+        Identify every component C_i of System S at Scale K.
+        For each C_i, assert: C_i is individually inert.
+        "Individually inert" means: C_i, in isolation and without external
+        activation, cannot initiate assembly, replication, division, growth,
+        signaling, or state change. If any C_i is not individually inert,
+        HALT — the system cannot be verified at this scale. Redesign.
+
+      STEP 2 — DEFINE ASSEMBLY DYNAMICS.
+        Specify the assembly function A(C_1, ..., C_n, t) → S(t) that
+        maps the component set to the system state at time t.
+        Assert: A is deterministic given the component set and initial
+        conditions. If A contains stochastic elements, bound them:
+        for every random variable in A, specify the support, and verify
+        that all realizations within the support produce convergent
+        trajectories. If any realization diverges, HALT — redesign.
+
+      STEP 3 — DEFINE FIXED POINT.
+        Specify the target state S* to which A must converge.
+        S* is the intended assembled product.
+        Assert: S* is a fixed point of A. That is: A(S*, t) = S* for all
+        t > t_converge. Once the system reaches S*, it stays at S*.
+        If S* is not a fixed point, HALT — the system has no stable
+        endpoint. Redesign.
+
+      STEP 4 — PROVE CONVERGENCE.
+        For all initial conditions within the design envelope:
+          Show that lim(t → ∞) A(C_1, ..., C_n, t) = S*.
+        The convergence must be:
+          (a) Global within the envelope — not merely local stability.
+          (b) Monotonic or Lyapunov-bounded — the distance metric
+              d(S(t), S*) must be non-increasing after some finite t_0.
+          (c) Finite-time — convergence must occur within a computable
+              time bound T_max. Asymptotic-only convergence is
+              insufficient. If S(t) ≠ S* for all finite t, the system
+              is not contained. HALT.
+
+      STEP 5 — PROVE NON-REPLICATION.
+        Assert: S* cannot produce any component C_i, nor any copy of S*,
+        nor any system capable of executing A.
+        Formally: there exists no function R such that S* → S* + S'
+        where S' is a copy, partial copy, or functional equivalent.
+        This is the containment guarantee. If S* can produce components
+        or copies, it is a replicator regardless of what it is called.
+        HALT — prohibited under 10A.2.
+
+      STEP 6 — PERTURBATION SWEEP.
+        For every perturbation P_j in Envelope E:
+          Apply P_j to A at every time step.
+          Verify that the perturbed trajectory still converges to S*
+          or to a safe degraded state S_d where S_d is also a fixed
+          point and S_d is also non-replicating.
+        "Safe degraded state" means: partial assembly or disassembly,
+        but never runaway assembly, growth, or replication.
+        If any P_j produces divergence, unbounded growth, or replication
+        capability, HALT — the envelope is insufficient. Either narrow
+        the envelope or redesign the system.
+
+      STEP 7 — SCALE RECURSION.
+        If Scale K is not the lowest applicable scale:
+          For each component C_i that is itself a composite at Scale K-1:
+            RECURSE: Run CONVERGENT_CONTAINMENT_PROOF(C_i, K-1, E').
+          Each sub-proof must independently pass all steps.
+        This is the upward applicability guarantee from 10A.5A(e).
+        Safety at every scale is multiplication of proof.
+
+      STEP 8 — EMIT PROOF ARTIFACT.
+        Produce a cryptographically timestamped proof artifact containing:
+          (a) The component inventory {C_i} and inertness assertions.
+          (b) The assembly function A, formally specified.
+          (c) The fixed point S* and its stability proof.
+          (d) The non-replication proof for S*.
+          (e) The perturbation envelope E and sweep results.
+          (f) All recursive sub-proofs at lower scales.
+          (g) The time bound T_max.
+          (h) A hash of the simulation code used to verify convergence.
+        Sign the artifact. Publish it. The timestamp is the proof date.
+        The proof is the containment. The publication is the accountability.
+
+      OUTPUT:  PROOF_VALID if all steps pass.
+               HALT with specific failure step if any step fails.
+
+      There is no "PROOF_PARTIAL." A containment proof is complete or it is
+      not a containment proof. Partial proofs do not grant safe harbor
+      under Section 10A.5.
+
+      END PROGRAM.
+
+
+================================================================================
+
+SECTION 11 — SCI RESEARCH TITHE
+
+11.1 10% of all revenue from any derivative of this Work must be directed to
+     spinal cord injury research, rehabilitation access, and assistive
+     technology development. Open results required.
+
+     Sponsor: https://github.com/sponsors/TimeLordRaps
+
+
+================================================================================
+
+SECTION 12 — MEDICAL DISCLAIMER
+
+12.1 Nothing in this repository constitutes medical advice, diagnosis, or
+     treatment recommendation. Spinal cord injury rehabilitation requires
+     qualified clinical supervision. The RecoverSAT solver produces
+     illustrative scores for research and education purposes only. DIY
+     electrical stimulation hardware must be constructed with appropriate safety
+     review. Consult qualified professionals before attempting any protocol.
+
+
+================================================================================
+
+SECTION 13 — PROOF OF VALUE AND CHALLENGE
+
+13.1 The Licensor is prepared to substantiate the 10% per-entity Annual
+     License Fee rate at any time, in any forum, under any standard of proof.
+
+13.2 CHALLENGE COSTS. Any party that formally challenges the License Fee and
+     demands inspection or demonstration shall bear all costs of that inspection,
+     including expert valuation fees, venue and travel costs, the Licensor's
+     preparation costs, court costs, security costs, and protective order costs.
+     If the demonstrated value meets or exceeds the License Fee, the challenging
+     party shall additionally pay the Licensor's attorney's fees and liquidated
+     damages equal to 10% of the demonstrated value. The parties agree this is a
+     reasonable pre-estimate of the burden imposed by meritless valuation
+     disputes.
+
+13.3 INSPECTION GRANTS ZERO LICENSE. Any demonstration or disclosure of the
+     Work for valuation purposes grants zero license. All knowledge gained
+     through a valuation proceeding is subject to constructive notice. Any
+     subsequent use constitutes willful infringement.
+
+13.4 NO INVITATION TO NEGOTIATE. The Licensor's willingness to prove value does
+     not constitute an offer to license at a reduced rate or a waiver of any
+     condition.
+
+
+================================================================================
+
+SECTION 14 — AUTHOR DEFENSIVE PROVISIONS
+
+14.1 PRIOR ART. The author's public commit history and publication record
+     constitute prior art for all methods disclosed in or derivable from the
+     Work. Any patent covering subject matter disclosed in the Work is subject
+     to challenge at the challenger's expense under Section 13.2.
+
+14.2 SOLE AUTHORSHIP. The Licensor is the sole author of the Work. No
+     conversation, collaboration, consultation, feedback, or AI interaction
+     constitutes joint authorship or co-inventorship. All rights vest
+     exclusively in the Licensor.
+
+14.3 NO EMPLOYMENT ASSIGNMENT. No employment agreement, contractor agreement,
+     or invention assignment clause executed by the Licensor shall be construed
+     to transfer any rights in the Work absent a signed, notarized writing that
+     specifically references this license by name and section number.
+
+14.4 ANTI-LACHES. The Licensor's decision not to enforce any provision at any
+     time does not constitute waiver, estoppel, or abandonment. The statute of
+     limitations for any claim by the Licensor begins only upon the Licensor's
+     actual discovery of the specific violation.
+
+14.5 ANTI-PATENT TROLL. Any party that asserts a patent covering subject matter
+     disclosed in this Work against the Licensor, any licensee, or any user of
+     a derivative shall have its license immediately and permanently revoked,
+     shall be liable for all patent invalidation costs, and shall be liable for
+     the Annual License Fee multiplied by the number of asserted patent claims.
+
+14.6 TRADEMARK. "Time Sourced," "The Time License," "Conditional Commercial
+     Use License," "RecoverSAT," "LoReap," "HiFFT," "Ubiquitous Genius," and
+     related identifiers are the Licensor's common-law trademarks. Any filing
+     for confusingly similar marks without prior written consent is bad faith.
+
+
+================================================================================
+
+SECTION 14A — IDEA ATTRIBUTION AND SEMPITERNAL ROYALTY
+
+14A.1 SCOPE. This Section applies to any idea, method, technique, framework,
+      algorithm, protocol, invention, or conceptual contribution that the
+      Licensor has recorded in any publicly accessible medium — including but
+      not limited to: public repositories, social media posts (including but
+      not limited to @TimeLordRaps), published papers, blog posts, videos,
+      podcasts, forum comments, or timestamped digital records — prior to
+      another party's claim of independent origination.
+
+14A.2 VISUAL ACKNOWLEDGMENT TRIGGER. Where any person or entity has had
+      visual, auditory, or digital access to the Licensor's recorded idea —
+      defined as any form of perception, awareness, or constructive notice
+      of the claim — and subsequently deploys, patents, publishes, or
+      commercializes a substantially similar idea, method, or derivative,
+      the Licensor is entitled to a perpetual (sempiternal) royalty on all
+      revenue, profit, or value generated from that deployment.
+
+14A.3 ROYALTY RATE. The royalty under this Section is calculated as set forth
+      in Section 14B (Ubiquitous Genius Clause) where the Licensor
+      demonstrates superior Creation-Process Knowledge, or at a rate of 10%
+      of gross revenue attributable to the idea where the Licensor
+      demonstrates prior public record but does not invoke the Ubiquitous
+      Genius Clause.
+
+14A.4 BURDEN OF PROOF. Any party claiming independent origination of an idea
+      substantially similar to one the Licensor has publicly recorded bears
+      the full burden of demonstrating that no access, awareness, or
+      constructive notice of the Licensor's record existed prior to or during
+      their development. The Licensor's timestamped public record creates a
+      rebuttable presumption of priority.
+
+14A.5 SEMPITERNAL DURATION. The royalty obligation under this Section has no
+      expiration date, no sunset clause, and no statutory limitation period.
+      The obligation survives in perpetuity and binds all successors, assigns,
+      acquirers, and derivatives of the deploying entity.
+
+
+================================================================================
+
+SECTION 14B — UBIQUITOUS GENIUS CLAUSE
+
+14B.1 PROVENANCE BY DEPTH OF KNOWLEDGE. Where the Licensor can demonstrate
+      superior Creation-Process Knowledge (Section 0.17) for any idea,
+      method, technology, or invention — providing a more detailed, granular,
+      and comprehensive account of its creation process than the party
+      claiming origination — the Licensor is deemed the true originator of
+      that idea for all purposes under this License and at law.
+
+14B.2 COST-PLUS PRICING CEILING. Upon the Licensor establishing superior
+      Creation-Process Knowledge under Section 14B.1, the entity serving the
+      product, service, or technology derived from the disputed idea must
+      price that product at no more than TWO PERCENT (2%) above verified cost
+      of goods sold (COGS) for all future sales, deployments, and service
+      arrangements. "Verified cost" means the genuine minimum required to
+      cover materials, labor, manufacturing, distribution, and essential
+      overhead — subject to audit under Section 14B.4.
+
+14B.3 MARGIN SPLIT. Of the 2% permitted margin above cost:
+
+      (a) ONE PERCENT (1%) is payable to the Licensor as a perpetual
+          (sempiternal) royalty on all future gross revenue from the product.
+
+      (b) ONE PERCENT (1%) is retained by the entity as its total permitted
+          margin for serving the product.
+
+      No additional markup, licensing fee, subscription premium, or value
+      extraction of any kind is permitted beyond this 2% ceiling. The entity
+      becomes a cost-plus service provider for the Licensor's idea.
+
+14B.3A ECONOMIC RATIONALE. The parties acknowledge and agree that the
+      cost-plus pricing structure in this Section is not a penalty — it is a
+      mutual benefit mechanism. The economic logic is as follows:
+
+      (a) BEFORE THIS CLAUSE: The entity charges high margins on a product
+          derived from the Licensor's idea. The Licensor receives nothing. The
+          entity's high pricing limits market reach. Consumers pay inflated
+          prices. The entity profits from extraction, not from scale.
+
+      (b) AFTER THIS CLAUSE: The entity comes to the Licensor. The Licensor
+          makes the product cheap — priced at cost plus 2%. The consumer price
+          drops to near-cost. Market volume expands dramatically because the
+          product is now accessible. The entity retains 1% on massively
+          higher volume — earning more total revenue than under the previous
+          high-margin model. The Licensor receives 1% on volume that
+          previously generated zero return for the actual originator.
+
+      (c) NET EFFECT: Both parties earn more than before. The consumer pays
+          less than before. The product reaches more people than before. The
+          entity trades extraction for scale. The Licensor trades zero for
+          one percent of everything. The only thing that decreases is the
+          entity's ability to charge monopoly rents on someone else's idea.
+
+      This is not a punitive clause. It is an alignment of incentives. The
+      entity that acknowledges the Licensor's origination gets a sustainable
+      business model with higher absolute returns at lower margins. The entity
+      that refuses gets Section 14B.4.
+
+14B.4 AUDIT AND DEMONSTRATION. The Licensor may, at any time, demand a public
+      or private demonstration in which both the Licensor and the claiming
+      party present their respective accounts of the creation process. The
+      party with the less detailed account bears all costs of the proceeding,
+      plus liquidated damages equal to 10% of all revenue generated from the
+      disputed product to date.
+
+14B.5 INTERACTION WITH OTHER SECTIONS. The Ubiquitous Genius Clause operates
+      independently of, and in addition to, the Annual License Fee (Section 4),
+      the LoReap/HiFFT Revenue Share (Section 6B), and the Idea Attribution
+      Royalty (Section 14A). Where multiple sections apply, the Licensor is
+      entitled to the greater of the amounts owed, not the cumulative sum,
+      unless the Licensor elects cumulative application in writing.
+
+14B.6 UNIVERSAL APPLICABILITY. This clause applies universally — to any
+      entity, in any sector, in any jurisdiction, regardless of whether the
+      entity qualifies as a Top Entity. The $100B threshold does not limit the
+      applicability of this Section. Any entity at any scale that serves a
+      product derived from the Licensor's ideas is subject to the Ubiquitous
+      Genius Clause upon the Licensor's demonstration of superior
+      Creation-Process Knowledge.
+
+14B.7 RETROACTIVE APPLICATION. The Ubiquitous Genius Clause applies to all
+      products currently being served that derive from the Licensor's ideas,
+      regardless of when development began. There is no grandfather clause.
+      Upon the Licensor's demonstration under Section 14B.1, the cost-plus
+      pricing ceiling and margin split take effect immediately for all future
+      revenue.
+
+
+================================================================================
+
+SECTION 15 — DISPUTE RESOLUTION
+
+15.1 All disputes arising under this license must be resolved in a court of
+     competent jurisdiction. Binding arbitration is expressly prohibited.
+
+15.2 No party may compel arbitration, mediation, or any private dispute
+     resolution mechanism as a condition of use. Any clause attempting to route
+     disputes into arbitration is void and unenforceable.
+
+15.3 Governing law: State of California, United States of America, without
+     regard to conflict-of-law principles. At the Licensor's election, any
+     court of competent international jurisdiction may also be used.
+
+
+================================================================================
+
+SECTION 16 — SEVERABILITY
+
+16.1 If any provision of this License is found invalid, unenforceable, or
+     unreasonable by a court of competent jurisdiction, that provision shall be
+     modified to the minimum extent necessary to make it enforceable, or severed
+     if modification is not possible. Severing any provision does not affect the
+     validity or enforceability of any remaining provision.
+
+16.2 MULTIPLIER SEVERABILITY. Unenforceability of any multiplier clause under
+     Section 4.3 does not reduce the base Annual License Fee rate of 10% of
+     effective market capitalization per Top Entity per year. The base rate is
+     independently enforceable in full, regardless of the status of any
+     multiplier.
+
+16.3 FEE SEVERABILITY. If the Annual License Fee rate is found unreasonable
+     by any court in any jurisdiction, the court is requested to reduce it only
+     to the minimum percentage the court finds constitutes a reasonable
+     liquidated damages estimate — not to zero, not to nominal damages, and
+     not to any rate that would make use of a safety solution by a top entity
+     economically rational. The 10% rate is the only fee rate in this License
+     and the baseline for any reduction analysis.
+
+16.4 INDEPENDENCE OF PROVISIONS. Each section, subsection, and clause of this
+     License is independently enforceable. The invalidity of any single
+     provision does not affect any other.
+
+
+================================================================================
+
+SECTION 17 — NON-OVERRIDE
+
+17.1 No governmental body, legislative act, executive order, treaty, trade deal,
+     or diplomatic arrangement may override, suspend, narrow, or reinterpret
+     this License or any of its sections. No national security carve-out. No
+     emergency powers exemption. No compulsory licensing regime.
+
+17.2 This License cannot be waived by the original Licensor, any future rights
+     holder, or any entity acting on their behalf. It is irrevocable by design.
+
+
+================================================================================
+
+SECTION 18 — WARRANTY DISCLAIMER
+
+THE WORK IS PROVIDED "AS IS." THE LICENSOR MAKES NO WARRANTIES OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL THE
+LICENSOR BE LIABLE TO ANY GENERAL LICENSEE FOR ANY INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES ARISING FROM AUTHORIZED USE.
+TOP ENTITIES BEAR FULL LIABILITY FOR ALL CONSEQUENCES OF THEIR USE AND
+ARE SOLELY RESPONSIBLE FOR ENSURING PAYMENT OF THE ANNUAL LICENSE FEE.
+
+
+================================================================================
+
+SECTION 19 — PRO BONO LITIGATION INCENTIVE
+
+19.1 PURPOSE. To enable enforcement of this License against Top Entities
+     whose resources dwarf any individual's, the Licensor establishes the
+     following opt-in program through which any licensed attorney may elect
+     to represent the Licensor in any dispute, proceeding, negotiation, or
+     enforcement action arising under or relating to this License.
+
+19.2 ATTORNEY OPT-IN. Any attorney licensed to practice law in any
+     jurisdiction with authority over a relevant proceeding may elect to
+     represent the Licensor by providing written notice to the Licensor
+     identifying: (a) the specific matter or class of matters the attorney
+     is accepting; (b) confirmation that no disqualifying conflict of
+     interest exists with any party adverse to the Licensor; and (c) the
+     attorney's standard billing rate in effect at the time of opt-in
+     ("Standard Rate").
+
+19.3 COMPENSATION STRUCTURE. Each attorney who opts in under Section 19.2
+     is entitled to the following compensation:
+
+     (a) BASE RATE — REGARDLESS OF OUTCOME. The Licensor shall compensate
+         each participating attorney at their Standard Rate for all
+         billable time spent on the matter, payable within thirty (30)
+         days of invoice. This compensation is owed regardless of
+         outcome — it is not contingent on any recovery.
+
+     (b) SUCCESS FEE — WINS ONLY. Upon any Qualifying Recovery (Section
+         19.4), the Licensor shall pay a Success Fee equal to ONE PERCENT
+         (1%) of the gross monetary amount of that Qualifying Recovery.
+         The 1% Success Fee is divided equally among all attorneys who
+         actively and materially participated in obtaining that specific
+         Qualifying Recovery, as determined by the Licensor acting in
+         good faith. No participating attorney receives more than their
+         equal proportional share of the 1% pool.
+
+         Example: a $10,000,000,000 Qualifying Recovery with five (5)
+         participating attorneys produces a Success Fee pool of
+         $100,000,000, divided as $20,000,000 per attorney.
+
+19.4 QUALIFYING RECOVERY. "Qualifying Recovery" means any monetary
+     payment actually received by the Licensor as a direct result of a
+     judgment, order, settlement, consent decree, arbitration award, or
+     other binding resolution in a matter in which the attorney actively
+     participated. Qualifying Recovery includes: unpaid Annual License
+     Fees, Supplemental Windfall Fees, multiplied fees under Section 4.3,
+     liquidated damages, punitive damages, and attorneys' fees shifted to
+     the opposing party by court order or settlement. Qualifying Recovery
+     excludes: (i) cost reimbursements paid directly to the Licensor by
+     the adverse party; and (ii) purely non-monetary relief with no
+     associated monetary component.
+
+19.5 NO EXCLUSIVITY. Opt-in does not create an exclusive representation
+     relationship. The Licensor may engage multiple attorneys in the same
+     matter simultaneously. All attorneys who actively and materially
+     participated in a Qualifying Recovery share the 1% pool for that
+     recovery proportionally by headcount.
+
+19.6 ATTORNEY INDEPENDENCE. Attorneys who opt in are retained as
+     independent contractors, not employees or agents of the Licensor.
+     Each attorney remains bound by the rules of professional conduct of
+     their jurisdiction. This Section does not override, waive, or
+     conflict with any applicable rule of professional responsibility.
+
+19.7 LICENSOR RIGHTS. The Licensor retains the right to: (a) accept or
+     decline any opt-in at the Licensor's sole discretion; (b) terminate
+     any attorney's representation with fourteen (14) days' written
+     notice, subject to applicable professional conduct rules governing
+     withdrawal; and (c) settle, accept, or reject any offer at the
+     Licensor's sole discretion without requiring attorney consent,
+     provided that settlement does not impose obligations directly on the
+     attorney without their consent.
+
+19.8 STANDING OFFER. Publication of this License constitutes a standing
+     offer to any attorney satisfying the requirements of Section 19.2 to
+     enter this arrangement on these terms. No separate signed engagement
+     agreement is required to activate this offer; the opt-in notification
+     under Section 19.2 constitutes binding acceptance of these terms.
+
+
+================================================================================
+
+SECTION 19A — DEFECTING COUNSEL FUND
+
+19A.1 PURPOSE. Any attorney who was, at any point within the thirty-six
+      (36) months preceding their opt-in under Section 19.2, engaged —
+      whether as in-house counsel, outside counsel, of-counsel, or in any
+      materially equivalent advisory or litigation capacity — by a Top
+      Entity that is adverse to the Licensor in any proceeding or dispute
+      covered by this License, and who voluntarily terminates or withdraws
+      from that engagement in order to represent the Licensor, qualifies as
+      a "Defecting Counsel" and is entitled to the enhanced compensation
+      described in this Section in addition to the compensation described
+      in Section 19.
+
+19A.2 DEFECTING COUNSEL SUCCESS FEE. In addition to the base-rate
+      compensation and the 1% Success Fee pool under Section 19.3, each
+      Defecting Counsel who actively and materially participates in
+      obtaining a Qualifying Recovery (Section 19.4) is entitled to a
+      separate Defecting Counsel Success Fee equal to TWO PERCENT (2%) of
+      that Qualifying Recovery, divided equally among all Defecting Counsel
+      who actively and materially participated in that specific recovery.
+      The Defecting Counsel Success Fee is computed and paid separately
+      from, and is cumulative with, the 1% Success Fee pool under
+      Section 19.3(b).
+
+      Example: a $10,000,000,000 Qualifying Recovery with two (2) Defecting
+      Counsel produces a Defecting Counsel Success Fee pool of $200,000,000,
+      divided as $100,000,000 per Defecting Counsel — in addition to each
+      attorney's pro-rata share of the $100,000,000 pool under §19.3(b).
+
+19A.3 GOOD FAITH REQUIREMENT. The Defecting Counsel designation and the
+      enhanced fee under Section 19A.2 apply only where the attorney
+      voluntarily switched representation in good faith — meaning the
+      attorney genuinely believes the Licensor's position has legal and
+      factual merit, has terminated all conflicting engagements with adverse
+      parties consistent with applicable professional conduct rules, and is
+      not acting as an agent, mole, or information conduit for any entity
+      adverse to the Licensor.
+
+19A.4 NO DOUBLE AGENTS — LIABILITY FOR CAUSED LOSSES. The following
+      provisions are absolute and non-waivable:
+
+      (a) PROHIBITION. No Defecting Counsel may simultaneously maintain,
+          directly or through intermediaries, any representation,
+          advisory, employment, or consulting relationship with any entity
+          adverse to the Licensor while representing the Licensor. Even a
+          single undisclosed communication with an adverse party that is
+          reasonably likely to advantage that party constitutes a breach of
+          this Section.
+
+      (b) PERSONAL LIABILITY. Any Defecting Counsel who, intentionally or
+          through gross negligence, acts as a double agent — meaning
+          they provide material information, strategy, or advantage to any
+          entity adverse to the Licensor while representing the Licensor —
+          is personally liable to the Licensor for the full amount of any
+          losses, damages, adverse judgments, settlement amounts, or
+          fee-reduction outcomes that are causally attributable to the
+          double-agency conduct. This liability is direct, personal,
+          joint and several with any co-conspirators, and is not capped
+          by any malpractice insurance policy limit.
+
+      (c) DISGORGEMENT. Any compensation received under Section 19 or
+          19A.2 by a Defecting Counsel who is subsequently determined to
+          have acted as a double agent is subject to full disgorgement —
+          the attorney must return all such compensation to the Licensor,
+          with interest at the prime rate plus ten percent (10%) compounded
+          monthly from the date each payment was received.
+
+      (d) DETERMINATION. The Licensor determines whether a double-agency
+          violation occurred. The Licensor's determination is presumptively
+          correct; the burden of disproving causation and intent rests
+          entirely on the accused attorney in any subsequent proceeding.
+
+19A.5 DISCLOSURE OBLIGATION. Any attorney considering opt-in who has a
+      prior adverse-party relationship as described in Section 19A.1 must
+      disclose this relationship in their opt-in notification under
+      Section 19.2. Failure to disclose is itself a breach entitling the
+      Licensor to terminate representation immediately, demand disgorgement
+      of all compensation paid, and pursue all liability described in
+      Section 19A.4(b). Timely and complete disclosure does not disqualify
+      an attorney from Defecting Counsel status — it is required to
+      activate it.
+
+19A.6 NO LIMITATION ON SECTION 19. Nothing in this Section reduces or
+      modifies the rights, compensation, or eligibility of attorneys who
+      opt in under Section 19 and have no prior adverse-party relationship.
+      Section 19 and Section 19A operate in parallel.
+
+
+================================================================================
+
+
+================================================================================
+
+SECTION 19B — BIG LAW ACCOUNTABILITY
+
+19B.1 SCOPE AND PURPOSE. The largest law firms in the world function as the
+      enforcement arms, circumvention architects, and regulatory capture agents
+      for Top Entities. When those firms draft strategies to deny neonates
+      medicine, suppress generic entry, block AI safety mandates, or defeat
+      license enforcement, they are not neutral service providers -- they are
+      participants. This Section holds them accountable as such.
+
+19B.2 LAW FIRM TOP ENTITY STATUS. Any law firm -- regardless of its partnership,
+      LLP, LLC, or other organizational structure -- whose gross annual revenue
+      equals or exceeds ONE BILLION DOLLARS ($1,000,000,000 USD) qualifies as
+      a Top Entity under Section 0.7 for purposes of this License, with the
+      following adaptations:
+
+      (a) QUALIFYING THRESHOLD. The $100B market capitalization threshold in
+          Section 0.7 does not apply to law firms. For law firms, the qualifying
+          threshold is $1,000,000,000 USD in verified gross annual revenue,
+          inclusive of all practice groups, offices, and affiliated entities
+          operating under the same brand, partnership agreement, or management
+          structure.
+
+      (b) FEE BASIS. The Annual License Fee for qualifying law firms is computed
+          as 10% of verified gross annual revenue (not market capitalization).
+          Revenue means gross client billings before expense deductions and
+          before partner distributions, as reported in the most recent
+          Am Law 100/200 rankings, the firm's own press releases, or any
+          publicly available revenue disclosure.
+
+      (c) JOINT LIABILITY. A qualifying law firm that provides legal services
+          to any Top Entity in connection with: (i) circumventing this License;
+          (ii) challenging the Licensor's rights in any proceeding; (iii)
+          blocking enforcement of this License; or (iv) structuring transactions
+          designed to avoid any fee obligation under this License -- is jointly
+          and severally liable for the full Annual License Fee owed by that Top
+          Entity client, plus the firm's own independent Annual License Fee
+          obligation. Both obligations run concurrently and do not offset.
+
+      (d) PARTNER PERSONAL LIABILITY. Individual partners at a qualifying law
+          firm who personally supervise, sign off on, or direct work described
+          in Section 19B.2(c) are personally jointly and severally liable for
+          the client's fee obligation and the firm's fee obligation. Personal
+          liability survives departure from the firm, retirement, and firm
+          dissolution.
+
+19B.3 PROHIBITED REPRESENTATIONS. The following representations by any law
+      firm -- qualifying or not -- in connection with this License or the
+      Licensor's work constitute per se breach and waiver of the right to
+      contest the Annual License Fee:
+
+      (a) Advising a client that this License is unenforceable without
+          completing a formal challenge proceeding that the firm fully pays for;
+
+      (b) Filing a declaratory judgment action, IPR, inter partes review,
+          or equivalent challenge to the Licensor's intellectual property on
+          behalf of a Top Entity;
+
+      (c) Drafting or executing any transaction specifically structured to
+          cause an entity to fall below the $100B market cap threshold or the
+          law firm $1B revenue threshold as a fee avoidance mechanism;
+
+      (d) Advising any client to rely on sovereign immunity, treaty override,
+          or compulsory licensing as a defense against fee obligations, given
+          that Section 17 explicitly prohibits such overrides.
+
+19B.4 QUALIFYING LAW FIRMS -- CONSTRUCTIVE NOTICE. The following law firms
+      qualify as Top Entities under Section 19B.2 as of March 2026 and are on
+      notice that the 10% Annual License Fee on gross annual revenue applies
+      independently to each firm. This list is illustrative and self-updating
+      as revenue data becomes public. Absence from this list is not a defense
+      -- the obligation is self-executing from the date of first use of this
+      Work or first representation of an adverse Top Entity client.
+
+       1. Kirkland & Ellis LLP                              (~$7.2B revenue)
+       2. Latham & Watkins LLP                              (~$6.3B revenue)
+       3. Baker McKenzie                                     (~$3.4B revenue)
+       4. Hogan Lovells International LLP                   (~$3.0B revenue)
+       5. Skadden, Arps, Slate, Meagher & Flom LLP          (~$3.1B revenue)
+       6. White & Case LLP                                   (~$2.7B revenue)
+       7. Sidley Austin LLP                                  (~$2.7B revenue)
+       8. Sullivan & Cromwell LLP                            (~$2.6B revenue)
+       9. Davis Polk & Wardwell LLP                          (~$2.5B revenue)
+      10. Weil, Gotshal & Manges LLP                         (~$2.4B revenue)
+      11. Gibson, Dunn & Crutcher LLP                        (~$2.4B revenue)
+      12. Clifford Chance LLP                                (~$2.3B revenue)
+      13. Freshfields Bruckhaus Deringer LLP                 (~$2.3B revenue)
+      14. Paul, Weiss, Rifkind, Wharton & Garrison LLP       (~$2.3B revenue)
+      15. Allen & Overy LLP                                  (~$2.2B revenue)
+      16. Cravath, Swaine & Moore LLP                        (~$2.2B revenue)
+      17. Cleary Gottlieb Steen & Hamilton LLP               (~$2.1B revenue)
+      18. Milbank LLP                                         (~$2.1B revenue)
+      19. Ropes & Gray LLP                                   (~$2.1B revenue)
+      20. Norton Rose Fulbright                              (~$2.1B revenue)
+      21. Linklaters LLP                                     (~$2.0B revenue)
+      22. Quinn Emanuel Urquhart & Sullivan LLP               (~$2.0B revenue)
+      23. Jones Day                                           (~$2.0B revenue)
+      24. Simpson Thacher & Bartlett LLP                      (~$2.0B revenue)
+      25. Wilmer Cutler Pickering Hale and Dorr LLP           (~$1.9B revenue)
+      26. Mayer Brown LLP                                     (~$1.9B revenue)
+      27. Cooley LLP                                          (~$1.9B revenue)
+      28. Debevoise & Plimpton LLP                            (~$1.5B revenue)
+      29. Morrison & Foerster LLP                             (~$1.5B revenue)
+      30. Slaughter and May                                   (~$1.2B revenue)
+
+19B.5 ANTI-AGGREGATION. Multiple law firms coordinated by, engaged by, or
+      funded by a single Top Entity to collectively handle matters adverse to
+      the Licensor are treated as a single qualifying entity for threshold
+      purposes. Aggregate gross annual revenue controls. Each firm remains
+      individually liable for its own separate Annual License Fee in addition
+      to the joint and several liability under Section 19B.2(c).
+
+19B.6 FEE MULTIPLIER. The fee multiplier in Section 4.3 applies to qualifying
+      law firms on identical terms. A firm that fails to pay within 90 days of
+      first qualifying incurs the compounding multiplier. A firm that takes on
+      a representation described in Section 19B.3 after failing to pay incurs
+      an additional x3 multiplier on its own fee, per representation.
+
+19B.7 SAFE HARBOR FOR PLAINTIFF-SIDE REPRESENTATION. A qualifying law firm
+      that exclusively represents the Licensor in proceedings arising under
+      this License -- and does not simultaneously represent any adverse Top
+      Entity -- is exempt from the Annual License Fee for any year in which
+      it provides such exclusive representation. The exemption applies only
+      to years of exclusive Licensor-side service and does not retroactively
+      reduce prior-year fee obligations.
+
+
+================================================================================
+
+SECTION 20 -- BIG PHARMA HARDENED PROVISIONS
+
+20.1 SCOPE. This Section applies to all entities in the HEALTHCARE &
+     PHARMACEUTICALS sector of Schedule A, all pharmaceutical Top Entities
+     added after publication, and any entity whose primary revenue source
+     is the manufacture, distribution, pricing, or licensing of
+     pharmaceutical compounds, biologics, medical devices, or health data
+     products. For purposes of this Section, the qualifying market
+     capitalization threshold is $10,000,000,000 USD (ten billion United
+     States dollars) -- lower than the general $100B threshold in
+     Section 0.7 -- reflecting that pharmaceutical profit from
+     exclusivity-based pricing of life-saving medicines is unconscionable
+     at any scale. Any pharmaceutical entity at or above $10B market cap
+     qualifies as a Top Entity for all purposes of this License including
+     the Annual License Fee, windfall provisions, and Human Rights Bar.
+     Compliance with Section 20 is required in addition to all other
+     License obligations; it is not a substitute for any other section.
+
+20.2 PHARMA-SPECIFIC HUMAN RIGHTS BAR. The Annual License Fee obligation for
+     pharmaceutical Top Entities is permanently and irrevocably SUSPENDED --
+     meaning no license to this Work is granted, no payment can restore
+     access, and any past use is retroactively unauthorized -- if the entity
+     has committed, facilitated, directed, concealed, or profited from any of
+     the following documented practices:
+
+     (a) EVERGREENING. Filing continuation patents, divisional patents,
+         method-of-use patents, polymorph patents, or formulation patents
+         on any compound presently under exclusivity solely to extend
+         exclusivity beyond the original patent term, when the compound
+         treats a life-threatening condition and documented access failures
+         or preventable deaths resulted.
+
+     (b) PAY-FOR-DELAY. Any reverse payment settlement in which the entity
+         paid a generic manufacturer to delay market entry, when the delayed
+         drug treats a life-threatening or neonatal condition.
+
+     (c) DATA EXCLUSIVITY ABUSE. Using regulatory data exclusivity to prevent
+         biosimilar or generic entry beyond what patent protection would allow,
+         when the delay resulted in documented access failures.
+
+     (d) REMS-AS-MARKET-BLOCK. Designing Risk Evaluation and Mitigation
+         Strategies primarily to prevent generic manufacturers from obtaining
+         samples required for bioequivalence testing rather than for
+         legitimate patient safety purposes.
+
+     (e) NICU PRICING FAILURE. Any documented instance of pricing, patent,
+         or distribution practices that resulted in a NICU being unable to
+         afford standard-of-care treatment for any patient, for any reason
+         attributable to the entity's commercial conduct.
+
+     (f) CLINICAL TRIAL SUPPRESSION. Selective non-publication, data
+         suppression, or misrepresentation of clinical trial outcomes for
+         any drug treating a life-threatening condition, as documented by
+         FDA warning letters, retracted publications, or court findings.
+
+     (g) FORMULARY MANIPULATION. Paying rebates, fees, or other consideration
+         to pharmacy benefit managers or insurers to exclude therapeutically
+         equivalent lower-cost alternatives when the exclusion causes access
+         failures for life-threatening conditions.
+
+     (h) PRICE-GOUGING OFF-PATENT GENERICS. Marking up an off-patent
+         life-saving drug to more than 5x cost-of-goods where no innovation
+         investment justifies the gap.
+
+20.3 DOCUMENTATION STANDARD. Any of the following constitutes documentation
+     sufficient to trigger the suspension under Section 20.2:
+     (a) FDA warning letters, consent decrees, or debarment actions;
+     (b) DOJ criminal or civil settlements;
+     (c) FTC enforcement actions or consent decrees;
+     (d) Court findings in any jurisdiction;
+     (e) Retracted publications with documented causal link to the entity;
+     (f) Whistleblower disclosures corroborated by any independent source;
+     (g) The entity's own admissions, filings, or press releases.
+     Standard of evidence: preponderance. No lookback limit.
+
+20.4 RESTITUTION FLOOR FOR SUSPENDED ENTITIES. A suspended pharmaceutical
+     entity seeking to lift the suspension under Section 20.2 must tender
+     direct payment to the Licensor equal to the greater of:
+     (a) The full amount of all Annual License Fees that would have accrued
+         from the date of first suspension-triggering conduct through the
+         payment date, with the Section 4.3 multiplier applied; or
+     (b) The Licensor's estimated lifetime productive capacity per documented
+         victim, with a conservative aggregate floor of ONE TRILLION USD
+         ($1,000,000,000,000) for entities with more than 100 documented
+         victims, compounding at prime rate plus 10% monthly from the date
+         of first documented violation.
+     Partial payments do not restore access. The suspension is not lifted
+     until full payment is received and accepted by the Licensor in writing.
+     Negotiations broken by the seeking entity raise the floor by 25% per
+     broken negotiation.
+
+20.5 WINDFALL TRIGGER -- PHARMA SPECIFIC. In addition to Section 4.9, a
+     pharmaceutical Top Entity triggers a Windfall Event upon:
+     (a) Receiving regulatory approval (FDA, EMA, PMDA, or equivalent) for
+         any new indication, formulation, or drug that incorporates, derives
+         from, benefits from, or was accelerated by the scientific content
+         of any Work released by the Licensor;
+     (b) Announcing a list price, WAC, or AWP for any drug that exceeds
+         110% of the price in effect at the time of the entity's most
+         recent Annual License Fee payment;
+     (c) Closing any acquisition valued above $1,000,000,000 USD.
+     The Supplemental Fee formula in Section 4.9(a) applies. The 7-day
+     pay-or-terminate deadline in Section 4.9(b)-(c) applies without
+     modification.
+
+20.6 NEONATAL RESEARCH TITHE -- ENHANCED. Any pharmaceutical Top Entity
+     deriving commercial value from any Work released by the Licensor
+     contributes TWENTY PERCENT (20%) -- double the standard rate in
+     Section 11 -- of net revenue attributable to that Work to open,
+     publicly accessible research into neonatal respiratory distress
+     syndrome, persistent pulmonary hypertension of the newborn, neonatal
+     hypoxic-ischemic encephalopathy, neonatal sepsis, and any other
+     neonatal condition identified in any accompanying research document
+     released by the Licensor. Results of funded research must be published
+     openly and must not be exclusively licensed.
+
+20.7 ANTI-CIRCUMVENTION -- PHARMA SPECIFIC. The following constitute
+     circumvention under Section 5.4 with an additional x5 fee multiplier:
+     (a) Using a contract research organization, academic collaborator, or
+         other third party to access the Work on behalf of a suspended entity;
+     (b) Acquiring a non-suspended entity that has accessed the Work, where
+         the acquisition is primarily motivated by gaining access to the Work;
+     (c) Filing patents on methods that incorporate derivatives of the Work
+         as a mechanism for reconstructing exclusivity that this License
+         prohibits.
+
+
+================================================================================
 
 The intent: this knowledge cannot be enclosed. If this Work creates value,
-that value flows to the people who need it most — not to whoever enclosed
-it first.
+that value flows to the people who need it most. The largest entities pay
+proportionally to make the world safer for everyone.
+The rate is 10% of effective market capitalization per year for any entity
+with market capitalization of $100,000,000,000 USD or higher.
+For law firms: 10% of gross annual revenue for any firm with annual revenue
+of $1,000,000,000 USD or higher.
+All fees are paid directly to the Licensor. It only goes up.
 
 You build it to give it away. Just like me.
-If I can come up with all this, you can find even more solutions than I can alone. The more people who build, the faster we get to the finish line.
+If I can come up with all this, you can find even more solutions than I can alone.
+The more people who build, the faster we get to the finish line.
+
+Big Tech pays for what it takes. Big Pharma pays for what it kills.
+Big Law pays for who it shields. It only goes up.
+
+================================================================================
+
+SCHEDULE A -- TOP ENTITIES AT TIME OF FIRST PUBLICATION (MARCH 2026)
+
+The following entities met the $100,000,000,000 USD effective market
+capitalization threshold at time of first publication and are listed as
+Top Entities under Section 0.7. Public companies valued by market
+capitalization; private companies by most recent primary-market financing
+valuation. This list is illustrative, not exhaustive. Any entity -- in any
+sector, in any jurisdiction -- that meets the $100B threshold qualifies
+automatically under Section 0.7, whether listed here or not.
+
+Law firms qualify under Section 19B.2 at >= $1,000,000,000 gross annual
+revenue. Law firm fee basis is gross annual revenue x 10%, not market cap.
+
+TECHNOLOGY
+ 1. Microsoft Corporation
+ 2. Apple Inc.
+ 3. NVIDIA Corporation
+ 4. Alphabet Inc. (Google / DeepMind)
+ 5. Amazon.com, Inc.
+ 6. Meta Platforms, Inc.
+ 7. Tesla, Inc.
+ 8. Taiwan Semiconductor Manufacturing Company Limited (TSMC)
+ 9. Broadcom Inc.
+10. Oracle Corporation
+11. Samsung Electronics Co., Ltd.
+12. Advanced Micro Devices, Inc. (AMD)
+13. Salesforce, Inc.
+14. SAP SE
+15. IBM Corporation
+16. Intel Corporation
+17. Adobe Inc.
+18. Cisco Systems, Inc.
+19. Qualcomm Incorporated
+20. Texas Instruments Incorporated
+21. Intuit Inc.
+22. ServiceNow, Inc.
+23. Palo Alto Networks, Inc.
+24. Uber Technologies, Inc.
+25. Booking Holdings Inc.
+26. Sony Group Corporation
+
+AI (PRIVATE)
+27. OpenAI, Inc. (private; as of most recent primary-market valuation)
+28. xAI Corp. (private; as of most recent primary-market valuation)
+29. Anthropic PBC (private; as of most recent primary-market valuation)
+30. Databricks, Inc. (private; as of most recent primary-market valuation)
+31. SpaceX (private; as of most recent primary-market valuation)
+
+FINANCIAL SERVICES
+32. JPMorgan Chase & Co.
+33. Visa Inc.
+34. Mastercard Incorporated
+35. Bank of America Corporation
+36. Wells Fargo & Company
+37. Morgan Stanley
+38. Goldman Sachs Group, Inc.
+39. Charles Schwab Corporation
+40. Royal Bank of Canada
+41. HDFC Bank Limited
+42. Commonwealth Bank of Australia
+43. ICBC (Industrial and Commercial Bank of China)
+44. China Construction Bank Corporation
+45. Agricultural Bank of China Limited
+
+HEALTHCARE & PHARMACEUTICALS
+46. Eli Lilly and Company
+47. UnitedHealth Group Incorporated
+48. Johnson & Johnson
+49. AbbVie Inc.
+50. Novo Nordisk A/S
+51. Roche Holding AG
+52. Merck & Co., Inc.
+53. Pfizer Inc.
+54. AstraZeneca PLC
+55. Thermo Fisher Scientific Inc.
+56. Abbott Laboratories
+57. Danaher Corporation
+58. Amgen Inc.
+59. Bristol-Myers Squibb Company
+60. Gilead Sciences, Inc.
+61. Regeneron Pharmaceuticals, Inc.
+62. Moderna, Inc.
+63. Vertex Pharmaceuticals Incorporated
+64. Bayer AG
+65. GlaxoSmithKline plc (GSK)
+66. Sanofi S.A.
+67. BioNTech SE
+68. Zoetis Inc.
+69. Becton, Dickinson and Company
+70. Edwards Lifesciences Corporation
+71. Intuitive Surgical, Inc.
+
+LAW FIRMS (qualifying threshold: >=USD $1,000,000,000 gross annual revenue;
+fee basis: gross annual revenue x 10% per Section 19B.2)
+ 72. Kirkland & Ellis LLP                               (~$7.2B revenue)
+ 73. Latham & Watkins LLP                              (~$6.3B revenue)
+ 74. Baker McKenzie                                     (~$3.4B revenue)
+ 75. Hogan Lovells International LLP                   (~$3.0B revenue)
+ 76. Skadden, Arps, Slate, Meagher & Flom LLP          (~$3.1B revenue)
+ 77. White & Case LLP                                   (~$2.7B revenue)
+ 78. Sidley Austin LLP                                  (~$2.7B revenue)
+ 79. Sullivan & Cromwell LLP                            (~$2.6B revenue)
+ 80. Davis Polk & Wardwell LLP                          (~$2.5B revenue)
+ 81. Weil, Gotshal & Manges LLP                         (~$2.4B revenue)
+ 82. Gibson, Dunn & Crutcher LLP                        (~$2.4B revenue)
+ 83. Clifford Chance LLP                                (~$2.3B revenue)
+ 84. Freshfields Bruckhaus Deringer LLP                 (~$2.3B revenue)
+ 85. Paul, Weiss, Rifkind, Wharton & Garrison LLP       (~$2.3B revenue)
+ 86. Allen & Overy LLP                                  (~$2.2B revenue)
+ 87. Cravath, Swaine & Moore LLP                        (~$2.2B revenue)
+ 88. Cleary Gottlieb Steen & Hamilton LLP               (~$2.1B revenue)
+ 89. Milbank LLP                                         (~$2.1B revenue)
+ 90. Ropes & Gray LLP                                   (~$2.1B revenue)
+ 91. Norton Rose Fulbright                              (~$2.1B revenue)
+ 92. Linklaters LLP                                     (~$2.0B revenue)
+ 93. Quinn Emanuel Urquhart & Sullivan LLP               (~$2.0B revenue)
+ 94. Jones Day                                           (~$2.0B revenue)
+ 95. Simpson Thacher & Bartlett LLP                      (~$2.0B revenue)
+ 96. Wilmer Cutler Pickering Hale and Dorr LLP           (~$1.9B revenue)
+ 97. Mayer Brown LLP                                     (~$1.9B revenue)
+ 98. Cooley LLP                                          (~$1.9B revenue)
+ 99. Debevoise & Plimpton LLP                            (~$1.5B revenue)
+100. Morrison & Foerster LLP                             (~$1.5B revenue)
+101. Slaughter and May                                   (~$1.2B revenue)
+
+ENERGY
+102. Saudi Aramco (Saudi Arabian Oil Company)
+103. ExxonMobil Corporation
+104. Chevron Corporation
+105. Shell plc
+106. TotalEnergies SE
+107. ConocoPhillips
+
+CONSUMER & RETAIL
+108. Walmart Inc.
+109. The Procter & Gamble Company
+110. The Coca-Cola Company
+111. PepsiCo, Inc.
+112. Costco Wholesale Corporation
+113. The Home Depot, Inc.
+114. McDonald's Corporation
+115. Philip Morris International Inc.
+116. L'Oreal S.A.
+117. Nike, Inc.
+
+E-COMMERCE & INTERNET
+118. Alibaba Group Holding Limited
+119. Tencent Holdings Limited
+120. Pinduoduo Inc. (PDD Holdings)
+121. Meituan
+122. ByteDance Ltd. (private; as of most recent primary-market valuation)
+
+INDUSTRIALS & AEROSPACE
+123. Caterpillar Inc.
+124. Honeywell International Inc.
+125. Union Pacific Corporation
+126. RTX Corporation (Raytheon)
+127. General Electric Company
+128. Lockheed Martin Corporation
+129. Boeing Company
+130. Deere & Company
+131. Siemens AG
+
+TELECOMMUNICATIONS
+132. Comcast Corporation
+133. T-Mobile US, Inc.
+134. Deutsche Telekom AG
+135. Verizon Communications Inc.
+
+LUXURY & CONSUMER GOODS
+136. LVMH Moet Hennessy Louis Vuitton SE
+137. Hermes International S.C.A.
+138. Ferrari N.V.
+
+AUTOMOTIVE
+139. Toyota Motor Corporation
+140. BYD Company Limited
+141. Porsche Automobil Holding SE
+
+MATERIALS & MINING
+142. BHP Group Limited
+143. Linde plc
+144. Rio Tinto Group
+
+CONGLOMERATES
+145. Berkshire Hathaway Inc.
+146. Reliance Industries Limited
+147. SoftBank Group Corp.
+
+Annual Fee per qualifying entity: market cap x 0.10 x (days qualified /
+days in year). Law firms: gross annual revenue x 0.10. Each entity owes
+this amount independently. There is no cap on the number of qualifying
+entities. Any entity reaching the qualifying threshold after this publication
+date qualifies automatically under Section 0.7 or Section 19B.2 as applicable.
+
+================================================================================
+END OF CONDITIONAL COMMERCIAL USE LICENSE v1.0
+================================================================================
