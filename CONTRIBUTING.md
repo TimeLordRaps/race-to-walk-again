@@ -127,4 +127,4 @@ If you are currently working on **non-invasive neuron regrowth procedures**, con
 
 ---
 
-**License:** Time License v1.0 — see [LICENSE](LICENSE)
+**License:** Time License v7.2 — see [LICENSE](LICENSE)

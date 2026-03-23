@@ -1,7 +1,7 @@
 """
 US SCI Population Matrices — Sex-Stratified Deployment Optimization
 
-License: Time License v1.0
+License: Time License v7.2
 Not medical advice.
 
 Two injury classes (quadriplegia, paraplegia) × two sexes (male, female) = 4 surface plots.

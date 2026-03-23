@@ -148,7 +148,7 @@ It's open source. It's prior art. It can't be patented now.
 
 ## License
 
-Time License v1.0.
+Time License v7.2.
 
 5% maximum markup. Non-exclusive. Downstream permanence. The chain does not break.
 

@@ -15,7 +15,7 @@ Usage:
     python acoustrode_sim.py --level L2 --no-show  # headless render
 
 Author: TimeLord
-License: Time License v1.0
+License: Time License v7.2
 """
 
 from __future__ import annotations

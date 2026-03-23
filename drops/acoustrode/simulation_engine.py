@@ -19,7 +19,7 @@ Physics: classical wave interference, frequency-domain propagation,
 tissue-specific attenuation from published acoustic impedance values.
 
 Author: TimeLord (novel combinations of original ideas)
-License: Time License v1.0
+License: Time License v7.2
 """
 
 import numpy as np

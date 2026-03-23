@@ -2,7 +2,7 @@
  * ProtocolOptimizer — Spinal Cord Injury Recovery Protocol Optimizer
  * Evaluates 4 protocol variables to maximise ambulatory function score.
  *
- * License: Time License v1.0
+ * License: Time License v7.2
  * Not medical advice. Scores are illustrative, not clinical.
  *
  * Variables:

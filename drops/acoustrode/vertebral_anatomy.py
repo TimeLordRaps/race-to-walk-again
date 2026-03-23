@@ -19,7 +19,7 @@ All measurements in millimeters unless stated otherwise.
 Interpolated linearly where exact per-level data unavailable.
 
 Author: TimeLord
-License: Time License v1.0
+License: Time License v7.2
 """
 
 from dataclasses import dataclass, field
