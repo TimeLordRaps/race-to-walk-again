@@ -31,7 +31,6 @@
   var links = [
     { label: 'Home',        href: 'index.html' },
     { label: 'Protocols',   href: 'protocols.html' },
-    { label: 'Simulator',   href: 'sim/index.html' },
     { label: 'Optimizer',    href: 'protocol_optimizer/renderer.html' },
     { label: 'Builder',     href: 'docs/index.html' },
     { label: 'Leaderboard', href: 'docs/leaderboard.html' },

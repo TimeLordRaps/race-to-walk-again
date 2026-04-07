@@ -43,4 +43,4 @@ to be free.
 
 ---
 
-**License:** Time License v7.2
+**License:** GPL-3.0

@@ -2,7 +2,7 @@
 ## International Legislative Template
 
 *Jurisdiction-neutral draft for adoption, adaptation, or direct introduction*  
-*Released under Time License v7.2 — copy it, translate it, table it*  
+*Released under GPL-3.0 — copy it, translate it, table it*  
 *Part of the Apex Arc SCI Package*
 
 ---
@@ -223,6 +223,6 @@ shall be referred for neurostimulation evaluation within 180 days of this Act en
 
 ---
 
-*Released under Time License v7.2.*
+*Released under GPL-3.0.*
 *This document is public prior art. It may be copied, translated, introduced, tabled, debated, amended, or passed without permission or attribution, though attribution is welcome.*  
 *Part of the Apex Arc SCI Package.*

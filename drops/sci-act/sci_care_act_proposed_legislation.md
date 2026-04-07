@@ -2,7 +2,7 @@
 ## A Proposed Federal Statute
 
 *Draft for inclusion in the Apex Arc SCI Package*  
-*Released under Time License v7.2 — open prior art*
+*Released under GPL-3.0 — open prior art*
 
 ---
 
@@ -198,4 +198,4 @@ There are authorized to be appropriated such sums as may be necessary to carry o
 ---
 
 *Part of the Apex Arc SCI Package.*  
-*Released under Time License v7.2. Copy it. Use it. Pass it.*
+*Released under GPL-3.0. Copy it. Use it. Pass it.*

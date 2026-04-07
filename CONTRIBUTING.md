@@ -1,16 +1,69 @@
 # Contributing to Race to Walk Again
 
+Thank you for caring enough to be here.
+
+This is an open-source spinal cord injury recovery project. Every contribution — a corrected citation, a reproduction attempt, a bug fix, a protocol suggestion — moves the needle for people who cannot walk. Treat that accordingly.
+
+---
+
+## Table of Contents
+
+- [Ways to Contribute](#ways-to-contribute)
+- [Getting Started](#getting-started)
+- [The Leaderboard System](#the-leaderboard-system)
+- [Submitting Changes](#submitting-changes)
+- [Code & Site Contributions](#code--site-contributions)
+- [Protocol Contributions](#protocol-contributions)
+- [Paper & Citation Contributions](#paper--citation-contributions)
+- [Neuron Regrowth Research](#neuron-regrowth-research)
+- [Code of Conduct](#code-of-conduct)
+
+---
+
+## Ways to Contribute
+
+| Type | Examples |
+|------|----------|
+| **Research** | Submit a paper to the leaderboard, report a reproduction attempt |
+| **Clinical** | Correct a protocol, add dosing data, flag a safety concern |
+| **Engineering** | Fix a bug, improve the protocol optimizer, add accessibility features |
+| **Documentation** | Fix typos, improve explanations, translate content |
+| **Patient Advocacy** | Share your experience with a protocol (under medical supervision) |
+
+All contributions are welcome. You don't need to be a researcher or engineer. If you spot something wrong, open an issue.
+
+---
+
+## Getting Started
+
+```bash
+# Clone the repository
+git clone https://github.com/TimeLordRaps/race-to-walk-again.git
+cd race-to-walk-again
+
+# Install dev dependencies (for tests and paper generation)
+npm install
+
+# Run tests
+npx playwright test
+
+# View the site locally — open index.html in your browser
+# No build step required. The site is static HTML/JS/CSS.
+```
+
+The site deploys automatically to GitHub Pages on push to `main`.
+
+---
+
 ## The Leaderboard System
 
-This project does not use a standard contribution model. Instead, it uses a **two-stage leaderboard gating system** designed to separate claims from proof.
+This project uses a **two-stage leaderboard gating system** designed to separate claims from proof.
 
 The problem: SCI research is full of papers that claim results but are never independently reproduced. Patients and families read these papers, make decisions based on them, and sometimes undergo procedures that don't work — or worse, cause harm. We need a filter.
 
 The solution: two leaderboards.
 
----
-
-## Leaderboard 1 — Reproducible Claims
+### Leaderboard 1 — Reproducible Claims
 
 Papers and trials whose experimental procedures are **theoretically reproducible**. They describe what they did clearly enough that another team could attempt the same thing.
 
@@ -30,9 +83,7 @@ Papers and trials whose experimental procedures are **theoretically reproducible
 | 4 | Kathe et al. — "The neurons that restore walking after paralysis" (Nature) | 2022 | Identified specific neuron populations (SCVsx2::Hoxa10) that are necessary and sufficient for walking recovery via spinal stimulation | Yes — genetic markers, stimulation protocols, behavioral assays described | @TimeLordRaps |
 | 5 | Wagner et al. — "Targeted neurotechnology restores walking in humans with SCI" (Nature) | 2018 | Spatiotemporal epidural stimulation enabled overground walking in 3 patients with chronic SCI | Yes — pulse generator specs, electrode mapping, gait training protocol described | @TimeLordRaps |
 
----
-
-## Leaderboard 2 — Community Reproduced
+### Leaderboard 2 — Community Reproduced
 
 Papers from Leaderboard 1 that have been **independently reproduced** by a community member, independent lab, or clinical team. This is the gate. Claims stay in Leaderboard 1 until someone proves them.
 
@@ -53,22 +104,18 @@ Papers from Leaderboard 1 that have been **independently reproduced** by a commu
 |---|---------------|---------------|----------|---------------|---------------|
 | | *(none yet — be the first)* | | | | |
 
----
-
-## How to Submit
-
-### To add a paper to Leaderboard 1 (Reproducible Claims):
+### To add a paper to Leaderboard 1:
 
 1. Open a GitHub Issue with the title: `[CLAIM] Paper Title — Author et al. Year`
 2. Include:
    - Full citation
-   - Link to paper (must be open access — preprint, author manuscript, or open-access journal. No paywalled links.)
+   - Link to paper (open access only — preprint, author manuscript, or open journal)
    - The specific claim being made
-   - Why the experimental procedure is reproducible (what details are provided)
+   - Why the experimental procedure is reproducible
    - Any concerns about reproducibility
-3. A maintainer will review and add it to the table, or request more detail.
+3. A maintainer will review and add it to the table.
 
-### To add a reproduction to Leaderboard 2 (Community Reproduced):
+### To add a reproduction to Leaderboard 2:
 
 1. Open a GitHub Issue with the title: `[REPRODUCTION] Original Paper Title — Your Result`
 2. Include:
@@ -78,15 +125,11 @@ Papers from Leaderboard 1 that have been **independently reproduced** by a commu
    - Category: Full / Partial / Modified / Failed
    - Any deviations from the original method and why
    - Supporting evidence (links to data, images, video if applicable)
-3. A maintainer will review, verify the evidence is substantive, and move the entry to Leaderboard 2.
+3. A maintainer will verify the evidence is substantive and add the entry.
 
-Alternatively, submit a PR directly editing this file with your addition to either table.
+### What Counts as Reproduction
 
----
-
-## What Counts as Reproduction
-
-**It does count if:**
+**It counts if:**
 - You used different equipment but followed the same principle
 - You achieved a weaker effect but the same direction of effect
 - You tried and failed (failed reproductions are data)
@@ -97,23 +140,52 @@ Alternatively, submit a PR directly editing this file with your addition to eith
 - You are one of the original authors
 - You did not document what you did
 - You claim success without measurable outcomes
-- You cannot describe your method in enough detail for someone else to try
+- You cannot describe your method clearly enough for others to try
 
 ---
 
-## Code of Conduct
+## Submitting Changes
 
-- Report honestly. A failed reproduction is not a failure of contribution — it is a contribution.
-- Do not submit reproductions you did not actually perform.
-- Do not attack original authors for claims that fail reproduction. Science corrects itself. That's the point.
-- Patient safety comes first. If you are a patient attempting any protocol, do so under medical supervision.
-- No commercial promotion disguised as reproduction evidence.
+1. Fork the repository
+2. Create a branch: `git checkout -b your-branch-name`
+3. Make your changes
+4. Test locally — open the HTML files in a browser, run `npx playwright test` if you touched interactive pages
+5. Commit with a clear message describing what changed and why
+6. Open a Pull Request against `main`
+
+Keep PRs focused. One concern per PR. If you're fixing a typo and also adding a protocol, split them.
 
 ---
 
-## Other Contributions
+## Code & Site Contributions
 
-Bug reports, quiz improvements, protocol corrections, and code contributions are welcome via standard GitHub Issues and PRs. This leaderboard system applies specifically to **clinical claims and their verification**.
+- The site is static HTML/JS/CSS — no build step, no framework
+- Navigation is handled by [nav.js](nav.js) — it auto-detects page depth
+- Test with Playwright: `npx playwright test`
+- Audit scripts live in `audit/` — use them to validate changes
+- All pages should work on mobile (responsive design is already in place)
+
+---
+
+## Protocol Contributions
+
+If you want to add or correct a protocol:
+
+- Include the evidence level (RCT, case series, animal model, etc.)
+- Link to the source paper (open access only)
+- Include dosing parameters where available
+- Flag any safety concerns explicitly
+
+Patient safety is non-negotiable. If a protocol has known risks, they must be documented.
+
+---
+
+## Paper & Citation Contributions
+
+- Papers live in `papers/` as HTML files
+- Use `papers/template.html` as a starting point
+- All citations must link to open access sources — no paywalled links
+- The paper catalogue at `papers/paper_catalogue_index.html` should be updated when adding new papers
 
 ---
 
@@ -123,8 +195,19 @@ If you are currently working on **non-invasive neuron regrowth procedures**, con
 
 ---
 
+## Code of Conduct
+
+- **Report honestly.** A failed reproduction is not a failure — it is a contribution.
+- **Do not fabricate.** Do not submit reproductions you did not actually perform.
+- **Do not attack.** Do not attack original authors for claims that fail reproduction. Science corrects itself.
+- **Patient safety first.** If you are a patient attempting any protocol, do so under medical supervision.
+- **No commercial promotion.** No marketing disguised as reproduction evidence.
+- **Open access only.** If someone can't read the paper, they can't verify the claim.
+
+---
+
 *The best filter we have is each other.*
 
 ---
 
-**License:** Time License v7.2 — see [LICENSE](LICENSE)
+**License:** See [LICENSE](LICENSE)

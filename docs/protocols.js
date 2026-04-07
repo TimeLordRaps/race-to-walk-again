@@ -2,7 +2,7 @@
  * SCI Recovery Protocol Configurations
  * 12 named protocols derived from US SCI population matrices.
  *
- * License: Time License v7.2
+ * License: GPL-3.0
  * Not medical advice. Discuss all protocols with your care team.
  *
  * Structure: 4 population quadrants × 3 comorbidity tiers = 12 protocols

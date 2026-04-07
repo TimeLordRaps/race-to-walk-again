@@ -25,6 +25,3 @@ personal_protocol*.json
 audit/screenshots/
 audit/screenshots_live/
 audit/videos/
-
-# Not public yet
-sim/index_v1_backup.html

@@ -50,7 +50,6 @@ A wearable garment that keeps muscles alive and fires them on command when the A
 - **BOM: $1,200–3,500**
 
 ### 3. The Bridge — External Acoustrode Array
-**Acoustrode Simulation** · [Source](drops/acoustrode/acoustrode_sim.py)
 
 For patients with chronic SCI: an external spinal array that creates a focal stimulation point at the lesion — no surgery, no implants.
 
@@ -146,13 +145,17 @@ It's open source. It's prior art. It can't be patented now.
 
 ---
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to submit papers, reproductions, protocol corrections, and code changes.
+
+The short version: this project uses a **two-stage leaderboard** system. Papers go on Leaderboard 1 when their methods are reproducible. They graduate to Leaderboard 2 when someone independently reproduces them. Failed reproductions count — they're data.
+
+---
+
 ## License
 
-Time License v7.2.
-
-5% maximum markup. Non-exclusive. Downstream permanence. The chain does not break.
-
-Full terms: [LICENSE](LICENSE)
+See [LICENSE](LICENSE) for full terms.
 
 ---
 

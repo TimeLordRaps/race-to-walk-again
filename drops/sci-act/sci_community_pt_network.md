@@ -3,7 +3,7 @@
 **Author:** TimeLord (novel combinations of original ideas)
 **Date:** 2026-02-20
 **Companion to:** the Executive Care Protocol (Executive Care Protocol + Positive Transition Framework)
-**License:** Time License v7.2
+**License:** GPL-3.0
 
 ---
 

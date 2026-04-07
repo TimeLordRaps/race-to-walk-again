@@ -40,7 +40,6 @@ jobs:
 
           cp -R docs _site/
           cp -R papers _site/
-          cp -R sim _site/
           cp -R protocol_optimizer _site/
           cp -R drops _site/
           cp -R diy_fes_bike _site/
