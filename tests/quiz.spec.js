@@ -1,8 +1,9 @@
 // @ts-check
-const { test, expect } = require('@playwright/test');
-const path = require('path');
-const { URL } = require('url');
+import { test, expect } from '@playwright/test';
+import path from 'path';
+import { fileURLToPath, URL } from 'url';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const INDEX_URL = new URL(
   'file:///' + path.resolve(__dirname, '..', 'docs', 'index.html').replace(/\\/g, '/')
 ).href;

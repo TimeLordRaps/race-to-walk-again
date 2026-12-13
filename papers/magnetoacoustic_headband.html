@@ -633,6 +633,11 @@ For patients injured decades ago (as in the case motivating this work), the ques
 <li>Bladder/bowel primitive accuracy (~75%) remains below clinical comfort threshold without confidence gating. Extended training sessions improve this to ~85% in motivated patients.</li>
 <li>This paper describes a system architecture, not a completed clinical trial. All performance claims are based on published literature from component technologies; prospective validation remains required.</li>
 </ul>
+
+<h3>7.4 Connectome &amp; Cortical-Thalamic Computational Modeling (Non-Commercial Research)</h3>
+<p>
+For exploratory in-silico modeling of cortical-subcortical coupling and 20&thinsp;Hz beta-band propagation across the 5 source-space motor ROIs (<code>M1-hand</code>, <code>M1-trunk</code>, <code>SMA</code>, <code>PMC-lateral</code>, <code>PMC-medial</code>), researchers can inspect the <a href="https://timelordraps.github.io/universal-brain-sim/" target="_blank" rel="noopener">Universal Brain Sim</a> 407-region connectome (<a href="https://github.com/TimeLordRaps/universal-brain-sim" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://huggingface.co/TimeLordRaps/universal-brain-sim" target="_blank" rel="noopener">Hugging Face</a>), extracted with zero SGD from frozen Meta FAIR <code>facebook/universal-brain-*</code> weights. In the 4-scale <code>up_proj</code>-metric operator, subcortical node <code>Subcortex_39</code> couples most strongly to somatomotor M1/S1 (<code>R_1_ROI +0.17</code>, <code>R_4_ROI +0.16</code>, <code>L_4_ROI +0.16</code>), and 20&thinsp;Hz beta Hopf drive on <code>L_6mp_ROI</code> propagates across premotor/parietal homologs (<code>R_6mp_ROI</code>, <code>R_6ma_ROI</code>, <code>L_7AL_ROI</code>, <code>L_6d_ROI</code>, <code>R_6d_ROI</code>). <strong>Licensing boundary:</strong> derived <code>facebook/universal-brain-*</code> connectomes are <strong>CC-BY-NC-4.0</strong> (non-commercial research only) and must not be bundled into commercial device firmware.
+</p>
 <hr>
 
 <h2>8. Conclusion</h2>
@@ -664,6 +669,9 @@ This specification is released under the GPL-3.0 as open prior art. Build it.
 <li>Li T, et al. (2021). Adaptive focused ultrasound neuromodulation of thalamocortical circuits. <em>Brain Stimulation</em>, 14, 1109-1118.</li>
 <li>Iturrate I, et al. (2018). Task-dependent signal variations in EEG error-related potentials for brain-computer interfaces. <em>Journal of Neural Engineering</em>, 9, 026024.</li>
 <li>Hochberg LR, et al. (2012). Reach and grasp by people with tetraplegia using a neurally controlled robotic arm. <em>Nature</em>, 485, 372-375.</li>
+<li>Lorach H, et al. (2023). Walking naturally after spinal cord injury using a brain-spine interface (STIMO-BSI). <em>Nature</em>, doi:10.1038/s41586-023-06094-5 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10234493/" target="_blank" rel="noopener">PMC10234493</a>).</li>
+<li>Moritz C, et al. (2024). Noninvasive spinal cord stimulation for arm and hand function in chronic tetraplegia (Up-LIFT). <em>Nature Medicine</em>, doi:10.1038/s41591-024-02940-9 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11108781/" target="_blank" rel="noopener">PMC11108781</a>).</li>
+<li>Phillips AA, Bloch J, Courtine G, et al. (2025). Implantable neuroprosthesis for autonomic blood pressure regulation after SCI (ARC-IM). <em>Nature Medicine</em>, doi:10.1038/s41591-025-03614-w (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12443590/" target="_blank" rel="noopener">PMC12443590</a>).</li>
 </ul>
 <hr>
 
